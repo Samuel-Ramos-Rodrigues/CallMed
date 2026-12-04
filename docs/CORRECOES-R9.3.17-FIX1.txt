@@ -1,0 +1,6 @@
+R9.3.17-FIX1
+Base: ZIP R9.3.17 enviado pelo usuário. Sem redesign.
+Correções: alertas HTTP 429, estado de reenvio e contenção de rolagem horizontal da lista de conversas.
+6 arquivos modificados. Configuração e backend preservados.
+Validação: sintaxe dos 3 JS modificados, parsing CSS, 6 cenários representativos Chromium (390/768/1440px, claro/escuro), incluindo fechamento de alerta, estado de espera e contenção da lista.
+Não executados: compilação .NET, sessões autenticadas e envio real. Não altera o limite do provedor.
