@@ -12,6 +12,7 @@ builder.Services.AddCallMedApplication(
     builder.Configuration,
     builder.Environment);
 
+
 var app = builder.Build();
 
 if (args.Contains("--migrate", StringComparer.Ordinal))
