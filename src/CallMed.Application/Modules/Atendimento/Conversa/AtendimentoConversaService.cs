@@ -826,6 +826,12 @@ public sealed class AtendimentoConversaService
     public async Task<bool> VincularPacienteAsync(
         ConversaAtendimento conversa,
         int pacienteId,
+        CancellationToken ct = default) =>
+        (await VincularPacienteEConsolidarAsync(conversa, pacienteId, ct)).HasValue;
+
+    public async Task<long?> VincularPacienteEConsolidarAsync(
+        ConversaAtendimento conversa,
+        int pacienteId,
         CancellationToken ct = default)
     {
         var paciente = await _context.Pacientes
@@ -834,7 +840,7 @@ public sealed class AtendimentoConversaService
                 ct);
 
         if (paciente is null)
-            return false;
+            return null;
 
         // No canal Web o identificador é o UserId do Identity.
         // Impede vincular manualmente a conversa web de uma conta a outro paciente.
@@ -843,7 +849,13 @@ public sealed class AtendimentoConversaService
                 paciente.UsuarioId,
                 conversa.IdentificadorExterno,
                 StringComparison.Ordinal))
-            return false;
+            return null;
+
+        var identificadorWhatsApp = conversa.Canal == CanalAtendimento.WhatsApp
+            ? AtendimentoIdentidadeService.NormalizarIdentificador(
+                CanalAtendimento.WhatsApp,
+                conversa.IdentificadorExterno)
+            : null;
 
         conversa.PacienteId = paciente.Id;
         conversa.Paciente = paciente;
@@ -854,7 +866,74 @@ public sealed class AtendimentoConversaService
         conversa.AtualizadoEm = DateTime.UtcNow;
 
         await _context.SaveChangesAsync(ct);
-        return true;
+
+        // Vincular manualmente é a confirmação explícita da equipe de que este
+        // contato pertence ao paciente selecionado. Para WhatsApp, aproveitamos
+        // essa confirmação para unir as conversas já existentes do mesmo paciente,
+        // preservando mensagens, avaliações, solicitações e o modo humano quando
+        // alguma das conversas já estiver assumida por um atendente.
+        if (conversa.Canal == CanalAtendimento.WhatsApp)
+        {
+            var principal = await ConsolidarWhatsAppDoPacienteAsync(
+                paciente,
+                identificadorWhatsApp!,
+                conversa.Id,
+                ct);
+            return principal.Id;
+        }
+
+        return conversa.Id;
+    }
+
+    private async Task<ConversaAtendimento> ConsolidarWhatsAppDoPacienteAsync(
+        Paciente paciente,
+        string identificadorPreferido,
+        long conversaOrigemId,
+        CancellationToken ct)
+    {
+        var conversas = await _context.ConversasAtendimento
+            .Include(c => c.Paciente)
+            .Where(c => c.Canal == CanalAtendimento.WhatsApp &&
+                        c.PacienteId == paciente.Id)
+            .ToListAsync(ct);
+
+        if (conversas.Count == 1)
+            return conversas[0];
+
+        if (conversas.Count == 0)
+            return await _context.ConversasAtendimento
+                .Include(c => c.Paciente)
+                .FirstAsync(c => c.Id == conversaOrigemId, ct);
+
+        var ids = conversas.Select(c => c.Id).ToArray();
+        var leaseAtivo = await _context.AtendimentoLeases
+            .AnyAsync(l => ids.Contains(l.ConversaId) && l.Ate > DateTime.UtcNow, ct);
+        if (leaseAtivo)
+        {
+            // Nunca mover mensagens enquanto uma resposta da IA estiver sendo
+            // produzida. O próximo webhook, após o lease, poderá consolidar.
+            return conversas.First(c => c.Id == conversaOrigemId);
+        }
+
+        var ordenadas = conversas
+            .OrderByDescending(c => c.Modo == ModoAtendimento.Humano ||
+                                    !string.IsNullOrWhiteSpace(c.ResponsavelUsuarioId))
+            .ThenByDescending(c => !string.IsNullOrWhiteSpace(c.ResponsavelUsuarioId))
+            .ThenByDescending(c => c.Ativa)
+            .ThenByDescending(c => c.AssumidaEm ?? c.UltimaInteracaoEm)
+            .ThenByDescending(c => c.Id)
+            .ToList();
+
+        var principal = ordenadas[0];
+        await ConsolidarConversasWhatsAppAsync(
+            principal,
+            ordenadas,
+            ordenadas.Skip(1).ToList(),
+            paciente,
+            identificadorPreferido,
+            ct);
+
+        return principal;
     }
 
     public async Task<bool> DesvincularPacienteAsync(

@@ -62,6 +62,45 @@ internal static class AtendimentoIdentidadeChecks
             check(!await db.AtendimentoLeases.AnyAsync(l => l.ConversaId == 21),
                 "Lease da conversa duplicada é removida durante a consolidação");
         }
+        // Dois cadastros podem representar o mesmo paciente quando um contato
+        // de WhatsApp foi criado antes do vínculo correto. A escolha manual do
+        // cadastro é a confirmação para unificar as conversas e o histórico.
+        await using (var db = await CriarCenarioVinculoWhatsAppDuplicadoAsync())
+        {
+            var service = CriarService(db);
+            var contatoTeste = await db.ConversasAtendimento
+                .Include(c => c.Paciente)
+                .SingleAsync(c => c.Id == 32);
+
+            var conversaPrincipalId = await service.VincularPacienteEConsolidarAsync(
+                contatoTeste,
+                pacienteId: 2);
+
+            check(conversaPrincipalId == 31,
+                "Vínculo manual de contato WhatsApp redireciona para a conversa principal existente");
+            var principal = await db.ConversasAtendimento
+                .Include(c => c.Paciente)
+                .SingleAsync(c => c.Id == 31);
+            check(principal.PacienteId == 2 && principal.Paciente?.Nome == "Kaio David",
+                "Vínculo manual associa o contato duplicado ao cadastro confirmado do paciente");
+            check(principal.Modo == ModoAtendimento.Humano &&
+                  principal.ResponsavelUsuarioId == "atendente-kaio",
+                "Consolidação preserva a conversa que já estava assumida pela equipe");
+            check(principal.IdentificadorExterno == "5511999999999",
+                "Conversa principal adota o identificador do contato recém-vinculado");
+            check(await db.ConversasAtendimento.CountAsync(c => c.Canal == CanalAtendimento.WhatsApp) == 1,
+                "Vincular contato consolida as conversas WhatsApp do paciente em um único atendimento");
+            check(await db.MensagensAtendimento.CountAsync(m => m.ConversaAtendimentoId == 31) == 2,
+                "Histórico das duas conversas é preservado após o vínculo");
+
+            var proximaEntrada = await service.ObterOuCriarAsync(
+                CanalAtendimento.WhatsApp,
+                "5511999999999");
+            check(proximaEntrada.Id == 31 &&
+                  await db.ConversasAtendimento.CountAsync(c => c.Canal == CanalAtendimento.WhatsApp) == 1,
+                "Mensagem seguinte reutiliza a conversa vinculada mesmo com dois cadastros candidatos ao telefone");
+        }
+
         // O Gmail desliga a identificação automática: a regra precisa valer
         // tanto na criação como na reabertura de uma conversa existente.
         await using (var db = await CriarCenarioAsync(conversaExistente: true))
@@ -213,6 +252,90 @@ internal static class AtendimentoIdentidadeChecks
             Token = Guid.NewGuid(),
             Ate = DateTime.UtcNow.AddMinutes(-2)
         });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        return db;
+    }
+
+    private static async Task<MKSANContext> CriarCenarioVinculoWhatsAppDuplicadoAsync()
+    {
+        var options = new DbContextOptionsBuilder<MKSANContext>()
+            .UseInMemoryDatabase("atendimento-whatsapp-vinculo-" + Guid.NewGuid())
+            .Options;
+        var db = new MKSANContext(options);
+
+        // O contato temporário entra primeiro de propósito: antes do vínculo,
+        // a busca simplista por primeiro telefone poderia retornar o cadastro errado.
+        db.Pacientes.AddRange(
+            new Paciente
+            {
+                Id = 1,
+                Nome = "PacienteTeste02",
+                Cpf = "11144477735",
+                Telefone = "11999999999",
+                Email = "teste02@example.test",
+                Ativo = true
+            },
+            new Paciente
+            {
+                Id = 2,
+                Nome = "Kaio David",
+                Cpf = "52998224725",
+                Telefone = "11999999999",
+                Email = "kaio@example.test",
+                Ativo = true
+            });
+
+        db.ConversasAtendimento.AddRange(
+            new ConversaAtendimento
+            {
+                Id = 31,
+                Canal = CanalAtendimento.WhatsApp,
+                IdentificadorExterno = "5511999999999:12@s.whatsapp.net",
+                SessionId = "whatsapp-kaio-human",
+                PacienteId = 2,
+                Modo = ModoAtendimento.Humano,
+                ResponsavelUsuarioId = "atendente-kaio",
+                AssumidaEm = new DateTime(2026, 12, 11, 1, 0, 0, DateTimeKind.Utc),
+                Ativa = true,
+                UltimaInteracaoEm = new DateTime(2026, 12, 11, 1, 0, 0, DateTimeKind.Utc)
+            },
+            new ConversaAtendimento
+            {
+                Id = 32,
+                Canal = CanalAtendimento.WhatsApp,
+                IdentificadorExterno = "5511999999999",
+                SessionId = "whatsapp-teste02-ia",
+                PacienteId = 1,
+                Modo = ModoAtendimento.IA,
+                Ativa = true,
+                UltimaInteracaoEm = new DateTime(2026, 12, 11, 1, 2, 0, DateTimeKind.Utc)
+            });
+
+        db.MensagensAtendimento.AddRange(
+            new MensagemAtendimento
+            {
+                Id = 201,
+                ConversaAtendimentoId = 31,
+                Direcao = DirecaoMensagemAtendimento.Entrada,
+                Autor = AutorMensagemAtendimento.Paciente,
+                Status = StatusMensagemAtendimento.Recebida,
+                MensagemExternaId = "kaio-msg-1",
+                Texto = "Oi",
+                CriadoEm = new DateTime(2026, 12, 11, 1, 0, 0, DateTimeKind.Utc)
+            },
+            new MensagemAtendimento
+            {
+                Id = 202,
+                ConversaAtendimentoId = 32,
+                Direcao = DirecaoMensagemAtendimento.Entrada,
+                Autor = AutorMensagemAtendimento.Paciente,
+                Status = StatusMensagemAtendimento.Recebida,
+                MensagemExternaId = "teste-msg-2",
+                Texto = "Preciso de ajuda",
+                CriadoEm = new DateTime(2026, 12, 11, 1, 2, 0, DateTimeKind.Utc)
+            });
+
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
         return db;

@@ -171,16 +171,17 @@ public sealed partial class AtendimentoController : Controller
         if (conversa is null)
             return NotFound();
 
-        var vinculado = await _conversas.VincularPacienteAsync(
+        var conversaPrincipalId = await _conversas.VincularPacienteEConsolidarAsync(
             conversa,
             pacienteId,
             ct);
+        var vinculado = conversaPrincipalId.HasValue;
 
         TempData[vinculado ? "Sucesso" : "Erro"] = vinculado
-            ? "Contato vinculado ao paciente. O contexto seguro da conversa foi renovado."
+            ? "Contato vinculado ao paciente. As conversas WhatsApp existentes foram unificadas e o histórico foi preservado."
             : "Não foi possível vincular esse paciente à conversa.";
 
-        return RedirectToAction(nameof(Index), new { id });
+        return RedirectToAction(nameof(Index), new { id = conversaPrincipalId ?? id });
     }
 
     [HttpPost]
