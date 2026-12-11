@@ -1,0 +1,10 @@
+{
+  "views": 119,
+  "controles_markup": 1272,
+  "metodos_publicos_candidatos": 291,
+  "hooks_data": 128,
+  "classes_sem_seletor_direto": 285,
+  "js_analisados": 30,
+  "js_erros_sintaxe": [],
+  "escopo": "Inventário por regex e node --check, não certifica comportamento nem segurança."
+}

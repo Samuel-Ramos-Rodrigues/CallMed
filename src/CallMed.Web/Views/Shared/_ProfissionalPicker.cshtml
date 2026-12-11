@@ -1,0 +1,28 @@
+@{
+    var pickerId = ViewData["PickerId"] as string ?? $"cm-profissional-{Guid.NewGuid():N}";
+    var fieldName = ViewData["FieldName"] as string ?? "MedicoId";
+    var labelText = ViewData["Label"] as string ?? "Profissional";
+    var placeholder = ViewData["Placeholder"] as string ?? "Buscar por nome, especialidade ou registro…";
+    var selectedId = ViewData["SelectedId"]?.ToString() ?? string.Empty;
+    var selectedName = ViewData["SelectedName"] as string ?? string.Empty;
+    var selectedDetails = ViewData["SelectedDetails"] as string ?? string.Empty;
+    var required = ViewData["Required"] is bool isRequired && isRequired;
+    var searchUrl = Url.Action("BuscarProfissionais", "Disponibilidade") ?? "/Disponibilidade/BuscarProfissionais";
+}
+<div class="cm-patient-picker cm-professional-picker" id="@pickerId" data-cm-professional-picker data-search-url="@searchUrl" data-required="@(required ? "true" : "false")">
+    <label for="@(pickerId + "-search")">@labelText</label>
+    <div class="cm-professional-picker-control">
+        <input type="search" id="@(pickerId + "-search")" class="form-control" data-professional-search placeholder="@placeholder" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="@(pickerId + "-results")" aria-expanded="false" hidden="@(string.IsNullOrWhiteSpace(selectedId) ? null : "hidden")" />
+        <div id="@(pickerId + "-results")" class="cm-patient-results" data-professional-results role="listbox" aria-label="Resultados de profissionais" hidden></div>
+    </div>
+    <input type="hidden" name="@fieldName" value="@selectedId" data-professional-value />
+    <div class="cm-patient-selected" data-professional-selected aria-live="polite" hidden="@(string.IsNullOrWhiteSpace(selectedId) ? "hidden" : null)">
+        <div class="cm-patient-selected-copy">
+            <strong data-professional-name>@(string.IsNullOrWhiteSpace(selectedName) ? "Profissional selecionado" : selectedName)</strong>
+            <span data-professional-details>@selectedDetails</span>
+        </div>
+        <button type="button" class="btn secondary small" data-professional-change>Trocar profissional</button>
+    </div>
+    <p class="cm-patient-search-status" data-professional-status role="status" aria-live="polite">@(string.IsNullOrWhiteSpace(selectedId) ? "Digite pelo menos 2 caracteres para pesquisar." : "Profissional selecionado.")</p>
+    <span class="text-danger" data-professional-validation></span>
+</div>

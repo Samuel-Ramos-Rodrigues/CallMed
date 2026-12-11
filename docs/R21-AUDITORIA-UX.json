@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "razor_files": 118,
+    "non_partial": 86,
+    "html_tags": 6716,
+    "forms": 132,
+    "buttons": 206,
+    "partial_or_layout": 32,
+    "tables": 16,
+    "data_driven_style": 4,
+    "images": 9,
+    "search_inputs": 6,
+    "conditional_id_review": 11,
+    "inline_style": 2,
+    "findings": 17,
+    "errors": 0,
+    "reviews": 2,
+    "informational": 15
+  },
+  "areas": {
+    "Acessos": 1,
+    "Agenda": 1,
+    "Aplicativo": 1,
+    "Atendimento": 3,
+    "Auditoria": 1,
+    "Avaliacoes": 1,
+    "Checkin": 2,
+    "Configuracoes": 1,
+    "Confirmacoes": 1,
+    "Consulta": 8,
+    "Convenios": 1,
+    "Disponibilidade": 6,
+    "Disponibilidades": 1,
+    "Especialidade": 4,
+    "Funcionario": 6,
+    "FuncionarioPainel": 1,
+    "HistoricoExames": 2,
+    "Home": 4,
+    "Identity": 8,
+    "Integracoes": 1,
+    "Jornada": 6,
+    "ListaEspera": 2,
+    "Medico": 6,
+    "MedicoAcesso": 1,
+    "MedicoPainel": 1,
+    "MinhaConta": 2,
+    "Operacao": 1,
+    "Organizacao": 1,
+    "Paciente": 7,
+    "Piloto": 2,
+    "Privacidade": 2,
+    "Psicologia": 2,
+    "RecepcaoPendencias": 1,
+    "Relatorios": 1,
+    "Salas": 1,
+    "Shared": 20,
+    "Solicitacoes": 6,
+    "_ViewImports.cshtml": 1,
+    "_ViewStart.cshtml": 1
+  },
+  "findings": [
+    {
+      "path": "src/CallMed.Web/Views/Agenda/Index.cshtml",
+      "line": 36,
+      "rule": "data_driven_style",
+      "severity": "info",
+      "message": "Valor calculado pelo servidor; conferir semântica e acessibilidade."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Agenda/Index.cshtml",
+      "line": 81,
+      "rule": "data_driven_style",
+      "severity": "info",
+      "message": "Valor calculado pelo servidor; conferir semântica e acessibilidade."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Consulta/_Form.cshtml",
+      "line": 48,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"convenioInfo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Consulta/_Form.cshtml",
+      "line": 99,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tipoPagamentoSelect\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/FuncionarioPainel/Index.cshtml",
+      "line": 55,
+      "rule": "inline_style",
+      "severity": "review",
+      "message": "Estilo fixo inline; mover para CSS."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 85,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 86,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 87,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 88,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 89,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 91,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "line": 100,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"tele-motivo\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/MedicoPainel/Index.cshtml",
+      "line": 23,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"cm9-clinical-focus-title\" reaparece em código Razor condicional; verificar no DOM."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Relatorios/Index.cshtml",
+      "line": 12,
+      "rule": "inline_style",
+      "severity": "review",
+      "message": "Estilo fixo inline; mover para CSS."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Relatorios/Index.cshtml",
+      "line": 39,
+      "rule": "data_driven_style",
+      "severity": "info",
+      "message": "Valor calculado pelo servidor; conferir semântica e acessibilidade."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Relatorios/Index.cshtml",
+      "line": 61,
+      "rule": "data_driven_style",
+      "severity": "info",
+      "message": "Valor calculado pelo servidor; conferir semântica e acessibilidade."
+    },
+    {
+      "path": "src/CallMed.Web/Views/Shared/_Layout.cshtml",
+      "line": 107,
+      "rule": "conditional_id_review",
+      "severity": "info",
+      "message": "ID \"conteudo\" reaparece em código Razor condicional; verificar no DOM."
+    }
+  ]
+}

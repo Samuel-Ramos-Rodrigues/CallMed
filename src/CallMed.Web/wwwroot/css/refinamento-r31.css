@@ -1,0 +1,146 @@
+/* CallMed R31 — Cobre Boreal: mistura autoral de petróleo, jade e cobre acetinado. */
+:root {
+  color-scheme: light;
+  --bg: #f3f6f3;
+  --surface: #ffffff;
+  --surface-2: #eaf1ee;
+  --surface-3: #dce8e3;
+  --text: #183438;
+  --muted: #63777a;
+  --line: #d4e1dc;
+  --primary: #126e70;
+  --primary-hover: #0d555a;
+  --accent: #d68b68;
+  --accent-soft: #f8e9e1;
+  --focus: #279b98;
+  --success: #23866d;
+  --warning: #a86b20;
+  --danger: #bd4f67;
+  --danger-soft: #fbeaf0;
+  --clinic-hero: #10383f;
+  --clinic-side: #092a31;
+  --clinic-highlight: #efb18e;
+  --clinic-onhero: #f7fbf8;
+  --shadow: 0 2px 8px rgb(18 64 64 / 6%), 0 14px 34px rgb(18 75 72 / 9%);
+  --ui-ring: 0 0 0 3px rgb(39 155 152 / 24%);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b2024;
+  --surface: #102b31;
+  --surface-2: #16383e;
+  --surface-3: #20474c;
+  --text: #edf7f3;
+  --muted: #aec5c1;
+  --line: #31565a;
+  --primary: #69d0c1;
+  --primary-hover: #8be1d3;
+  --accent: #eaa17d;
+  --accent-soft: #50372f;
+  --focus: #7be0d1;
+  --success: #75d8b8;
+  --warning: #f1c17f;
+  --danger: #ff9eae;
+  --danger-soft: #512b38;
+  --clinic-hero: #103a40;
+  --clinic-side: #08262d;
+  --clinic-highlight: #f0b18d;
+  --clinic-onhero: #f5fbf8;
+  --shadow: 0 12px 32px rgb(0 0 0 / 26%), 0 0 26px rgb(47 176 164 / 8%);
+}
+
+/* Cabeçalhos com luz boreal e reflexo de cobre, sem brilho excessivo. */
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgb(214 139 104 / 26%), transparent 31%),
+    radial-gradient(ellipse at 72% 110%, rgb(54 190 175 / 23%), transparent 42%),
+    linear-gradient(112deg, var(--clinic-side), var(--clinic-hero) 62%, #17636a) !important;
+  color: var(--clinic-onhero);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 12px 30px rgb(7 54 57 / 15%);
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  right: 6%;
+  top: -205px;
+  border: 1px solid rgb(238 177 145 / 34%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgb(98 213 195 / 6%), 0 0 0 58px rgb(98 213 195 / 4%), 0 0 68px rgb(238 177 145 / 13%);
+  pointer-events: none;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(h1, h2) { color: var(--clinic-onhero); }
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(p, small, .portal-context, .eyebrow, .cm25-kicker) { color: #c9e2dc; }
+
+/* Navegação e ações usam o verde-petróleo; cobre aparece como detalhe de marca. */
+.role-navigation .role-nav-inner a[aria-current="page"],
+.role-experience .cm-command-bar .cm-command-symbol {
+  background: linear-gradient(120deg, #126e70, #248c86);
+  color: #fff;
+  border-color: #5cc6b8;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 17%), 0 5px 18px rgb(13 95 91 / 22%);
+}
+.care-app :is(button, .btn, .portal-action).primary,
+.role-experience :is(.btn-primary, .button-primary) {
+  color: #fff;
+  background: linear-gradient(115deg, #126e70, #1e8882) !important;
+  border: 1px solid #55bdb1;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 13%), 0 5px 16px rgb(14 93 90 / 18%);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.care-app :is(button, .btn, .portal-action).primary:hover,
+.role-experience :is(.btn-primary, .button-primary):hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 19%), 0 8px 22px rgb(14 93 90 / 24%), 0 0 18px rgb(214 139 104 / 13%);
+  filter: brightness(1.08);
+}
+.role-experience :is(.v16-stat, .cm25-kpi, .care-outcomes article) {
+  border-top-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.care-app :is(a, button, input, select, textarea):focus-visible { outline-color: var(--focus); box-shadow: var(--ui-ring); }
+
+/* Elementos decorativos da marca recebem um leve tom mineral, sem alterar a logo original. */
+.role-experience .portal-hero:not(.patient-hero)::after,
+.identity-body .identity-showcase::after,
+.public-body .r11-public-intro::after,
+.public-body .r11-public-card::after {
+  filter: saturate(.82) sepia(.12) hue-rotate(125deg);
+}
+.nova-patient .patient-hero {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), 0 16px 34px rgb(10 66 65 / 12%);
+}
+:root[data-theme="dark"] .care-app :is(.card, .panel, .surface, .cm-card, .cm-section-card) {
+  border-color: #31565a;
+}
+:root[data-theme="dark"] .role-navigation,
+:root[data-theme="dark"] .role-nav-inner { background-color: #08262d; }
+:root.callmed-high-contrast {
+  --primary: #075a5d; --accent: #925332; --focus: #075a5d;
+  --clinic-hero: #07383b; --clinic-side: #062d32;
+}
+:root.callmed-high-contrast[data-theme="dark"] {
+  --primary: #8ce8dc; --accent: #ffc09c; --focus: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-app :is(button, .btn, .portal-action),
+  .role-experience :is(.btn-primary, .button-primary) { transition: none !important; transform: none !important; }
+}

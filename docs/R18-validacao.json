@@ -1,0 +1,26 @@
+{
+  "base": "R17",
+  "version": "R18",
+  "views_inventariadas": 118,
+  "css_parseados": 8,
+  "js_sintaxe_verificada": 30,
+  "config_infra_inalterados": 9,
+  "arquivos_modificados": [
+    "src/CallMed.Web/wwwroot/service-worker.js",
+    "src/CallMed.Web/Views/Shared/_Layout.cshtml",
+    "src/CallMed.Web/Views/Shared/_DocumentHead.cshtml",
+    "src/CallMed.Web/Views/Atendimento/Index.cshtml",
+    "src/CallMed.Web/wwwroot/css/component-quality.css",
+    "src/CallMed.Web/wwwroot/css/central-workspace.css",
+    "src/CallMed.Web/wwwroot/js/core/feedback.js",
+    "src/CallMed.Web/wwwroot/js/atendimento/atendimento.js",
+    "src/CallMed.Web/wwwroot/js/atendimento/assistente-flutuante.js"
+  ],
+  "testes_representativos": 42,
+  "limitacoes": [
+    "Sem SDK .NET neste ambiente; sem compilação ou testes autenticados.",
+    "Teste Chromium com HTML representativo e CSS real; feedback.js real.",
+    "Não foram alteradas as regras de reenvio nem o limite Evolution.",
+    "Inventário estático de views não equivale a teste funcional de cada página."
+  ]
+}

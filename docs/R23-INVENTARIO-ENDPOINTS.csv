@@ -1,0 +1,292 @@
+﻿arquivo;linha;controller;metodo;atributos_locais;validacao
+Controllers/Admin/AcessosController.cs;16;AcessosController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/AuditoriaController.cs;14;AuditoriaController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/ConfiguracoesController.cs;15;ConfiguracoesController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/IntegracoesController.cs;25;IntegracoesController;EvolutionStatus;[HttpGet] [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/IntegracoesController.cs;33;IntegracoesController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/IntegracoesController.cs;57;IntegracoesController;TesteEmail;"[HttpPost] [ValidateAntiForgeryToken] [EnableRateLimiting(""email-test"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/MedicoAcessoController.cs;21;MedicoAcessoController;Gerenciar;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Admin/MedicoAcessoController.cs;36;MedicoAcessoController;Gerenciar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/AgendaController.cs;22;AgendaController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;18;ConsultaController;Confirmar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;41;ConsultaController;Realizar;"[HttpPost] [ValidateAntiForgeryToken] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;51;ConsultaController;Ausente;"[HttpPost] [ValidateAntiForgeryToken] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;61;ConsultaController;Cancelar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;84;ConsultaController;BuscarPacientes;"[HttpGet] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;126;ConsultaController;MedicosPorEspecialidade;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;145;ConsultaController;OpcoesPorEspecialidade;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;169;ConsultaController;DatasDisponiveis;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;184;ConsultaController;HorariosDisponiveis;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;199;ConsultaController;ConvenioPaciente;"[HttpGet] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;220;ConsultaController;ElegibilidadePaciente;"[HttpGet] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.Acoes.cs;230;ConsultaController;AtualizarElegibilidadeConvenio;"[HttpPost] [ValidateAntiForgeryToken] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;56;ConsultaController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;66;ConsultaController;Details;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;91;ConsultaController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;125;ConsultaController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;235;ConsultaController;Edit;"[Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;262;ConsultaController;Edit;"[HttpPost] [ValidateAntiForgeryToken] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;303;ConsultaController;Remarcar;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/ConsultaController.cs;325;ConsultaController;Remarcar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;29;DisponibilidadeController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;60;DisponibilidadeController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;70;DisponibilidadeController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;111;DisponibilidadeController;Cancelar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;162;DisponibilidadeController;DesbloquearMedico;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;185;DisponibilidadeController;Details;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;186;DisponibilidadeController;Edit;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadeController.cs;187;DisponibilidadeController;Delete;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Agenda/DisponibilidadesController.cs;13;DisponibilidadesController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/AtendimentoWebhookController.cs;42;AtendimentoWebhookController;Status;"[HttpGet(""status"")] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/AtendimentoWebhookController.cs;89;AtendimentoWebhookController;WhatsAppEvolution;"[HttpPost(""whatsapp/evolution"")] [RequestSizeLimit(1_048_576)]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/AtendimentoWebhookController.cs;214;AtendimentoWebhookController;Sms;"[HttpPost(""sms"")] [RequestSizeLimit(1_048_576)]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/IntegracaoLegadoController.cs;39;IntegracaoLegadoController;Status;"[HttpGet(""status"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/IntegracaoLegadoController.cs;47;IntegracaoLegadoController;PacientePorCpf;"[HttpGet(""pacientes/cpf/{cpf}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/IntegracaoLegadoController.cs;75;IntegracaoLegadoController;Disponibilidade;"[HttpGet(""disponibilidade"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/IntegracaoLegadoController.cs;101;IntegracaoLegadoController;CriarSolicitacao;"[HttpPost(""solicitacoes"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;14;PepController;OnActionExecuting;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;17;PepController;Metadata;"[HttpGet(""metadata"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;18;PepController;Patient;"[HttpGet(""Patient/{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;19;PepController;Practitioner;"[HttpGet(""Practitioner/{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;20;PepController;Location;"[HttpGet(""Location/{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;21;PepController;Appointment;"[HttpGet(""Appointment/{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Api/PepController.cs;22;PepController;Encounter;"[HttpGet(""Encounter/{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AgenteController.cs;48;AgenteController;Enviar;"[HttpPost] [ValidateAntiForgeryToken] [EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AgenteController.cs;344;AgenteController;NovasMensagens;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AgenteController.cs;402;AgenteController;Encerrar;"[HttpPost] [ValidateAntiForgeryToken] [EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AgenteController.cs;418;AgenteController;Avaliar;"[HttpPost] [ValidateAntiForgeryToken] [EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;16;AtendimentoController;Assumir;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;44;AtendimentoController;DevolverParaIa;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;69;AtendimentoController;GerarRascunhoPendente;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;134;AtendimentoController;Encerrar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;156;AtendimentoController;VincularPaciente;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;185;AtendimentoController;DesvincularPaciente;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;212;AtendimentoController;AprovarRascunho;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;234;AtendimentoController;DescartarRascunho;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;253;AtendimentoController;Reenviar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;286;AtendimentoController;Atualizacoes;[HttpGet] [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.Acoes.cs;356;AtendimentoController;EnviarMensagem;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.cs;40;AtendimentoController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.cs;216;AtendimentoController;Nova;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AtendimentoController.cs;231;AtendimentoController;Nova;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/AvaliacoesController.cs;16;AvaliacoesController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ConfirmacoesController.cs;16;ConfirmacoesController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ConfirmacoesController.cs;25;ConfirmacoesController;Painel;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ConfirmacoesController.cs;32;ConfirmacoesController;Resumo;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ListaEsperaController.cs;39;ListaEsperaController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ListaEsperaController.cs;76;ListaEsperaController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ListaEsperaController.cs;78;ListaEsperaController;Create;[HttpPost][ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ListaEsperaController.cs;117;ListaEsperaController;AceitarVaga;"[HttpPost][ValidateAntiForgeryToken] [Authorize(Roles = ""Paciente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/ListaEsperaController.cs;188;ListaEsperaController;Cancelar;[HttpPost][ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;30;SolicitacoesController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;81;SolicitacoesController;Tarefas;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;92;SolicitacoesController;AssumirTarefa;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;109;SolicitacoesController;ConcluirTarefa;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;122;SolicitacoesController;Contingencia;[HttpGet] [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;126;SolicitacoesController;ImportarContingencia;[HttpPost] [ValidateAntiForgeryToken] [RequestSizeLimit(16_384)];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;168;SolicitacoesController;Create;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;177;SolicitacoesController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;221;SolicitacoesController;Detalhes;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;241;SolicitacoesController;PrepararAgendamento;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;282;SolicitacoesController;AguardarPaciente;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;299;SolicitacoesController;Encerrar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Atendimento/SolicitacoesController.cs;316;SolicitacoesController;Cancelar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/ConveniosController.cs;24;ConveniosController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/ConveniosController.cs;41;ConveniosController;Salvar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/ConveniosController.cs;59;ConveniosController;Desativar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/EspecialidadeController.cs;23;EspecialidadeController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/EspecialidadeController.cs;34;EspecialidadeController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/EspecialidadeController.cs;39;EspecialidadeController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/EspecialidadeController.cs;47;EspecialidadeController;Edit;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/EspecialidadeController.cs;53;EspecialidadeController;Edit;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;31;FuncionarioController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;34;FuncionarioController;Details;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;43;FuncionarioController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;45;FuncionarioController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;115;FuncionarioController;Edit;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;124;FuncionarioController;Edit;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;287;FuncionarioController;Delete;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/FuncionarioController.cs;296;FuncionarioController;DeleteConfirmed;"[HttpPost, ActionName(""Delete"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/HistoricoExamesController.cs;19;HistoricoExamesController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/HistoricoExamesController.cs;46;HistoricoExamesController;Create;"[HttpPost] [Authorize(Roles = ""Funcionario,Admin"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/HistoricoExamesController.cs;79;HistoricoExamesController;Pendentes;"[HttpGet] [Authorize(Roles = ""Funcionario,Admin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/HistoricoExamesController.cs;93;HistoricoExamesController;Aprovar;"[HttpPost] [Authorize(Roles = ""Funcionario,Admin"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/HistoricoExamesController.cs;118;HistoricoExamesController;Rejeitar;"[HttpPost] [Authorize(Roles = ""Funcionario,Admin"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/HistoricoExamesController.cs;148;HistoricoExamesController;Desativar;"[HttpPost] [Authorize(Roles = ""Funcionario,Admin"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;30;MedicoController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;37;MedicoController;Details;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;51;MedicoController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;62;MedicoController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;119;MedicoController;Edit;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;148;MedicoController;Edit;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;251;MedicoController;Delete;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/MedicoController.cs;264;MedicoController;DeleteConfirmed;"[HttpPost, ActionName(""Delete"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;32;PacienteController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;42;PacienteController;Details;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;61;PacienteController;Create;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;63;PacienteController;Create;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;131;PacienteController;Edit;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;140;PacienteController;Edit;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;254;PacienteController;Delete;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;268;PacienteController;DeleteConfirmed;"[HttpPost, ActionName(""Delete"")] [ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Cadastros/PacienteController.cs;337;PacienteController;EnviarConvite;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;17;MinhaContaController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;23;MinhaContaController;Edit;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;24;MinhaContaController;Edit;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;32;MinhaContaController;SalvarDados;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;76;MinhaContaController;SalvarPreferencias;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;87;MinhaContaController;AlterarSenha;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;100;MinhaContaController;Foto;[HttpPost, ValidateAntiForgeryToken, RequestSizeLimit(2300000), RequestFormLimits(MultipartBodyLengthLimit = 2200000)];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;113;MinhaContaController;ObterFoto;"[HttpGet, ActionName(""Foto"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;121;MinhaContaController;RemoverFoto;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;129;MinhaContaController;EncerrarSessao;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;138;MinhaContaController;EncerrarOutrasSessoes;[HttpPost, ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/MinhaContaController.cs;150;MinhaContaController;Delete;"[HttpPost, ValidateAntiForgeryToken, Authorize(Roles = ""Paciente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/PrivacidadeController.cs;13;PrivacidadeController;Index;"[HttpGet("""")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/PrivacidadeController.cs;14;PrivacidadeController;Solicitar;"[HttpPost(""solicitar""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/PrivacidadeController.cs;20;PrivacidadeController;Gestao;"[Authorize(Roles=""Admin""),HttpGet(""gestao"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Conta/PrivacidadeController.cs;21;PrivacidadeController;Responder;"[Authorize(Roles=""Admin""),HttpPost(""responder""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/CheckinController.cs;13;CheckinController;CheckinOpcao;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/CheckinController.cs;38;CheckinController;Terminal;"[Authorize(Roles=""Funcionario,Admin"")] [HttpGet(""/checkin/terminal"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/CheckinController.cs;42;CheckinController;Qr;"[Authorize(Roles=""Funcionario,Admin"")] [HttpGet(""/checkin/qr"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/CheckinController.cs;57;CheckinController;Abrir;"[Authorize(Roles=""Paciente"")] [HttpGet(""/checkin"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/CheckinController.cs;74;CheckinController;Registrar;"[Authorize(Roles=""Paciente"")] [HttpPost(""/checkin/registrar""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/ClinicalHandoffController.cs;14;ClinicalHandoffController;Abrir;"[AllowAnonymous,HttpGet(""/Jornada/Abrir""),ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/ClinicalHandoffController.cs;15;ClinicalHandoffController;Encerrar;"[Authorize(AuthenticationSchemes=""CallMedClinical""),HttpPost(""/Jornada/EncerrarAcesso""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/ConsultaAcaoController.cs;15;ConsultaAcaoController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/ConsultaAcaoController.cs;16;ConsultaAcaoController;Aplicar;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/ConsultaAcaoController.cs;20;ConsultaAcaoController;Horarios;"[HttpGet(""horarios"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;15;JornadaController;Modalidade;"[HttpPost,ValidateAntiForgeryToken,Authorize(Roles=""Paciente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;24;JornadaController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;25;JornadaController;Dados;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;28;JornadaController;Consulta;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;29;JornadaController;Mover;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;30;JornadaController;Alocar;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;31;JornadaController;Salas;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;32;JornadaController;Sala;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;33;JornadaController;Oferta;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;34;JornadaController;Prioridade;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;35;JornadaController;Indicadores;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;36;JornadaController;Medicao;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;37;JornadaController;Clinico;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;38;JornadaController;Chave;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;39;JornadaController;RevogarChave;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;40;JornadaController;Formulario;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;41;JornadaController;Resposta;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;42;JornadaController;Registros;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;43;JornadaController;Registro;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;55;JornadaController;Guarda;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;57;JornadaController;GuardaItem;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;58;JornadaController;GuardaInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;59;JornadaController;CopiaProntuario;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;61;JornadaController;Intercambio;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;67;JornadaController;IntercambioInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;68;JornadaController;RegistroInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;69;JornadaController;ChaveInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/JornadaController.cs;70;JornadaController;RespostaInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/OperacaoController.cs;11;OperacaoController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PilotoController.cs;14;PilotoController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PilotoController.cs;30;PilotoController;Medicao;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PilotoController.cs;42;PilotoController;Medicao;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PilotoController.cs;64;PilotoController;MedicaoPilotoPagina;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PreparacaoController.cs;10;PreparacaoController;Abrir;"[HttpGet(""/preparacao"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;10;PsicologiaController;VerificarRegistro;"[Authorize(Roles=""Admin""),HttpPost,ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;17;PsicologiaController;Responsavel;"[Authorize(Roles=""Psicologo,Medico""),HttpPost,ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;25;PsicologiaController;RevogarResponsavel;"[Authorize(Roles=""Psicologo,Medico""),HttpPost,ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;27;PsicologiaController;Pep;"[Authorize(Roles=""Admin""),HttpGet]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;29;PsicologiaController;TestarPep;"[Authorize(Roles=""Admin""),HttpPost,ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;31;PsicologiaController;ExportarPep;"[Authorize(Roles=""Admin""),HttpPost,ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;33;PsicologiaController;Acervo;"[Authorize(Roles=""Psicologo,Medico""),HttpGet]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;36;PsicologiaController;AcervoChaves;"[Authorize(Roles=""Psicologo,Medico""),HttpGet]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;38;PsicologiaController;AcervoDados;"[Authorize(Roles=""Psicologo,Medico""),HttpGet]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/PsicologiaController.cs;40;PsicologiaController;RetomarPep;"[Authorize(Roles=""Admin""),HttpPost,ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/RecepcaoPendenciasController.cs;11;RecepcaoPendenciasController;PendenciaRecepcaoItem;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/RecepcaoPendenciasController.cs;12;RecepcaoPendenciasController;PendenciasRecepcaoPage;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/RecepcaoPendenciasController.cs;17;RecepcaoPendenciasController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/SalasController.cs;11;SalasController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/SalasController.cs;48;SalasController;Salvar;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/SalasController.cs;49;SalasController;Bloquear;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/SalasController.cs;50;SalasController;Liberar;[HttpPost,ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;18;TeleconsultaController;Sala;"[HttpGet(""{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;29;TeleconsultaController;Estado;"[HttpGet(""{id:int}/estado"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;36;TeleconsultaController;Consentimento;"[HttpPost(""{id:int}/consentimento""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;48;TeleconsultaController;Entrar;"[HttpPost(""{id:int}/entrar""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;55;TeleconsultaController;Config;"[HttpGet(""{id:int}/config"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;65;TeleconsultaController;Sinais;"[HttpGet(""{id:int}/sinais"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;74;TeleconsultaController;Enviar;"[HttpPost(""{id:int}/sinais""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;88;TeleconsultaController;RegistrarPresenca;"[HttpPost(""{id:int}/presenca/entrar""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;90;TeleconsultaController;Presenca;"[HttpPost(""{id:int}/presenca""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;92;TeleconsultaController;SairPresenca;"[HttpPost(""{id:int}/presenca/sair""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;94;TeleconsultaController;PresencaInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;95;TeleconsultaController;Atendimento;"[HttpPost(""{id:int}/atendimento""),ValidateAntiForgeryToken]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Jornada/TeleconsultaController.cs;108;TeleconsultaController;SinalInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;47;MobileAtendimentoController;Historico;"[HttpGet(""historico"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;77;MobileAtendimentoController;Anteriores;"[HttpGet(""anteriores"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;95;MobileAtendimentoController;Anterior;"[HttpGet(""anteriores/{id:guid}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;110;MobileAtendimentoController;Iniciar;"[HttpPost(""iniciar""), EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;124;MobileAtendimentoController;Enviar;"[HttpPost(""mensagens""), EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;126;MobileAtendimentoController;Encerrar;"[HttpPost(""encerrar""), EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAtendimentoController.cs;128;MobileAtendimentoController;Avaliar;"[HttpPost(""avaliar""), EnableRateLimiting(""agente"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAuthController.cs;23;MobileAuthController;Login;"[HttpPost(""login""), AllowAnonymous, EnableRateLimiting(""mobile-auth"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAuthController.cs;41;MobileAuthController;Refresh;"[HttpPost(""refresh""), AllowAnonymous, EnableRateLimiting(""mobile-auth"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileAuthController.cs;75;MobileAuthController;Logout;"[HttpPost(""logout""), Authorize(Policy = MobileAuth.Policy)]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;24;MobileClinicalController;Dados;"[HttpGet(""{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;26;MobileClinicalController;Chave;"[HttpPost(""chave"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;27;MobileClinicalController;Resposta;"[HttpPost(""{id:int}/resposta"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;30;MobileClinicalController;Registros;"[HttpGet(""{id:int}/registros"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;32;MobileClinicalController;Estado;"[HttpGet(""{id:int}/tele"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;38;MobileClinicalController;Consentimento;"[HttpPost(""{id:int}/tele/consentimento"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;52;MobileClinicalController;Config;"[HttpGet(""{id:int}/tele/config"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;53;MobileClinicalController;Entrar;"[HttpPost(""{id:int}/tele/entrar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;56;MobileClinicalController;Sinais;"[HttpGet(""{id:int}/tele/sinais"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;57;MobileClinicalController;Sinal;"[HttpPost(""{id:int}/tele/sinais"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;58;MobileClinicalController;RegistrarPresenca;"[HttpPost(""{id:int}/tele/presenca/entrar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;59;MobileClinicalController;Presenca;"[HttpPost(""{id:int}/tele/presenca"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;60;MobileClinicalController;SairPresenca;"[HttpPost(""{id:int}/tele/presenca/sair"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileClinicalController.cs;61;MobileClinicalController;ConsentirInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileContaController.cs;19;MobileContaController;Sessoes;"[HttpGet(""sessoes"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileContaController.cs;27;MobileContaController;EncerrarSessao;"[HttpPost(""sessoes/{id:guid}/encerrar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileContaController.cs;40;MobileContaController;EncerrarOutras;"[HttpPost(""sessoes/encerrar-outras"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileContaController.cs;50;MobileContaController;Email;"[HttpPut(""email""), EnableRateLimiting(""mobile-auth"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileExamesController.cs;14;MobileExamesController;Index;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;17;MobileJornadaController;Detalhe;"[HttpGet(""{id:int}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;18;MobileJornadaController;Mover;"[HttpPost(""{id:int}/{acao}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;19;MobileJornadaController;Portal;"[HttpPost(""{id:int}/portal"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;20;MobileJornadaController;Ofertas;"[HttpGet(""ofertas"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;21;MobileJornadaController;Oferta;"[HttpPost(""ofertas/{id:guid}"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;22;MobileJornadaController;Espera;"[HttpPost(""espera"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobileJornadaController.cs;23;MobileJornadaController;OfertaInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;26;MobilePacienteController;Config;"[HttpGet(""config""), AllowAnonymous]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;28;MobilePacienteController;Perfil;"[HttpGet(""perfil"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;41;MobilePacienteController;SalvarPerfil;"[HttpPut(""perfil"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;55;MobilePacienteController;Preferencias;"[HttpPut(""perfil/preferencias"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;74;MobilePacienteController;Senha;"[HttpPost(""perfil/senha""), EnableRateLimiting(""mobile-auth"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;90;MobilePacienteController;Foto;"[HttpGet(""perfil/foto"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;96;MobilePacienteController;SalvarFoto;"[HttpPost(""perfil/foto""), RequestSizeLimit(2300000), RequestFormLimits(MultipartBodyLengthLimit = 2200000)]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;106;MobilePacienteController;Medicos;"[HttpGet(""medicos"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;109;MobilePacienteController;Datas;"[HttpGet(""medicos/{id:int}/datas"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;117;MobilePacienteController;Horarios;"[HttpGet(""medicos/{id:int}/horarios"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;124;MobilePacienteController;Consultas;"[HttpGet(""consultas"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;133;MobilePacienteController;Agendar;"[HttpPost(""consultas"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;152;MobilePacienteController;Cancelar;"[HttpPost(""consultas/{id:int}/cancelar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;160;MobilePacienteController;Confirmar;"[HttpPost(""consultas/{id:int}/confirmar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;168;MobilePacienteController;Remarcar;"[HttpPost(""consultas/{id:int}/remarcar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;177;MobilePacienteController;PrimeiraVaga;"[HttpGet(""agenda/primeira-vaga"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePacienteController.cs;184;MobilePacienteController;Elegibilidade;"[HttpGet(""medicos/{id:int}/elegibilidade"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePrivacyController.cs;13;MobilePrivacyController;Listar;[HttpGet];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePrivacyController.cs;14;MobilePrivacyController;Solicitar;[HttpPost];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Mobile/MobilePrivacyController.cs;15;MobilePrivacyController;PedidoInput;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/FuncionarioPainelController.cs;28;FuncionarioPainelController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/HomeController.cs;27;HomeController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/HomeController.cs;84;HomeController;Privacidade;"[HttpGet(""/privacidade"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/HomeController.cs;90;HomeController;TermosDeUso;"[HttpGet(""/termos-de-uso"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/HomeController.cs;96;HomeController;Error;[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/MedicoPainelController.cs;24;MedicoPainelController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/MedicoPainelController.cs;55;MedicoPainelController;Confirmar;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/MedicoPainelController.cs;66;MedicoPainelController;Concluir;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/MedicoPainelController.cs;77;MedicoPainelController;BloquearHorario;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/MedicoPainelController.cs;91;MedicoPainelController;DesbloquearHorario;[HttpPost] [ValidateAntiForgeryToken];Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/OrganizacaoController.cs;7;OrganizacaoController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Paineis/RelatoriosController.cs;22;RelatoriosController;Index;;Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Publico/AplicativoController.cs;15;AplicativoController;Index;"[HttpGet(""/aplicativo"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito
+Controllers/Publico/AplicativoController.cs;18;AplicativoController;Baixar;"[HttpGet(""/aplicativo/baixar"")]";Revisar em execução: rota, verbo, permissão, entrada e efeito

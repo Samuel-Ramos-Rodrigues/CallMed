@@ -1,0 +1,27 @@
+@{
+    var pickerId = ViewData["PickerId"] as string ?? $"cm-paciente-{Guid.NewGuid():N}";
+    var fieldName = ViewData["FieldName"] as string ?? "PacienteId";
+    var labelText = ViewData["Label"] as string ?? "Paciente";
+    var placeholder = ViewData["Placeholder"] as string ?? "Buscar por nome, CPF, telefone ou e-mail…";
+    var selectedId = ViewData["SelectedId"]?.ToString() ?? string.Empty;
+    var selectedName = ViewData["SelectedName"] as string ?? string.Empty;
+    var selectedDetails = ViewData["SelectedDetails"] as string ?? string.Empty;
+    var statusText = ViewData["StatusText"] as string ?? (string.IsNullOrWhiteSpace(selectedId) ? "Digite pelo menos 2 caracteres para pesquisar." : "Paciente selecionado.");
+    var required = ViewData["Required"] is bool isRequired && isRequired;
+    var searchUrl = Url.Action("BuscarPacientes", "Consulta") ?? "/Consulta/BuscarPacientes";
+}
+<div class="cm-patient-picker" id="@pickerId" data-cm-patient-picker data-search-url="@searchUrl" data-required="@(required ? "true" : "false")">
+    <label for="@(pickerId + "-search")">@labelText</label>
+    <input type="search" id="@(pickerId + "-search")" class="form-control" data-patient-search placeholder="@placeholder" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="@(pickerId + "-results")" aria-expanded="false" hidden="@(string.IsNullOrWhiteSpace(selectedId) ? null : "hidden")" />
+    <input type="hidden" name="@fieldName" value="@selectedId" data-patient-value />
+    <div id="@(pickerId + "-results")" class="cm-patient-results" data-patient-results role="listbox" aria-label="Resultados de pacientes" hidden></div>
+    <div class="cm-patient-selected" data-patient-selected aria-live="polite" hidden="@(string.IsNullOrWhiteSpace(selectedId) ? "hidden" : null)">
+        <div class="cm-patient-selected-copy">
+            <strong data-patient-name>@(string.IsNullOrWhiteSpace(selectedName) ? "Paciente selecionado" : selectedName)</strong>
+            <span data-patient-details>@selectedDetails</span>
+        </div>
+        <button type="button" class="btn secondary small" data-patient-change>Trocar paciente</button>
+    </div>
+    <p class="cm-patient-search-status" data-patient-status role="status" aria-live="polite">@statusText</p>
+    <span class="text-danger" data-patient-validation></span>
+</div>

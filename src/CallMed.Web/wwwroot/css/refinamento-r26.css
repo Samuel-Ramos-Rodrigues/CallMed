@@ -1,0 +1,507 @@
+/* CallMed R26 — paleta proprietária e organização transversal.
+   Mantém os contratos de markup e os fluxos já existentes. */
+
+:root {
+  color-scheme: light;
+  --bg: #f3f7f9;
+  --surface: #ffffff;
+  --surface-2: #f7fafb;
+  --surface-3: #eaf1f4;
+  --text: #183247;
+  --muted: #617786;
+  --line: #dbe6eb;
+  --primary: #0b668d;
+  --primary-hover: #084f70;
+  --accent: #0c9da2;
+  --accent-soft: #e5f5f4;
+  --focus: #079ba5;
+  --success: #16795f;
+  --warning: #91601a;
+  --danger: #b33d55;
+  --danger-soft: #fbecef;
+  --clinic-hero: #12394f;
+  --clinic-side: #0d2b3d;
+  --clinic-highlight: #51d0c4;
+  --clinic-onhero: #f5fbfc;
+  --radius: 13px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 3px rgb(20 47 65 / 5%), 0 7px 18px rgb(20 47 65 / 3%);
+  --ui-ring: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1b25;
+  --surface: #142936;
+  --surface-2: #1a3442;
+  --surface-3: #234653;
+  --text: #eaf3f6;
+  --muted: #a8bdc7;
+  --line: #2c4856;
+  --primary: #2dabc0;
+  --primary-hover: #48bfca;
+  --accent: #55cfc6;
+  --accent-soft: #183e45;
+  --focus: #65d9d0;
+  --success: #7edbb8;
+  --warning: #f0c77a;
+  --danger: #ff9eae;
+  --danger-soft: #482633;
+  --clinic-hero: #123b4e;
+  --clinic-side: #091f2c;
+  --clinic-highlight: #62d9ce;
+  --clinic-onhero: #f1f9fa;
+  --shadow: 0 8px 24px rgb(0 0 0 / 15%);
+}
+
+/* Estrutura geral: conteúdo alinhado, ritmo constante e fundo tranquilo. */
+html { scroll-behavior: smooth; }
+body.callmed-app,
+body.public-body,
+body.identity-body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.clinic-premium .app-main,
+.role-experience .app-main {
+  max-width: 1500px;
+  padding: clamp(20px, 2.6vw, 36px) clamp(16px, 3vw, 40px) 54px;
+}
+.nova-patient .app-main { max-width: 1280px; }
+.nova-admin .app-main { max-width: 1560px; }
+.role-experience .care-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.role-experience .care-page-body > * { min-width: 0; }
+.care-app .cm-caminho { margin: 0 0 16px; color: var(--muted); }
+.care-app .cm-caminho a { color: var(--primary); text-decoration: none; }
+.care-app .cm-caminho a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cabeçalho e navegação: logo limpa, identificação clara e item ativo discreto. */
+.clinic-premium .app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgb(16 43 61 / 4%);
+  backdrop-filter: none;
+}
+.clinic-premium .app-header-inner {
+  max-width: 1580px;
+  min-height: 72px;
+  padding-block: 9px;
+  gap: 18px;
+}
+.role-identity { border-color: var(--line); }
+.role-identity span { color: var(--muted); }
+.role-identity strong { color: var(--text); font-weight: 700; }
+.role-navigation {
+  background: var(--surface);
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 4px clamp(16px, 3vw, 40px);
+}
+.role-nav-inner { max-width: 1500px; gap: 4px; }
+.role-navigation .role-nav-inner a {
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 650;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+.role-navigation .role-nav-inner a:hover {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+  transform: none;
+}
+.role-navigation .role-nav-inner a[aria-current="page"] {
+  color: var(--primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+.role-navigation .role-nav-inner a[aria-current="page"]::after {
+  display: none;
+}
+.clinic-premium .header-tools :is(.v18-icon-button, .profile-trigger, .cm-search-shortcut) {
+  min-height: 42px;
+  border-radius: 9px;
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: none;
+}
+.clinic-premium .header-tools :is(.v18-icon-button, .profile-trigger, .cm-search-shortcut):hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--primary);
+  transform: none;
+}
+
+/* O cabeçalho claro precisa neutralizar o antigo dock escuro da barra de comando. */
+:root:not([data-theme="dark"]) .role-experience .role-brand .clinic-brand-logo { filter: none; }
+:root[data-theme="dark"] .role-experience .role-brand .clinic-brand-logo { filter: brightness(0) invert(1); }
+.role-experience .app-header .role-identity { border-color: var(--line); }
+.role-experience .app-header .role-identity span { color: var(--muted); }
+.role-experience .app-header .role-identity strong { color: var(--text); }
+.role-experience .app-header .cm-command-bar {
+  --dock-border: var(--line);
+  --dock-surface: var(--surface-2);
+  --dock-hover: var(--accent-soft);
+  --dock-ink: var(--text);
+  --dock-icon: var(--accent);
+}
+.role-experience .cm-command-bar .cm-search-shortcut {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: none;
+}
+.role-experience .cm-command-bar .cm-search-shortcut:hover { background: var(--accent-soft); border-color: var(--accent); }
+.role-experience .cm-command-bar .cm-command-symbol {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+  color: var(--accent);
+}
+.role-experience .cm-command-bar .cm-command-label strong { color: inherit; }
+.role-experience .cm-command-bar .cm-search-shortcut kbd {
+  color: var(--muted);
+  border-color: var(--line);
+}
+.role-experience .cm-command-utilities {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+.role-experience .cm-command-bar .cm-command-utilities .v18-icon-button {
+  color: var(--accent);
+}
+.role-experience .cm-command-bar .profile-trigger {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.role-experience .cm-command-bar .profile-trigger :is(strong, small) { color: var(--text); }
+.role-experience .cm-command-bar .profile-trigger small { color: var(--muted); }
+.role-experience .cm-command-bar .user-avatar { outline-color: var(--accent); }
+.role-experience .role-navigation {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Navegação lateral e móvel seguem a mesma assinatura azul-petróleo. */
+.clinic-premium .care-sidebar {
+  background: var(--clinic-side);
+  color: #edf7f8;
+  border-right: 1px solid color-mix(in srgb, var(--clinic-highlight) 20%, transparent);
+  box-shadow: none;
+}
+.clinic-premium .care-sidebar :is(.care-nav-label, .care-nav-group summary) { color: #b7cbd2; }
+.clinic-premium :is(.care-main-links, .care-nav-group) > a {
+  color: #dce9ed;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.clinic-premium :is(.care-main-links, .care-nav-group) > a > svg { color: #9bc3c9; }
+.clinic-premium :is(.care-main-links, .care-nav-group) > a:hover {
+  color: #fff;
+  background: #ffffff0d;
+}
+.clinic-premium :is(.care-main-links, .care-nav-group) > a[aria-current="page"] {
+  color: #fff;
+  background: color-mix(in srgb, var(--clinic-highlight) 15%, transparent);
+  box-shadow: inset 3px 0 0 var(--clinic-highlight);
+}
+.clinic-premium .callmed-mobile-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -3px 12px rgb(16 43 61 / 6%);
+  backdrop-filter: none;
+}
+.clinic-premium .callmed-mobile-nav :is(a, button) { color: var(--muted); }
+.clinic-premium .callmed-mobile-nav [aria-current="page"] {
+  color: var(--primary);
+  background: var(--accent-soft);
+}
+
+/* Faixas de título: azul profundo com detalhe turquesa, sem grafismos decorativos. */
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) {
+  border: 0;
+  border-inline-start: 4px solid var(--clinic-highlight);
+  border-radius: 11px;
+  background: var(--clinic-hero);
+  color: var(--clinic-onhero);
+  box-shadow: none;
+}
+.role-experience .portal-hero:not(.patient-hero) {
+  min-height: 0;
+  padding: clamp(21px, 2.5vw, 32px);
+}
+.role-experience .portal-hero::after,
+.role-experience .patient-hero::after,
+.clinic-premium .clinic-hero::after { display: none !important; }
+.nova-patient .patient-hero {
+  background: var(--clinic-hero) !important;
+  background-image: none !important;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(h1, h2) {
+  color: var(--clinic-onhero);
+  letter-spacing: -.025em;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(p, small, .portal-context,
+  .eyebrow, .cm25-kicker, .cm50-overline, .v16-eyebrow, .r3-overline) {
+  color: #d5e8ec;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm-page-heading,
+  .cm-section-cover, .cm50-booking-heading, .r3-reception-head) :is(.btn, .portal-action) {
+  background: #f4fbfc;
+  color: #12394f;
+  border: 1px solid #f4fbfc;
+  box-shadow: none;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm-page-heading,
+  .cm-section-cover, .cm50-booking-heading, .r3-reception-head) :is(.btn.secondary, .portal-secondary) {
+  background: transparent;
+  color: #f5fbfc;
+  border-color: #8eafb9;
+}
+
+/* Painéis e blocos: bordas consistentes, sombras leves e separação por conteúdo. */
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .cm25-panel, .v16-card, .panel, .j-card, .cm-account-card, .cm19-card,
+  .cm-action-panel, .cm21-form-card, .cm21-rule-group, .cm-room-card,
+  .cm-confirm-card, .cm-online-card, .cm-request-column, .cm-privacy-guide,
+  .cm-requests-filter-panel, .access-create-card, .cm19-data-card,
+  .cm19-history-card, .cm-room-create, .table-card, .cm25-form-card,
+  .cm25-aside-card, .cm25-section-card, .cm25-content-card,
+  .clinic-aside-card, .v18-card, .r3-content-card, .cm19-setting-card,
+  .cm19-integration-card, .cm25-detail-card, .care-next-visit,
+  .care-quick, .care-process, .care-history, .care-wait-card,
+  .cm9-journey, .cm9-action-panel, .cm9-recent, .cm9-doctor-list,
+  .cm9-clinical-focus, .cm9-doctor-bottom, .cm9-staff-lane,
+  .cm9-staff-activity, .cm9-admin-chart, .cm9-admin-priorities,
+  .cm9-admin-activity, .r25-today-agenda
+) {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: none;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(.cm25-kpi, .v16-stat, .care-outcomes article, .cm9-recent-item) {
+  border-color: var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(.cm25-kpi, .v16-stat, .care-outcomes article) strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+.role-experience :is(.v16-stat, .cm25-kpi, .care-outcomes article) { border-top: 2px solid var(--accent); }
+.role-experience :is(.v16-card, .cm25-panel, .cm-account-card, .cm-room-card,
+  .cm-online-card, .j-card, .cm-confirm-card, .v18-card) { border-radius: 13px; box-shadow: none; }
+
+/* Organização dos quatro perfis: mesmo ritmo, prioridade de cada rotina preservada. */
+.nova-patient .care-next-visit {
+  border-inline-start: 4px solid var(--accent);
+  padding: clamp(18px, 2.2vw, 26px);
+  gap: 14px 26px;
+}
+.nova-patient .clinic-action-grid { gap: 10px; }
+.nova-patient .clinic-action-grid :is(a, button) {
+  min-height: 118px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.nova-patient .clinic-action-grid :is(a, button):hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: none;
+}
+.nova-doctor .cm9-clinical-focus {
+  border-inline-start: 4px solid var(--accent);
+  border-top: 1px solid var(--line);
+  padding: 18px 20px;
+}
+.nova-staff .care-reception-outcomes,
+.nova-admin .care-outcomes {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.nova-staff .care-reception-outcomes article,
+.nova-admin .care-outcomes article {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.nova-staff .care-reception-queue { gap: 12px; }
+.nova-staff .care-reception-queue .cm9-staff-lane {
+  border-top: 2px solid var(--accent);
+  border-inline-start: 1px solid var(--line);
+  border-radius: 11px;
+}
+.nova-admin .r11-admin-desk { gap: 16px; }
+
+/* Agenda diária do atendente: leitura rápida em linhas, sem excesso de caixas. */
+.nova-staff .r25-today-agenda { padding: 18px 20px; }
+.r25-agenda-heading { border-color: var(--line); }
+.r25-agenda-heading h2 { color: var(--text); font-size: 1.12rem; }
+.r25-agenda-all, .r25-agenda-open { color: var(--primary); }
+.r25-agenda-item { border-color: var(--line); }
+.r25-agenda-status { border-radius: 5px; }
+
+/* Formulários: rótulos visíveis, campos da mesma altura e foco acessível. */
+.care-app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]), select, textarea) {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.care-app :is(input, select, textarea)::placeholder { color: var(--muted); opacity: .85; }
+.care-app :is(input, select, textarea):focus-visible {
+  outline: 0;
+  border-color: var(--focus);
+  box-shadow: var(--ui-ring);
+}
+.care-app :is(label, .form-label, .control-label) { color: var(--text); font-weight: 600; }
+.care-app :is(.form-text, .field-hint, .text-muted, .help-text) { color: var(--muted) !important; }
+
+/* Botões: azul para ação principal, contorno para ação secundária. */
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn:not(.secondary):not(.danger), .cm9-primary-btn, .identity-submit,
+  .cm-flow-primary-action, .r3-primary-action, .portal-action
+) {
+  min-height: 40px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+  font-weight: 650;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn:not(.secondary):not(.danger), .cm9-primary-btn, .identity-submit,
+  .cm-flow-primary-action, .r3-primary-action, .portal-action
+):hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #fff;
+  box-shadow: none;
+  transform: none;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn.secondary, .cm9-secondary-btn, .cm9-outline-btn, .identity-secondary,
+  .row-action, .cm50-minilink, .icon-button, .btn-link-clean
+) {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: none;
+  font-weight: 600;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn.secondary, .cm9-secondary-btn, .cm9-outline-btn, .identity-secondary,
+  .row-action, .cm50-minilink, .icon-button, .btn-link-clean
+):hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--primary);
+  transform: none;
+}
+.care-app :is(button, a, input, select, textarea):focus-visible { outline-color: var(--focus); }
+
+/* Tabelas: títulos e dados alinhados; divisões finas em vez de blocos pesados. */
+.role-experience :is(.cm-record-table, .v16-table, .cm-consult-table, .cm-table) {
+  color: var(--text);
+  border-color: var(--line);
+}
+.role-experience :is(.cm-record-table, .v16-table, .cm-consult-table, .cm-table) thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-size: .77rem;
+  font-weight: 700;
+}
+.role-experience :is(.cm-record-table, .v16-table, .cm-consult-table, .cm-table) tbody td {
+  border-bottom: 1px solid var(--line);
+}
+.role-experience tbody tr:hover > td { background: var(--surface-2); }
+.role-experience :is(.cm-record-table, .v16-table, .cm-consult-table, .cm-table) :is(th, td) {
+  padding-block: 11px;
+}
+
+/* Estados: cores de significado, sem competir com a marca. */
+.care-app :is(.badge, .status-badge, .status-pill, .mode-pill) { font-weight: 650; }
+.care-app :is(a, button):disabled { cursor: not-allowed; opacity: .58; }
+.care-app .alert { border-radius: 9px; box-shadow: none; }
+
+/* Páginas públicas e autenticação usam a mesma base, com conteúdo claro. */
+.public-body { background: var(--bg); color: var(--text); }
+.public-body .public-header { background: var(--surface); border-color: var(--line); }
+.public-body .r11-public-intro { background: var(--clinic-hero); border: 0; border-inline-start: 4px solid var(--clinic-highlight); box-shadow: none; }
+.identity-body .identity-showcase { background: var(--clinic-hero); border-radius: 13px; box-shadow: none; }
+.identity-body .identity-card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); }
+
+/* Acessibilidade e responsividade mantidas nos dois temas. */
+:root.callmed-high-contrast {
+  --bg: #fff; --surface: #fff; --surface-2: #fff; --surface-3: #eee;
+  --text: #000; --muted: #000; --line: #000; --primary: #064d72;
+  --primary-hover: #043b58; --accent: #006b72; --accent-soft: #e5f5f4;
+  --focus: #9a3500; --shadow: none; --clinic-hero: #102f43; --clinic-side: #102f43;
+}
+:root.callmed-high-contrast[data-theme="dark"] {
+  --bg: #000; --surface: #000; --surface-2: #080808; --surface-3: #171717;
+  --text: #fff; --muted: #fff; --line: #fff; --primary: #175d84;
+  --primary-hover: #26759c; --accent: #69e4df; --accent-soft: #16343d;
+  --focus: #ffcf62; --shadow: none;
+}
+@media (max-width: 1050px) {
+  .role-experience .app-main { padding-bottom: 104px; }
+  .role-experience .role-navigation { display: none; }
+}
+@media (max-width: 760px) {
+  .role-experience .app-main { padding: 18px 13px 105px; }
+  .role-experience .care-page-body { gap: 16px; }
+  .role-experience .portal-hero { padding: 19px 17px; }
+  .nova-patient .clinic-action-grid { gap: 8px; }
+  .nova-patient .clinic-action-grid :is(a, button) { min-height: 104px; padding: 12px; }
+}
+@media (max-width: 560px) {
+  .role-experience .app-main { padding-inline: 12px; }
+  .nova-staff .r25-today-agenda { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .clinic-premium *, .public-body *, .identity-body * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media print {
+  body.callmed-app, body.public-body, body.identity-body { background: #fff; color: #000; }
+  .clinic-premium .app-header, .clinic-premium .callmed-mobile-nav { display: none !important; }
+  .role-experience .app-main { max-width: none; padding: 0; }
+}

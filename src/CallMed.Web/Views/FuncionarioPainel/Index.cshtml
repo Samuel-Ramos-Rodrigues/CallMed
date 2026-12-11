@@ -1,0 +1,135 @@
+@model MKSANCrud.ViewModels.FuncionarioPainelViewModel
+@using System.Globalization
+@{
+    var admin = User.IsInRole("Admin");
+    ViewData["Title"] = admin ? "Gestão da clínica" : "Recepção";
+    var culturaPt = CultureInfo.GetCultureInfo("pt-BR");
+    var proximas = Model.ProximasConsultas.OrderBy(x => x.Data).ThenBy(x => x.Horario).Take(6).ToList();
+    var temDadosAgenda = Model.ConsultasPeriodoAgenda > 0;
+    var taxaConfirmacao = temDadosAgenda ? (int)Math.Round(Model.ConfirmadasPeriodoAgenda * 100.0 / Model.ConsultasPeriodoAgenda) : 0;
+    var taxaAguardando = temDadosAgenda ? (int)Math.Round(Model.AguardandoPeriodoAgenda * 100.0 / Model.ConsultasPeriodoAgenda) : 0;
+    var totalOutros = Math.Max(0, Model.ConsultasPeriodoAgenda - Model.ConfirmadasPeriodoAgenda - Model.AguardandoPeriodoAgenda);
+    var taxaOutros = temDadosAgenda ? Math.Max(0, 100 - taxaConfirmacao - taxaAguardando) : 0;
+    var rotuloPeriodo = Model.PeriodoAgenda switch
+    {
+        "hoje" => "hoje",
+        "proximos30" => "nos próximos 30 dias",
+        "proximos7" => "nos próximos 7 dias",
+        _ => "nos últimos 30 dias"
+    };
+}
+@if (admin)
+{
+<section class="r11-management cm9-admin cm10-page cm10-management" aria-labelledby="cm9-admin-title">
+  <header class="clinic-hero portal-hero r11-admin-heading">
+      <div class="portal-heading">
+        <p class="portal-context"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#chart"></use></svg>Gestão da clínica</p>
+        <h1 id="cm9-admin-title">Visão geral da clínica</h1>
+        <p>Acompanhe faltas, ocupação e horários recuperados pela fila de espera.</p>
+      </div><div class="portal-actions"><a class="portal-action" asp-controller="Relatorios" asp-action="Index"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#chart"></use></svg>Abrir relatórios</a></div>
+    </header>
+  <section class="cm9-admin-filters" aria-label="Períodos dos indicadores"><span>▦ &nbsp; AGENDA: @Model.InicioPeriodoAgenda.ToString("dd/MM", culturaPt) a @Model.FimPeriodoAgenda.ToString("dd/MM", culturaPt) · VAGAS RECUPERADAS: MÊS ATUAL</span><a asp-controller="Operacao" asp-action="Index">Ver indicadores detalhados ↗</a></section>
+  <section class="care-outcomes" aria-label="Resultados da clínica">
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#calendar"></use></svg>Taxa de faltas</span><strong>@(Model.ConsultasMes > 0 ? Model.TaxaAbsenteismo.ToString("0.0", culturaPt) + "%" : "—")</strong><small>@Model.AusenciasMes ausências · mês atual</small></article>
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#calendar-check"></use></svg>Ocupação da agenda</span><strong>@Model.OcupacaoAgenda.ToString("0.0", culturaPt)%</strong><small>Indicador calculado pela plataforma</small></article>
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#user-round-check"></use></svg>Vagas recuperadas</span><strong>@Model.VagasRecuperadasListaEspera</strong><small>Encaixes registrados · mês atual</small></article>
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clock"></use></svg>Fila de espera</span><strong>@Model.ListaEsperaAtiva</strong><small>Pedidos ativos</small></article>
+  </section>
+  <div class="cm9-admin-dashboard r11-admin-desk">
+    <section class="cm9-admin-chart" aria-labelledby="cm9-chart-title">
+      <div class="cm9-card-heading"><div><h2 id="cm9-chart-title">Situação da agenda</h2><p>Distribuição das consultas @rotuloPeriodo. Canceladas não entram no cálculo.</p></div></div>
+      <form class="cm9-agenda-period" method="get" asp-controller="FuncionarioPainel" asp-action="Index" aria-label="Escolher período da situação da agenda">
+        <input type="hidden" name="dias" value="@Model.PeriodoDias" />
+        <label for="cm9-agenda-period-select">Período da agenda</label>
+        <select id="cm9-agenda-period-select" name="periodoAgenda">
+          <option value="hoje" selected="@(Model.PeriodoAgenda == "hoje")">Hoje</option>
+          <option value="proximos7" selected="@(Model.PeriodoAgenda == "proximos7")">Próximos 7 dias</option>
+          <option value="proximos30" selected="@(Model.PeriodoAgenda == "proximos30")">Próximos 30 dias</option>
+          <option value="ultimos30" selected="@(Model.PeriodoAgenda == "ultimos30")">Últimos 30 dias</option>
+        </select>
+        <button class="cm9-secondary-btn" type="submit">Aplicar</button>
+      </form>
+      <div class="cm9-chart-content">
+        @if (temDadosAgenda)
+        {
+          <div class="cm9-status-chart" role="img" aria-label="@taxaConfirmacao por cento confirmadas, @taxaAguardando por cento aguardando e @taxaOutros por cento em outros estados" style="--c1:@(taxaConfirmacao)%;--c2:@(taxaAguardando)%;"><span><strong>@taxaConfirmacao%</strong><small>confirmadas ou remarcadas</small></span></div>
+        }
+        else
+        {
+          <div class="cm9-chart-empty" role="status" aria-live="polite"><span class="cm9-chart-empty-icon" aria-hidden="true">▦</span><strong>Sem consultas neste período</strong><p>Não há consultas não canceladas @(rotuloPeriodo). Experimente outro período para consultar os agendamentos existentes.</p><span class="cm9-chart-empty-hint">O gráfico será exibido quando houver consultas.</span></div>
+        }
+        <div class="cm9-chart-legend">
+          <div><i class="cm9-legend-ok"></i><span>Confirmadas e remarcadas</span><strong>@Model.ConfirmadasPeriodoAgenda</strong></div>
+          <div><i class="cm9-legend-wait"></i><span>Aguardando</span><strong>@Model.AguardandoPeriodoAgenda</strong></div>
+          <div><i class="cm9-legend-other"></i><span>Outros estados</span><strong>@totalOutros</strong></div>
+          <p><strong>@Model.ConsultasPeriodoAgenda consultas</strong> de @Model.InicioPeriodoAgenda.ToString("dd/MM/yyyy") a @Model.FimPeriodoAgenda.ToString("dd/MM/yyyy"). Dados reais, sem estimativas.</p>
+        </div>
+      </div>
+    </section>
+    <aside class="cm9-admin-priorities" aria-labelledby="cm9-priorities-title"><div class="cm9-card-heading"><div><h2 id="cm9-priorities-title">Alertas e pendências</h2><p>O que merece atenção da equipe.</p></div></div><nav aria-label="Prioridades administrativas"><a asp-controller="RecepcaoPendencias" asp-action="Index"><span class="cm9-priority-icon cm9-priority-warn">!</span><span><strong>@Model.SolicitacoesPendentes solicitações pendentes</strong><small>@Model.SolicitacoesAtrasadas atrasadas</small></span><b>›</b></a><div class="cm9-priority-summary"><strong>@Model.AguardandoHoje aguardando confirmação hoje</strong><small>Confira o indicador de confirmações acima.</small></div></nav><a class="cm9-primary-btn cm9-block-btn" asp-controller="Organizacao" asp-action="Index">Abrir gestão da clínica ↗</a></aside>
+  </div>
+  <section class="cm9-admin-activity"><div class="cm9-section-top"><div><span class="cm9-overline">MOVIMENTAÇÃO DO DIA</span><h2>Próximos atendimentos</h2></div></div>@if (proximas.Any()) { <div class="cm9-activity-grid">@foreach (var c in proximas) { <a asp-controller="Jornada" asp-action="Consulta" asp-route-id="@c.Id"><time>@c.Data.ToString("dd/MM") · @c.Horario</time><span><strong>@(c.Paciente?.Nome ?? "Paciente")</strong><small>@(c.Medico?.Nome ?? "Profissional")</small></span><em>@c.Status</em><b aria-hidden="true">›</b></a> }</div> } else { <p class="cm9-empty">Não há consultas nesta lista.</p> }</section>
+</section>
+}
+else
+{
+<section class="r11-reception cm9-staff cm10-page cm10-reception" aria-labelledby="cm9-staff-title">
+  <header class="clinic-hero portal-hero cm9-staff-heading">
+      <div class="portal-heading">
+        <p class="portal-context"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#headset"></use></svg>Recepção <span class="portal-date">@Model.Hoje.ToString("dddd, dd/MM", culturaPt)</span></p>
+        <h1 id="cm9-staff-title">Recepção de hoje</h1>
+        <p>Confira os horários, as confirmações e os atendimentos previstos para hoje.</p>
+      </div><div class="portal-actions"><a class="portal-action" asp-controller="Consulta" asp-action="Create"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#plus"></use></svg>Novo agendamento</a></div>
+    </header>
+  <section class="care-outcomes care-reception-outcomes" aria-label="Situação de hoje">
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#calendar"></use></svg>Consultas de hoje</span><strong>@Model.ConsultasHoje</strong><small>@Model.ConfirmadasHoje confirmadas</small></article>
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#bell"></use></svg>A confirmar</span><strong>@Model.AguardandoHoje</strong><small>Respostas pendentes</small></article>
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clock"></use></svg>Fila de espera</span><strong>@Model.ListaEsperaAtiva</strong><small>Pedidos ativos</small></article>
+    <article><span class="metric-label"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clipboard"></use></svg>Solicitações</span><strong>@Model.SolicitacoesPendentes</strong><small>@Model.SolicitacoesAtrasadas atrasadas</small></article>
+  </section>
+  <section class="cm9-staff-activity r25-today-agenda" aria-labelledby="r25-today-agenda-title">
+    <header class="r25-agenda-heading">
+      <div>
+        <h2 id="r25-today-agenda-title">Próximas consultas de hoje</h2>
+        <p>@Model.ProximasConsultasHoje.Count @(Model.ProximasConsultasHoje.Count == 1 ? "consulta restante" : "consultas restantes")</p>
+      </div>
+      <a class="r25-agenda-all" asp-controller="Agenda" asp-action="Index">Abrir agenda completa</a>
+    </header>
+    @if (Model.ProximasConsultasHoje.Count > 0)
+    {
+      <ol class="r25-agenda-list">
+        @foreach (var c in Model.ProximasConsultasHoje)
+        {
+          var situacaoConsulta = c.Status switch
+          {
+              ConsultaStatus.Pendente => "Aguardando confirmação",
+              ConsultaStatus.Confirmada => "Confirmada",
+              ConsultaStatus.Remarcada => "Remarcada",
+              _ => c.Status
+          };
+          <li class="r25-agenda-item">
+            <time class="r25-agenda-time">@c.Horario</time>
+            <span class="r25-agenda-patient"><strong>@(c.Paciente?.Nome ?? "Paciente")</strong><small>@(TipoPagamentoConsulta.Normalizar(c.TipoPagamento) == TipoPagamentoConsulta.Convenio ? "Convênio" : "Particular")</small></span>
+            <span class="r25-agenda-professional"><strong>@(c.Medico?.Nome ?? "Profissional")</strong><small>@(string.IsNullOrWhiteSpace(c.Medico?.Especialidade) ? "Especialidade não informada" : c.Medico!.Especialidade)</small></span>
+            <span class="r25-agenda-status" data-status="@c.Status">@situacaoConsulta</span>
+            <a class="r25-agenda-open" asp-controller="Jornada" asp-action="Consulta" asp-route-id="@c.Id">Abrir consulta <span aria-hidden="true">›</span></a>
+          </li>
+        }
+      </ol>
+    }
+    else
+    {
+      <p class="r25-agenda-empty">@(Model.ConsultasHoje == 0 ? "Nenhuma consulta agendada para hoje." : "Não há mais consultas previstas para hoje.")</p>
+    }
+  </section>
+    <div class="r11-reception-desk role-reception-workspace">
+  <div class="cm9-staff-board care-reception-queue">
+    <section class="cm9-staff-lane" aria-labelledby="cm9-pending-title"><header><div><span class="cm9-lane-symbol"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clipboard"></use></svg></span><h2 id="cm9-pending-title">Pendências</h2></div><strong>@Model.SolicitacoesPendentes</strong></header><p>Solicitações que precisam de retorno da recepção.</p><nav><a asp-controller="RecepcaoPendencias" asp-action="Index"><span>Exceções e chegadas<small>Prioridades da recepção</small></span><b>Resolver ›</b></a><a asp-controller="Solicitacoes" asp-action="Index"><span>Solicitações em análise<small>@Model.SolicitacoesAtrasadas atrasadas</small></span><b>Ver ›</b></a><a asp-controller="ListaEspera" asp-action="Index"><span>Fila de espera<small>Acompanhar ofertas e prioridades</small></span><b>Ver ofertas ›</b></a></nav></section>
+    <section class="cm9-staff-lane" aria-labelledby="cm9-confirm-title"><header><div><span class="cm9-lane-symbol cm9-green"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#check"></use></svg></span><h2 id="cm9-confirm-title">Confirmações</h2></div><strong>@Model.AguardandoHoje</strong></header><p>Respostas pendentes e registro de presença.</p><nav><a asp-controller="Confirmacoes" asp-action="Index"><span>Aguardando resposta<small>@Model.AguardandoHoje @(Model.AguardandoHoje == 1 ? "confirmação" : "confirmações")</small></span><b>Confirmar ›</b></a><a asp-controller="Agenda" asp-action="Index"><span>Agenda diária<small>@Model.ConsultasHoje @(Model.ConsultasHoje == 1 ? "consulta prevista" : "consultas previstas")</small></span><b>Abrir ›</b></a><a asp-controller="Checkin" asp-action="Terminal"><span>Check-in digital<small>Chegada e presença dos pacientes</small></span><b>Abrir terminal ›</b></a></nav></section>
+    <section class="cm9-staff-lane" aria-labelledby="cm9-priority-title"><header><div><span class="cm9-lane-symbol cm9-red"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#flag"></use></svg></span><h2 id="cm9-priority-title">Atendimentos</h2></div><strong>@Model.ConversasAbertas</strong></header><p>Mensagens de pacientes e salas de teleconsulta.</p><nav><a asp-controller="Atendimento" asp-action="Index"><span>Conversas em andamento<small>Mensagens recebidas</small></span><b>Atender ›</b></a><a asp-controller="Salas" asp-action="Index" asp-route-aba="online"><span>Teleconsultas<small>Salas em andamento</small></span><b>Abrir ›</b></a><a asp-controller="Paciente" asp-action="Index"><span>Pacientes<small>Consultar cadastros</small></span><b>Ver ›</b></a></nav></section>
+  </div>
+
+
+  </div>
+</section>
+}

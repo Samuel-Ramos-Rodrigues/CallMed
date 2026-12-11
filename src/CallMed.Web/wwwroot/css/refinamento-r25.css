@@ -1,0 +1,178 @@
+/* CallMed R25 — acabamento mais sóbrio e foco na rotina da clínica. */
+:root {
+  --radius: 12px;
+  --radius-sm: 9px;
+  --shadow: 0 2px 8px rgb(27 31 54 / 5%);
+  --clinic-hero: #292a43;
+  --clinic-side: #20243a;
+}
+:root[data-theme="dark"] {
+  --shadow: 0 2px 10px rgb(0 0 0 / 14%);
+  --clinic-hero: #24243b;
+  --clinic-side: #171b2e;
+}
+
+/* Fundo e cabeçalho sem brilhos ou transparências decorativas. */
+body.callmed-app,
+body.public-body,
+body.identity-body {
+  background-image: none;
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  text-rendering: auto;
+}
+.clinic-premium .app-header {
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.clinic-premium .callmed-mobile-nav {
+  background: var(--surface);
+  box-shadow: 0 -2px 8px rgb(20 24 43 / 7%);
+  backdrop-filter: none;
+}
+
+/* Banners com cor sólida e sem grafismos de fundo. */
+.role-experience .portal-hero:not(.patient-hero) {
+  min-height: 0;
+  padding: clamp(22px, 2.5vw, 32px);
+  border: 1px solid #42445c;
+  border-radius: 12px;
+  background: #292a43;
+  box-shadow: none;
+}
+.nova-doctor .portal-hero:not(.patient-hero) { background: #203b40; border-color: #3e5b60; }
+.nova-admin .portal-hero:not(.patient-hero) { background: #292a43; border-color: #45445f; }
+.role-experience .portal-hero:not(.patient-hero)::after,
+.clinic-premium .clinic-hero:not(.patient-hero)::after { display: none; }
+.role-experience .portal-hero h1 {
+  font-size: clamp(1.7rem, 2.8vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.role-experience .portal-hero .portal-context {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 650;
+}
+.role-experience .portal-hero .portal-heading > h1 + p { font-size: .96rem; }
+
+/* Cartões e indicadores com bordas discretas, sem sombras grandes. */
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .cm25-panel, .v16-card, .panel, .j-card, .cm-account-card, .cm19-card,
+  .cm-action-panel, .cm21-form-card, .cm-room-card, .cm-confirm-card,
+  .cm-online-card, .cm-request-column, .cm-privacy-guide, .access-create-card,
+  .table-card, .cm25-form-card, .cm25-aside-card, .cm25-section-card,
+  .cm25-content-card, .clinic-aside-card, .v18-card, .r3-content-card,
+  .cm19-setting-card, .cm19-integration-card, .cm25-detail-card,
+  .cm9-journey, .cm9-action-panel, .cm9-recent, .cm9-doctor-list,
+  .cm9-clinical-focus, .cm9-doctor-bottom, .cm9-staff-lane,
+  .cm9-staff-activity, .cm9-admin-chart, .cm9-admin-priorities,
+  .cm9-admin-activity
+) {
+  border-radius: 12px;
+  box-shadow: none;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(.cm25-kpi, .v16-stat, .care-outcomes article, .cm9-recent-item) {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.clinic-premium .care-outcomes article { border-top-width: 1px; }
+
+/* Ações simples: cor sólida, sem brilho ou deslocamento no hover. */
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn:not(.secondary):not(.danger), .cm9-primary-btn, .identity-submit,
+  .cm-flow-primary-action, .r3-primary-action, .portal-action
+) {
+  border-radius: 9px;
+  background: var(--primary);
+  box-shadow: none;
+  font-weight: 650;
+  transition: background-color .14s ease, border-color .14s ease;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn:not(.secondary):not(.danger), .cm9-primary-btn, .identity-submit,
+  .cm-flow-primary-action, .r3-primary-action, .portal-action
+):hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: none;
+  transform: none;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .btn.secondary, .cm9-secondary-btn, .cm9-outline-btn, .identity-secondary,
+  .row-action, .cm50-minilink, .icon-button, .btn-link-clean
+) {
+  border-radius: 9px;
+  font-weight: 650;
+}
+:is(.clinic-premium, .public-body, .identity-body) :is(
+  .eyebrow, .cm25-kicker, .cm9-overline, .v16-eyebrow, .r3-overline, .care-eyebrow
+) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.role-navigation .role-nav-inner a { border-radius: 8px; }
+.role-navigation .role-nav-inner a:hover { transform: none; }
+
+/* Próximas consultas na recepção: lista de trabalho, não cartões decorativos. */
+.nova-staff .r25-today-agenda {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.r25-agenda-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.r25-agenda-heading h2 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -.015em; }
+.r25-agenda-heading p { margin: 4px 0 0; color: var(--muted); font-size: .84rem; }
+.r25-agenda-all { color: var(--accent); font-size: .84rem; font-weight: 650; text-decoration: none; }
+.r25-agenda-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.r25-agenda-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.r25-agenda-item {
+  display: grid;
+  grid-template-columns: 66px minmax(150px, 1.2fr) minmax(145px, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.r25-agenda-item:last-child { border-bottom: 0; }
+.r25-agenda-time { color: var(--text); font-size: .95rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.r25-agenda-patient, .r25-agenda-professional { display: grid; gap: 3px; min-width: 0; }
+.r25-agenda-patient strong, .r25-agenda-professional strong { overflow: hidden; color: var(--text); font-size: .88rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.r25-agenda-patient small, .r25-agenda-professional small { overflow: hidden; color: var(--muted); font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
+.r25-agenda-status { padding: 4px 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: .72rem; font-weight: 650; white-space: nowrap; }
+.r25-agenda-status[data-status="Confirmada"], .r25-agenda-status[data-status="Remarcada"] { border-color: color-mix(in srgb, var(--success) 38%, var(--line)); color: var(--success); }
+.r25-agenda-status[data-status="Pendente"] { border-color: color-mix(in srgb, var(--warning) 38%, var(--line)); color: var(--warning); }
+.r25-agenda-open { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: .8rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.r25-agenda-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.r25-agenda-empty { margin: 0; padding: 22px 4px 5px; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 980px) {
+  .r25-agenda-item { grid-template-columns: 60px minmax(130px, 1fr) minmax(120px, 1fr); gap: 10px; }
+  .r25-agenda-status { justify-self: start; grid-column: 2; }
+  .r25-agenda-open { grid-column: 3; grid-row: 2; justify-self: end; }
+}
+@media (max-width: 600px) {
+  .nova-staff .r25-today-agenda { padding: 15px 13px; }
+  .r25-agenda-heading { align-items: flex-start; flex-direction: column; }
+  .r25-agenda-item { grid-template-columns: 54px minmax(0, 1fr); gap: 7px 11px; padding: 12px 0; }
+  .r25-agenda-time { grid-row: 1 / span 2; align-self: start; padding-top: 2px; }
+  .r25-agenda-patient { grid-column: 2; }
+  .r25-agenda-professional { grid-column: 2; }
+  .r25-agenda-status { grid-column: 2; grid-row: auto; }
+  .r25-agenda-open { grid-column: 2; grid-row: auto; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clinic-premium *, .public-body *, .identity-body * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

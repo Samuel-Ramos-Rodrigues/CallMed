@@ -1,0 +1,87 @@
+/* R17 — workflow controls; server fields and form actions remain unchanged. */
+.booking-enhanced{min-width:0}
+.booking-enhanced [hidden]{display:none!important}
+.booking-enhanced .cm-booking-progress{margin:0 0 8px}
+.booking-enhanced .cm19-booking-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0;margin:0;list-style:none}
+.booking-enhanced .cm19-booking-steps>li{padding:0!important;min-height:0!important;outline:none!important;border:0;background:transparent;box-shadow:none}
+.booking-step-control{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;width:100%;padding:7px 5px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--text);font-size:.77rem;font-weight:700;text-align:center;line-height:1.2}
+.booking-step-control b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--surface-3);flex:none}
+.booking-enhanced [data-state=current] .booking-step-control{background:var(--accent-soft);border:2px solid var(--accent);color:var(--accent)}
+.booking-enhanced [data-state=complete] .booking-step-control{color:var(--success)}
+.booking-enhanced [data-state=upcoming] .booking-step-control:disabled{opacity:.58}
+.booking-enhanced .cm19-booking-section{margin:0;padding:16px;gap:10px}
+.booking-enhanced .cm19-booking-section-head{gap:3px}.booking-enhanced .cm19-booking-section-head :is(h2,p){margin:0}
+.booking-enhanced .cm19-booking-section-head h2{font-size:1.15rem}
+.booking-enhanced .cm-modalidade{padding:10px 16px;min-width:0}.booking-enhanced .cm-modalidade>p{margin:0 0 6px}
+.booking-enhanced .booking-native-choice{padding:0;background:transparent;border:0;box-shadow:none;min-width:0}.booking-native-choice summary{font-size:.8rem;color:var(--accent);cursor:pointer;width:fit-content;margin-bottom:5px}.booking-native-choice select{width:100%}
+.booking-enhanced :is(.cm19-specialty-grid,.cm19-choice-grid,.cm19-time-choices){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px;min-width:0}
+.booking-enhanced #cm19DoctorChoices{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-height:244px;overflow:auto;align-content:start;padding:4px}
+.booking-enhanced #cm19SpecialtyGrid{max-height:220px;overflow:auto;align-content:start;padding:4px}
+.booking-enhanced #cm19TimeChoices{max-height:208px;overflow:auto;align-content:start;padding:4px}
+.booking-enhanced :is(.cm19-doctor-option,.cm19-time-option,.cm19-smart-slot,.cm-calendar-nav-button,.cm19-specialty-option){appearance:none;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 12px;font-weight:700;line-height:1.35;min-width:0;white-space:normal;text-align:left;box-shadow:none}
+.booking-enhanced :is(.cm19-doctor-option,.cm19-smart-slot){display:flex;gap:12px;align-items:center;width:100%}
+.booking-enhanced .cm19-doctor-option .avatar{display:grid;place-items:center;width:40px;height:40px;background:var(--accent-soft);color:var(--accent);border-radius:13px;flex:none;font-size:1.1rem}
+.booking-enhanced .cm19-doctor-option>span:nth-child(2),.booking-enhanced .cm19-smart-slot>span{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere}
+.booking-enhanced :is(.cm19-doctor-option,.cm19-smart-slot) small{font-weight:500;color:var(--muted);display:block}.booking-enhanced .cm19-doctor-option>b{color:var(--accent);font-size:1.25rem}
+.booking-enhanced .cm19-smart-slot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.booking-enhanced .cm19-smart-slot>svg{width:24px;height:24px}
+.booking-enhanced .cm19-time-option{text-align:center;min-height:46px}
+.booking-enhanced :is(.cm19-doctor-option,.cm19-time-option,.cm19-specialty-option):is(.selected,[aria-pressed=true]){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.booking-enhanced :is(.cm19-doctor-option,.cm19-time-option,.cm19-specialty-option,.cm-calendar-nav-button):hover:not(:disabled){border-color:var(--accent)}
+.booking-enhanced .cm-booking-calendar{padding:12px;margin:0}.booking-enhanced .cm-booking-calendar-title{display:grid;gap:3px}.booking-enhanced .cm-booking-calendar-nav{display:flex;gap:8px}.booking-enhanced .cm-calendar-nav-button{display:grid;place-items:center;min-height:38px;width:40px;padding:0;font-size:1.25rem;text-align:center}.booking-enhanced .cm-calendar-date{min-height:38px}.booking-enhanced .cm-booking-calendar-days{gap:4px}
+.booking-wizard-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.booking-wizard-nav>span{color:var(--muted);font-size:.78rem;text-align:center}.booking-wizard-nav .btn{min-height:44px;white-space:normal}
+.booking-enhanced .cm19-booking-actions{margin:0;padding:4px 0;gap:10px}.booking-enhanced .cm19-booking-actions .btn.secondary{font-size:.82rem}.booking-enhanced .cm-booking-summary{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font-weight:700;overflow-wrap:anywhere}
+.role-experience .cm50-booking-heading{padding:0 0 12px;margin:0 0 12px}.role-experience .cm50-booking-heading h1{font-size:clamp(1.55rem,2.4vw,2.1rem);margin:0 0 6px}.role-experience .cm50-booking-heading p{margin:0}.role-experience .r11-booking-desk{grid-template-columns:minmax(0,1fr) minmax(210px,260px);gap:14px}.role-experience .cm50-booking-form{padding:16px;gap:10px}.role-experience .cm50-booking-guide{padding:16px}.role-experience .cm50-booking-guide p{font-size:.85rem}
+/* Patient home: compact information and disclosure for secondary content. */
+.nova-patient [data-page='Home/Index'] .r11-dashboard{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.nova-patient [data-page='Home/Index'] .care-welcome{grid-column:1/-1;min-height:0;padding:16px 22px;box-shadow:none}.nova-patient [data-page='Home/Index'] .care-welcome h1{font-size:clamp(1.65rem,3vw,2.35rem);margin:0 0 5px}.nova-patient [data-page='Home/Index'] .care-welcome p{margin:0}.nova-patient .patient-home-compact{grid-column:1;grid-row:2}.nova-patient .patient-home-compact .care-next-visit{grid-template-columns:1fr;gap:10px;padding:18px;border-radius:18px}.nova-patient .patient-home-compact .care-next-visit :is(.care-appointment,.care-empty,.care-text-link){grid-column:auto;grid-row:auto}.nova-patient .patient-home-compact .care-next-visit .care-hint{font-size:.82rem;margin:0}.nova-patient .patient-home-compact .care-empty{padding:6px 0}.nova-patient [data-page='Home/Index'] .care-quick{grid-column:2;grid-row:2;padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:18px}.nova-patient [data-page='Home/Index'] .clinic-section-head{margin:0 0 10px}.nova-patient [data-page='Home/Index'] .clinic-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nova-patient [data-page='Home/Index'] .clinic-action-grid :is(a,button){min-height:74px;padding:10px;display:flex;align-items:center;gap:9px;border-radius:12px;text-align:left}.nova-patient [data-page='Home/Index'] .clinic-action-grid :is(a,button)>svg{width:22px;height:22px;padding:0;background:transparent;flex:none}.nova-patient [data-page='Home/Index'] .clinic-action-grid :is(a,button)>b{margin-left:auto;position:static}.nova-patient [data-page='Home/Index'] .clinic-action-grid strong{font-size:.86rem}.nova-patient [data-page='Home/Index'] .clinic-action-grid small{font-size:.74rem}.nova-patient .patient-home-details{grid-column:1/-1;padding:12px 16px;border-radius:14px;margin:0}.nova-patient .patient-home-details>summary{cursor:pointer;color:var(--text);font-weight:750}.nova-patient .patient-home-details>summary span{color:var(--muted);font-size:.8rem}.nova-patient .patient-home-details[open]>summary{margin-bottom:12px}.nova-patient .patient-home-details .r11-records{max-height:210px;overflow:auto}.nova-patient .patient-process-content h2{font-size:1rem}.nova-patient .patient-process-content li{padding:10px}
+@media(max-width:900px){.role-experience .r11-booking-desk{grid-template-columns:1fr}.role-experience .cm50-booking-guide{padding:10px 14px}.role-experience .cm50-booking-guide .cm-booking-guide-copy{display:none}.nova-patient [data-page='Home/Index'] .r11-dashboard{grid-template-columns:1fr}.nova-patient .patient-home-compact,.nova-patient [data-page='Home/Index'] .care-quick{grid-column:1;grid-row:auto}}
+@media(max-width:540px){.booking-enhanced .booking-step-control{flex-direction:column;min-height:52px;font-size:.65rem;padding:5px 2px}.booking-enhanced .cm19-booking-section,.role-experience .cm50-booking-form{padding:10px}.booking-enhanced .cm-calendar-date{min-height:34px;padding:2px}.booking-wizard-nav>span{display:none}.booking-wizard-nav .btn{font-size:.78rem}.nova-patient [data-page='Home/Index'] .clinic-action-grid{grid-template-columns:1fr}.nova-patient [data-page='Home/Index'] .clinic-action-grid :is(a,button){min-height:60px}}
+
+.cm50-booking .cm50-booking-form { grid-template-columns:minmax(0,1fr); min-inline-size:0; }
+.cm50-booking-form > *, .cm-booking-progress, .booking-step-control > span { min-inline-size:0; }
+.booking-enhanced .booking-step-control {max-inline-size:100%; white-space:normal; overflow-wrap:anywhere}
+@media(max-width:380px) {
+  .booking-enhanced .cm19-booking-steps {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .booking-wizard-nav {display:grid; grid-template-columns:minmax(0,1fr)}
+  .cm50-booking-form .btn {max-width:100%; white-space:normal}
+}
+@media(min-width:1400px) {
+  .role-experience .app-main:has(.cm50-booking) {max-width:1540px}
+  .role-experience .cm50-booking {width:100%; max-width:none}
+}
+
+/* The scheduling receipt mirrors choices from the same form and survives backward navigation. */
+@media screen {
+  .cm50-booking .cm50-booking-guide { display:grid; gap:14px; padding:0; border:0; background:none; box-shadow:none; }
+  .booking-ticket { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+  .booking-ticket[hidden] { display:none; }
+  .booking-ticket header { display:flex; align-items:center; gap:10px; padding:16px; background:var(--accent-soft); color:var(--accent); }
+  .booking-ticket header h2 { color:inherit; margin:0; }
+  .booking-ticket dl { margin:0; padding:0 16px; }
+  .booking-ticket dl>div { padding:11px 0; display:grid; gap:3px; }
+  .booking-ticket dl>div+div { border-top:1px dashed var(--line); }
+  .booking-ticket dt { color:var(--muted); font-size:.78rem; }
+  .booking-ticket dd { margin:0; font-weight:750; color:var(--text); overflow-wrap:anywhere; }
+  .booking-ticket dd.booking-pending { color:var(--muted); font-weight:500; }
+  .clinic-premium .cm50-booking .cm-booking-waitlist-link { display:grid; align-content:start; background:var(--surface); padding:14px; gap:5px; }
+  .cm50-booking .booking-enhanced .cm-modalidade-opcao { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; padding:14px; border-radius:14px; }
+  .cm-modalidade-opcao .modality-icon { grid-column:1; grid-row:1; color:var(--accent); background:var(--accent-soft); width:2.5rem; height:2.5rem; padding:8px; border-radius:11px; }
+  .cm50-booking .booking-enhanced .cm-modalidade-opcao>span { grid-column:2; grid-row:1; }
+  .cm50-booking .booking-enhanced .cm-modalidade-opcao input { grid-column:3; grid-row:1; }
+  .cm50-booking .booking-enhanced .cm-modalidade-opcao:has(input:checked) { box-shadow:inset 0 0 0 1px var(--accent); }
+  .cm50-booking .booking-enhanced [data-state=current] .booking-step-control b { background:var(--primary); color:white; }
+  .cm50-booking .booking-enhanced [data-state=complete] .booking-step-control b { background:var(--success); color:var(--surface); }
+  .cm50-booking .booking-enhanced .booking-step-control { border-radius:10px; }
+  .cm-salas .cm-summary-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:10px; }
+  .cm-salas .cm-summary-strip > div { display:grid; gap:3px; align-content:start; padding:14px 18px; border-radius:12px; background:var(--surface); border:1px solid var(--line); border-inline-start:4px solid var(--accent); }
+  .cm-salas .cm-summary-strip strong { font-size:1.55rem; font-variant-numeric:tabular-nums; }
+  .cm-salas .cm-online-time { display:grid; align-content:center; gap:3px; padding:12px; border-radius:12px; color:var(--accent); background:var(--accent-soft); }
+  .cm-salas .cm-online-time strong { font-size:1.35rem; font-variant-numeric:tabular-nums; }
+  .cm-salas .cm-filter-bar { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+  .cm-salas .cm-section-tabs a[aria-current=page] { color:var(--accent); box-shadow:inset 0 -3px var(--accent); }
+  @media (max-width:600px) {
+    .cm50-booking .booking-enhanced .cm-modalidade-opcao { grid-template-columns:minmax(0,1fr) auto; }
+    .cm-modalidade-opcao .modality-icon { display:none; }
+    .cm50-booking .booking-enhanced .cm-modalidade-opcao>span { grid-column:1; }
+    .cm50-booking .booking-enhanced .cm-modalidade-opcao input { grid-column:2; }
+  }
+}

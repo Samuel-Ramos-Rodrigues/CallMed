@@ -1,0 +1,322 @@
+{
+  "scope": "Actual Razor markup with tag helpers resolved statically, real styles; no server/authentication",
+  "cases": 45,
+  "passed": 45,
+  "results": [
+    {
+      "page": "home",
+      "width": 320,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 320,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 320,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 1920,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 1920,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "home",
+      "width": 1920,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 320,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 320,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 320,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 390,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 390,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 390,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 768,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 768,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 768,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 1280,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 1280,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 1280,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 1920,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 1920,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "logout",
+      "width": 1920,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 320,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 320,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 320,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 390,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 390,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 390,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 768,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 768,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 768,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 1280,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 1280,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 1280,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 1920,
+      "theme": "light",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 1920,
+      "theme": "dark",
+      "accessibility": false,
+      "failures": []
+    },
+    {
+      "page": "denied",
+      "width": 1920,
+      "theme": "light",
+      "accessibility": true,
+      "failures": []
+    }
+  ]
+}

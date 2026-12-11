@@ -1,0 +1,129 @@
+﻿hook;referencia_literal_js;referencia_literal_css;views
+data-a11y-read;True;False;Views/Shared/_Layout.cshtml
+data-a11y-reset;True;False;Views/Shared/_Layout.cshtml
+data-a11y-status;True;False;Views/Shared/_Layout.cshtml
+data-a11y-stop-read;True;False;Views/Shared/_Layout.cshtml
+data-a11y-toggle;True;False;Views/Home/Index.cshtml | Views/Shared/_Layout.cshtml
+data-aba;False;False;Views/MinhaConta/Index.cshtml | Views/Salas/Index.cshtml
+data-account-a11y;True;False;Views/MinhaConta/Index.cshtml
+data-account-change-photo;True;False;Views/MinhaConta/Index.cshtml
+data-account-choose-file;True;False;Views/MinhaConta/Index.cshtml
+data-account-data;True;False;Views/MinhaConta/Index.cshtml
+data-account-email-password;True;False;Views/MinhaConta/Index.cshtml
+data-account-insurance;True;False;Views/MinhaConta/Index.cshtml
+data-account-page;True;False;Views/MinhaConta/Index.cshtml
+data-account-panel;True;False;Views/MinhaConta/Index.cshtml
+data-account-photo;True;False;Views/MinhaConta/Index.cshtml
+data-account-photo-initials;True;False;Views/MinhaConta/Index.cshtml
+data-account-photo-preview;True;False;Views/MinhaConta/Index.cshtml
+data-account-preferences;False;False;Views/MinhaConta/Index.cshtml
+data-account-tab;True;False;Views/MinhaConta/Index.cshtml
+data-account-theme;True;False;Views/MinhaConta/Index.cshtml
+data-action-name;False;False;Views/Atendimento/Index.cshtml
+data-active;False;False;Views/Atendimento/Index.cshtml
+data-active-tab;False;False;Views/Solicitacoes/Index.cshtml
+data-add-time;False;False;Views/Medico/_Form.cshtml
+data-android-page;False;False;Views/Aplicativo/Index.cshtml
+data-atual;False;False;Views/Consulta/Remarcar.cshtml | Views/Consulta/_Form.cshtml
+data-author;False;False;Views/Atendimento/Index.cshtml
+data-booking-setup;False;False;Views/Consulta/_Form.cshtml
+data-booking-step;False;False;Views/Consulta/_Form.cshtml
+data-booking-value;False;False;Views/Consulta/Create.cshtml | Views/Consulta/_Form.cshtml
+data-call-state;False;True;Views/Jornada/Tele.cshtml
+data-card;False;True;Views/Paciente/Details.cshtml
+data-central-action;True;False;Views/Atendimento/Index.cshtml
+data-central-view;True;False;Views/Atendimento/Index.cshtml
+data-channel;False;False;Views/Atendimento/Index.cshtml
+data-chip-list;False;False;Views/Medico/_Form.cshtml
+data-close-channel-status;True;False;Views/Atendimento/Index.cshtml
+data-close-inbox-menu;True;False;Views/Atendimento/Index.cshtml
+data-cm-action;False;True;Views/Shared/_Layout.cshtml
+data-cm-confirm;False;False;Views/Confirmacoes/Index.cshtml | Views/Consulta/Details.cshtml | Views/Disponibilidade/Index.cshtml | Views/HistoricoExames/Index.cshtml | Views/HistoricoExames/Pendentes.cshtml | Views/ListaEspera/Index.cshtml | Views/MinhaConta/Index.cshtml | Views/Solicitacoes/Detalhes.cshtml
+data-cm-confirm-accept;False;False;Views/Confirmacoes/Index.cshtml | Views/Consulta/Details.cshtml | Views/Disponibilidade/Index.cshtml | Views/HistoricoExames/Index.cshtml | Views/HistoricoExames/Pendentes.cshtml | Views/ListaEspera/Index.cshtml | Views/MinhaConta/Index.cshtml | Views/Solicitacoes/Detalhes.cshtml
+data-cm-confirm-title;False;False;Views/Confirmacoes/Index.cshtml | Views/Consulta/Details.cshtml | Views/Disponibilidade/Index.cshtml | Views/HistoricoExames/Index.cshtml | Views/HistoricoExames/Pendentes.cshtml | Views/ListaEspera/Index.cshtml | Views/MinhaConta/Index.cshtml | Views/Solicitacoes/Detalhes.cshtml
+data-cm-confirm-tone;False;False;Views/Confirmacoes/Index.cshtml | Views/Consulta/Details.cshtml | Views/Disponibilidade/Index.cshtml | Views/HistoricoExames/Index.cshtml | Views/HistoricoExames/Pendentes.cshtml | Views/ListaEspera/Index.cshtml | Views/MinhaConta/Index.cshtml | Views/Solicitacoes/Detalhes.cshtml
+data-cm-module;False;True;Views/Shared/_Layout.cshtml
+data-cm-print;True;False;Views/Consulta/Details.cshtml
+data-cm25-view;False;False;Views/Agenda/Index.cshtml | Views/Atendimento/Index.cshtml | Views/Atendimento/Nova.cshtml | Views/Auditoria/Index.cshtml | Views/Configuracoes/Index.cshtml | Views/Confirmacoes/Index.cshtml | Views/Consulta/Create.cshtml | Views/Consulta/Details.cshtml | Views/Consulta/Edit.cshtml | Views/Consulta/Equipe.cshtml | Views/Consulta/Index.cshtml | Views/Consulta/Remarcar.cshtml | Views/Convenios/Index.cshtml | Views/Disponibilidade/Create.cshtml | Views/Disponibilidade/Delete.cshtml | Views/Disponibilidade/Details.cshtml | Views/Disponibilidade/Edit.cshtml | Views/Disponibilidade/Index.cshtml | Views/Disponibilidades/Index.cshtml | Views/Especialidade/Create.cshtml | Views/Especialidade/Edit.cshtml | Views/Especialidade/Index.cshtml | Views/Funcionario/Create.cshtml | Views/Funcionario/Delete.cshtml | Views/Funcionario/Details.cshtml | Views/Funcionario/Edit.cshtml | Views/Funcionario/Index.cshtml | Views/Home/Error.cshtml | Views/Integracoes/Index.cshtml | Views/ListaEspera/Create.cshtml | Views/ListaEspera/Index.cshtml | Views/Medico/Create.cshtml | Views/Medico/Delete.cshtml | Views/Medico/Details.cshtml | Views/Medico/Edit.cshtml | Views/Medico/Index.cshtml | Views/MedicoAcesso/Gerenciar.cshtml | Views/MinhaConta/Edit.cshtml | Views/MinhaConta/Index.cshtml | Views/Paciente/Create.cshtml | Views/Paciente/Delete.cshtml | Views/Paciente/Details.cshtml | Views/Paciente/Edit.cshtml | Views/Paciente/Index.cshtml | Views/Relatorios/Index.cshtml | Views/Solicitacoes/Create.cshtml | Views/Solicitacoes/Detalhes.cshtml | Views/Solicitacoes/Index.cshtml
+data-confirm;False;False;Views/Atendimento/Index.cshtml
+data-confirm-user;False;False;Views/Shared/Components/Confirmacoes/Default.cshtml
+data-confirmation-count;False;False;Views/Shared/Components/Confirmacoes/Default.cshtml
+data-confirmation-description;False;False;Views/Shared/Components/Confirmacoes/Default.cshtml
+data-confirmation-title;False;False;Views/Shared/Components/Confirmacoes/Default.cshtml
+data-consulta;False;False;Views/Salas/Index.cshtml
+data-consulta-id;False;False;Views/Consulta/_ListaEquipe.cshtml | Views/Solicitacoes/_Card.cshtml
+data-consulta-status;False;False;Views/Consulta/_ListaEquipe.cshtml
+data-context-tab;True;False;Views/Atendimento/Index.cshtml
+data-conversa-id;False;False;Views/Atendimento/Index.cshtml
+data-date-select;True;False;Areas/Identity/Pages/Account/Register.cshtml | Views/Disponibilidade/_Form.cshtml | Views/MinhaConta/Edit.cshtml | Views/MinhaConta/Index.cshtml | Views/Paciente/_Form.cshtml
+data-design;False;False;Views/Shared/_AssistenteFlutuante.cshtml
+data-email;False;False;Views/Atendimento/Nova.cshtml
+data-email-atual;False;False;Views/MinhaConta/Index.cshtml
+data-empty-hint;False;False;Views/Medico/_Form.cshtml
+data-enable-confirmation-notifications;True;False;Views/Confirmacoes/Index.cshtml
+data-endpoint;False;False;Views/Psicologia/Acervo.cshtml
+data-especialidade;False;False;Views/Solicitacoes/Create.cshtml | Views/Solicitacoes/Detalhes.cshtml
+data-estado;False;False;Views/Jornada/Tele.cshtml
+data-etapa;False;False;Areas/Identity/Pages/Account/Register.cshtml
+data-feedback-skip;True;False;Views/Shared/_AssistenteFlutuante.cshtml
+data-header-avatar;True;False;Views/Shared/Components/MenuConta/Default.cshtml
+data-header-initials;True;False;Views/Shared/Components/MenuConta/Default.cshtml
+data-ia-action;True;False;Views/Atendimento/Index.cshtml
+data-id;False;False;Views/Jornada/Consulta.cshtml | Views/Jornada/Tele.cshtml | Views/Psicologia/Acervo.cshtml
+data-index;False;False;Views/Medico/_Form.cshtml
+data-iniciada;False;False;Views/Jornada/Tele.cshtml
+data-initial;False;False;Views/Atendimento/Index.cshtml
+data-initial-step;False;False;Areas/Identity/Pages/Account/Register.cshtml
+data-insert-emoji;True;False;Views/Atendimento/Index.cshtml
+data-integration;False;False;Views/Integracoes/Index.cshtml
+data-label;False;True;Views/Consulta/Index.cshtml | Views/Consulta/_ListaEquipe.cshtml
+data-last-id;False;False;Views/Atendimento/Index.cshtml
+data-list;True;True;Views/Paciente/Details.cshtml
+data-lista;True;False;Views/Acessos/Index.cshtml | Views/Auditoria/Index.cshtml | Views/Confirmacoes/Index.cshtml | Views/Consulta/Index.cshtml | Views/Convenios/Index.cshtml | Views/Disponibilidade/Index.cshtml | Views/Especialidade/Index.cshtml | Views/Funcionario/Index.cshtml | Views/HistoricoExames/Index.cshtml | Views/HistoricoExames/Pendentes.cshtml | Views/Jornada/Index.cshtml | Views/ListaEspera/Index.cshtml | Views/Medico/Index.cshtml | Views/MedicoPainel/Index.cshtml | Views/MinhaConta/Index.cshtml | Views/Operacao/Index.cshtml | Views/Privacidade/Gestao.cshtml | Views/Privacidade/Index.cshtml | Views/Salas/Index.cshtml | Views/Solicitacoes/Index.cshtml
+data-lista-ignorar;True;False;Views/ListaEspera/Index.cshtml
+data-menu-search;False;False;Views/Shared/_MenuModulos.cshtml
+data-message-id;True;False;Views/Atendimento/Index.cshtml
+data-mksan-logout;True;False;Views/Shared/Components/MenuConta/Default.cshtml
+data-mobile-more;True;False;Views/Shared/_Layout.cshtml
+data-mobile-view;False;True;Views/Atendimento/Index.cshtml
+data-mode;False;False;Areas/Identity/Pages/Account/Register.cshtml | Views/Atendimento/Index.cshtml | Views/Disponibilidade/_Form.cshtml | Views/MinhaConta/Edit.cshtml | Views/MinhaConta/Index.cshtml | Views/Paciente/_Form.cshtml
+data-modules-close;True;False;Views/Shared/_Layout.cshtml
+data-modules-open;True;False;Views/Shared/_Layout.cshtml
+data-only-online;False;False;Views/Jornada/Index.cshtml
+data-open-callmed-ai;True;False;Views/Home/Index.cshtml | Views/Shared/_MenuModulos.cshtml
+data-open-context;True;False;Views/Atendimento/Index.cshtml
+data-other-owner;False;False;Views/Atendimento/Index.cshtml
+data-paciente;False;False;Views/Jornada/Tele.cshtml
+data-paciente-id;False;False;Views/Atendimento/Index.cshtml
+data-page;False;True;Views/Shared/_Layout.cshtml
+data-password-rule;True;False;Areas/Identity/Pages/Account/Register.cshtml
+data-phone;False;False;Views/Atendimento/Nova.cshtml
+data-popover;True;False;Views/Shared/Components/Confirmacoes/Default.cshtml | Views/Shared/Components/MenuConta/Default.cshtml | Views/Shared/_Layout.cshtml
+data-popover-trigger;True;False;Views/Shared/Components/Confirmacoes/Default.cshtml | Views/Shared/Components/MenuConta/Default.cshtml | Views/Shared/_Layout.cshtml
+data-por-pagina;False;False;Views/Shared/_Layout.cshtml
+data-profile;False;False;Views/Jornada/Index.cshtml
+data-pwa-install;True;False;Views/Configuracoes/Index.cshtml | Views/Home/Index.cshtml | Views/Shared/Components/MenuConta/Default.cshtml
+data-records-endpoint;False;False;Views/Psicologia/Acervo.cshtml
+data-remove-time;False;False;Views/Medico/_Form.cshtml
+data-responsavel-id;False;False;Views/Atendimento/Index.cshtml
+data-review-draft;True;False;Views/Atendimento/Index.cshtml
+data-salas-live;True;False;Views/Salas/Index.cshtml
+data-schedule-count;False;False;Views/Medico/_Form.cshtml
+data-schedule-day;False;False;Views/Medico/_Form.cshtml
+data-schedule-toggle;False;False;Views/Medico/_Form.cshtml
+data-search;False;False;Views/Atendimento/Index.cshtml
+data-section;False;False;Views/Consulta/_Form.cshtml
+data-solicitacao-id;False;False;Views/Solicitacoes/_Card.cshtml
+data-specialty;False;False;Views/Consulta/_Form.cshtml
+data-state;False;True;Views/Atendimento/Index.cshtml | Views/Consulta/_Form.cshtml
+data-step-state;False;True;Views/Jornada/Consulta.cshtml
+data-sync-url;False;False;Views/Solicitacoes/Contingencia.cshtml
+data-target;False;False;Areas/Identity/Pages/Account/Register.cshtml | Views/Disponibilidade/_Form.cshtml | Views/MinhaConta/Edit.cshtml | Views/MinhaConta/Index.cshtml | Views/Paciente/_Form.cshtml
+data-theme-choice;True;False;Views/Shared/_Layout.cshtml
+data-theme-toggle;True;False;Views/Shared/_Layout.cshtml
+data-time;False;False;Views/Medico/_Form.cshtml
+data-time-field;False;False;Views/Disponibilidade/Create.cshtml
+data-time-picker;False;False;Views/Medico/_Form.cshtml
+data-user-id;False;False;Views/Shared/_AssistenteFlutuante.cshtml
+data-wait-specialty;True;False;Views/ListaEspera/Create.cshtml
+data-web;False;False;Views/Atendimento/Nova.cshtml

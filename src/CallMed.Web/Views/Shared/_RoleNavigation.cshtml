@@ -1,0 +1,25 @@
+@using MKSANCrud.Services.Usuarios
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    var a = ViewContext.RouteData.Values["action"]?.ToString();
+    var admin = User.IsInRole("Admin");
+    var equipe = admin || User.IsInRole("Funcionario");
+    var profissional = User.IsProfissionalSaude();
+    var itens = NavegacaoCallMed.Itens(User);
+    var principais = equipe ? (admin ? new[] { "FuncionarioPainel", "Operacao", "Agenda", "Atendimento", "Organizacao" } : new[] { "FuncionarioPainel", "Agenda", "Confirmacoes", "ListaEspera", "RecepcaoPendencias", "Atendimento" }) : profissional ? new[] { "MedicoPainel", "Jornada", "Salas" } : new[] { "Home", "Consulta", "Jornada", "Confirmacoes", "ListaEspera", "HistoricoExames" };
+    string Rotulo(string destino) => destino switch { "Home" => "Meu início", "FuncionarioPainel" => admin ? "Visão geral" : "Hoje", "Operacao" => "Resultados", "Agenda" => "Agenda", "Organizacao" => "Gestão", "Confirmacoes" => "Confirmações", "ListaEspera" => "Fila de espera", "RecepcaoPendencias" => "Chegadas e pendências", "Atendimento" => "Central de atendimento", "MedicoPainel" => "Minha agenda", "Jornada" => profissional ? "Atendimentos" : "Minha jornada", "Salas" => "Salas e teleconsultas", "Consulta" => "Minhas consultas", "HistoricoExames" => "Documentos", _ => destino };
+    string Icone(string destino) => destino switch { "Home" or "FuncionarioPainel" => "home", "MedicoPainel" or "Agenda" or "Consulta" or "Jornada" => "calendar", "Confirmacoes" => "bell", "ListaEspera" => "clock", "RecepcaoPendencias" => "clipboard", "Atendimento" => "chat", "Salas" => "video", "Operacao" => "chart", "Organizacao" => "hospital", "Paciente" => "user", "Medico" => "doctor", "HistoricoExames" => "file-medical", "Relatorios" => "chart", "Configuracoes" or "Integracoes" => "settings", _ => "clipboard" };
+
+}
+<nav class="role-navigation" aria-label="Navegação principal">
+    <div class="role-nav-inner">
+    @foreach (var destino in principais)
+    {
+        // A navegação principal leva à lista/histórico. O agendamento fica
+        // dentro da tela Minhas consultas, no botão "Marcar consulta".
+        var acao = "Index";
+        var ativo = c == destino && (destino != "Consulta" || a != "Create");
+        <a asp-controller="@destino" asp-action="@acao" aria-current="@(ativo ? "page" : null)"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#@(Icone(destino))"></use></svg><span>@Rotulo(destino)</span></a>
+    }
+    </div>
+</nav>

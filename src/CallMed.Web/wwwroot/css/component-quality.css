@@ -1,0 +1,184 @@
+/* R18 — shared component contracts, all roles. Uses the existing theme tokens. */
+:where(button:not([class]), .btn-link-clean, .r3-outline-button, .r3-primary-action, .link-button, .cm25-link-button, .cm-task-link){font:inherit;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--accent);padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:normal;cursor:pointer}
+:where(button:not([class]), .btn-link-clean, .r3-outline-button, .link-button, .cm25-link-button, .cm-task-link):hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent);text-decoration:none}
+.care-app .r3-primary-action{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:750;min-height:44px}.care-app .r3-primary-action:hover{background:var(--primary-hover);text-decoration:none}
+.care-app :is(.r3-outline-button,.btn-link-clean,.cm9-subtle-link,.cm-flow-quiet-link,.cm-booking-waitlist-link){display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:8px 12px;font-size:.83rem;font-weight:700;text-decoration:none;min-height:36px;color:var(--accent)}
+.care-app :is(.r3-outline-button,.btn-link-clean):hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+/* Reception — visible metrics, separate navigable tasks, compact empty state. */
+.r3-reception-head{align-items:center;gap:16px}.r3-reception-head>div{flex:1;min-width:min(100%,280px)}.r3-reception-head h1{margin:5px 0 8px}.r3-reception-head p{margin:0}.r4-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.09em;color:var(--accent)}
+.care-app .r3-reception-metrics{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}.care-app .r3-reception-metrics>*{display:grid;align-content:start;gap:6px;min-width:0;padding:16px 18px;text-decoration:none}.r3-reception-metrics>*>span{font-size:.72rem;color:var(--muted);font-weight:750;letter-spacing:.035em}.r3-reception-metrics>*>strong{font-size:1.85rem;color:var(--text);line-height:1.2;font-variant-numeric:tabular-nums}.r3-reception-metrics>*>small{font-size:.78rem;color:var(--muted)}.r3-reception-metrics>a:hover{border-color:var(--accent)}
+.r3-reception-aside h2,.r3-reception-aside p{margin:0}.r3-reception-aside nav{display:grid;gap:8px;min-width:0}.r3-reception-aside nav>a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title arrow' 'desc arrow';align-items:center;gap:3px 10px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;text-decoration:none;min-width:0}.r3-reception-aside nav>a>strong{grid-area:title;color:var(--text);font-size:.87rem;overflow-wrap:anywhere}.r3-reception-aside nav>a>small{grid-area:desc;color:var(--muted);font-size:.76rem}.r3-reception-aside nav>a>span{grid-area:arrow;color:var(--accent)}.r3-reception-aside nav>a:hover{background:var(--accent-soft);border-color:var(--accent)}.r3-card-heading p{margin:4px 0 0}.r3-exception-item>div{display:grid;gap:3px;min-width:0}.r3-exception-item p{margin:0}.r3-exception-time strong{font-variant-numeric:tabular-nums}.r3-exception-list{max-height: min(480px,55dvh);overflow-y:auto;overflow-x:hidden}
+/* Status messages, server and live DOM, including confirmation dialogs. */
+.cm-feedback-banner{--notice-color:var(--accent);--notice-bg:var(--surface);display:grid!important;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:start;padding:12px 14px!important;background:var(--notice-bg)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-inline-start:3px solid var(--notice-color)!important;border-radius:12px!important;margin:0 0 12px;min-width:0;box-shadow:none!important}.cm-feedback-banner[hidden]{display:none!important}.cm-feedback-banner.is-warning,.cm-feedback-dialog.is-warning{--notice-color:var(--warning)}.cm-feedback-banner.is-error,.cm-feedback-dialog.is-error{--notice-color:var(--danger)}.cm-feedback-banner.is-success,.cm-feedback-dialog.is-success{--notice-color:var(--success)}.cm-feedback-banner-icon,.cm-feedback-symbol{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--notice-color,var(--accent)) 12%,var(--surface));color:var(--notice-color,var(--accent));flex:none}.cm-feedback-banner-body{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;font-size:.85rem;line-height:1.55}.cm-feedback-banner-title{font-size:.91rem;color:var(--notice-color);font-weight:800}.cm-feedback-banner-body :is(p,ul){margin:0}.cm-feedback-banner-close,.cm-feedback-close{display:grid;place-items:center;min-width:34px;min-height:34px;padding:0;background:transparent;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:1.15rem;line-height:1}.cm-feedback-banner-close:hover,.cm-feedback-close:hover{background:var(--surface-2);color:var(--text)}
+.cm-feedback-dialog{--notice-color:var(--accent);width:min(460px,calc(100% - 28px));max-height:85dvh;overflow:auto;margin:auto;border:1px solid var(--line);border-top:3px solid var(--notice-color);border-radius:18px;padding:20px;background:var(--surface);color:var(--text);box-shadow:0 20px 64px #0005}.cm-feedback-dialog::backdrop{background:#06131d99;backdrop-filter:blur(3px)}.cm-feedback-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cm-feedback-kicker{font-size:.7rem;letter-spacing:.1em;color:var(--notice-color);font-weight:800}.cm-feedback-content h2{margin:5px 0 8px;font-size:1.25rem}.cm-feedback-content p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}.cm-feedback-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}.cm-feedback-dialog.is-destructive .cm-feedback-accept{background:var(--danger);border-color:var(--danger);color:var(--surface);font-weight:800}
+/* Assistant — independently scrollable messages and an anchored composer. */
+.care-app #mksan-ai-widget{width:min(420px,calc(100vw - 28px));height:min(520px,calc(100dvh - 110px));max-height:calc(100dvh - 110px);border-radius:20px;z-index:90;overflow:hidden}.care-app .mksan-floating-actions{z-index:81}.care-app .mksan-ai-fab{background:var(--primary);border:1px solid var(--accent);box-shadow:0 8px 26px #0003}.mksan-widget-brand{min-width:0;gap:9px}.mksan-widget-brand-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);flex:none}.mksan-widget-brand-icon img{width:30px}.mksan-widget-brand-copy{display:grid;gap:2px;min-width:0}.mksan-widget-brand-copy>small{font-size:.61rem;font-weight:750;letter-spacing:.09em;line-height:1.2}.mksan-widget-brand-copy>strong{font-size:1.03rem;line-height:1.25}.mksan-widget-status{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--muted)}.mksan-widget-status i{width:7px;height:7px;border-radius:50%;background:var(--success)}.mksan-ai-widget-header{flex:none;justify-content:space-between;padding:12px 14px}.mksan-ai-widget-actions{flex:none;flex-wrap:nowrap;gap:5px}.mksan-ai-widget-actions button{width:36px;height:36px;display:grid;place-items:center;padding:0;font-size:1.1rem}.care-app .mksan-ai-widget-messages{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding:14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}.mksan-widget-msg{margin:0;max-width:95%;width:fit-content;line-height:1.5;font-size:.86rem;flex:none;align-self:flex-start}.mksan-widget-msg.user{align-self:flex-end;background:var(--accent-soft);border:1px solid var(--line)}.mksan-widget-msg :is(p,ul){margin:0 0 6px}.mksan-widget-msg :last-child{margin-bottom:0}.mksan-widget-endbar{flex:none;padding:8px 12px;justify-content:space-between;border-top:1px solid var(--line);border-bottom:0;gap:8px}.mksan-widget-endbar>span{min-width:0;font-size:.72rem;color:var(--muted)}.mksan-widget-endbar>button{font-size:.75rem!important;padding:7px 10px!important;min-height:32px;margin-left:auto}.care-app .mksan-ai-widget-form{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:end;padding:10px 12px;border-top:1px solid var(--line);border-bottom:0;gap:8px}.care-app #mksan-widget-input{width:100%;min-width:0;min-height:42px;max-height:112px;resize:none;overflow-y:auto;scrollbar-width:thin;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);line-height:1.45;font-size:.86rem}.care-app #mksan-widget-send{height:42px;background:var(--primary);color:#fff;border:1px solid var(--primary);border-radius:12px;padding:0;display:grid;place-items:center}.mksan-feedback-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.mksan-feedback-options label{display:grid;gap:4px;justify-items:center;text-align:center}.mksan-feedback-options label span{display:grid;gap:2px}.mksan-feedback-options small{font-size:.62rem}.mksan-feedback-comment{display:grid;gap:5px}.mksan-feedback-card fieldset{min-width:0;border:0;padding:0;margin:8px 0}.mksan-feedback-actions{margin-top:8px}
+/* Clinical and administrative controls with missing component contracts. */
+.cm50-availability{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px}.cm50-availability summary{cursor:pointer;font-weight:750;color:var(--accent)}.cm50-availability-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:12px}.cm50-availability-grid>section{background:var(--surface-2);border-radius:10px;padding:12px;max-height:340px;overflow:auto;min-width:0}.cm50-availability-grid form{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.cm9-appointment-list>li>a>span,.cm9-clinical-facts>div{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.cm9-date-mark{color:var(--accent);margin-right:6px}.cm9-doctor-switch .is-selected{display:inline-flex;padding:5px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.doctor-section-head-v16{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.doctor-section-head-v16>span{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800}.doctor-section-head-v16 :is(h2,p){margin:0 0 4px}.v16-form-grid,.patient-personal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}.v16-form-grid>.full{grid-column:1/-1}.weekly-schedule-v16{display:grid;gap:10px}.schedule-day-v16{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:12px;min-width:0}.schedule-day-v16-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.schedule-day-toggle-v16,.v16-switch-row,.toggle-field-label{display:flex;align-items:center;gap:10px;cursor:pointer}.v16-switch-row>div,.cm-switch-copy{display:grid;gap:3px;min-width:0}.schedule-day-v16-body{display:grid;gap:8px;margin-top:10px}.schedule-add-time{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.schedule-add-time select{flex:1;min-width:min(150px,100%)}.schedule-chip-list{display:flex;flex-wrap:wrap;gap:7px}.schedule-time-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:3px 7px;color:var(--accent)}.schedule-time-chip button{border:0;background:transparent;color:var(--danger);border-radius:6px;padding:3px 6px;min-height:28px;min-width:28px}.schedule-empty-hint{color:var(--muted);font-size:.78rem}.schedule-chip-list:not(:empty)~.schedule-empty-hint{display:none}.cm-requests-title,.cm-requests-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cm-requests-title>div{min-width:0}.cm-requests-hero-icon{display:grid;place-items:center;width:44px;height:44px;background:var(--accent-soft);color:var(--accent);border-radius:12px}.cm-request-column>header>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cm-request-column-count{padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:750}.cm-request-stage-empty{padding:12px;text-align:center;border:1px dashed var(--line);border-radius:10px}.cm-account-photo-intro,.cm-account-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cm-account-photo-intro>div{min-width:0}.cm-account-photo-actions{margin-top:12px}.cm-account-photo-card{display:grid;gap:12px}.cm-account-remove{color:var(--danger)}.cm-account-change-photo{display:grid;gap:6px}.cm-account-file{max-width:100%}.privacy-actions,.r5-workflow-links{display:flex;gap:8px;flex-wrap:wrap}.r5-workflow-links>a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px}.r5-workflow-mark{font-size:.7rem;color:var(--muted)}
+@media(max-width:700px){.care-app .r3-reception-layout{grid-template-columns:minmax(0,1fr)}.r3-reception-head>div{flex-basis:100%}.care-app #mksan-ai-widget{inset:auto 12px calc(138px + env(safe-area-inset-bottom)) auto;width:min(420px,calc(100vw - 24px));height:min(510px,calc(100dvh - 158px - env(safe-area-inset-bottom)));max-height:calc(100dvh - 158px - env(safe-area-inset-bottom))}.care-app .mksan-floating-actions{bottom:calc(75px + env(safe-area-inset-bottom));right:12px}.cm-feedback-banner{grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:10px!important}.cm-feedback-banner-icon{width:30px;height:30px}.cm-feedback-banner-close{min-width:30px;min-height:30px}}
+:root.callmed-high-contrast :is(.cm-feedback-banner,.cm-feedback-dialog,.r3-reception-aside nav>a){border-color:var(--line)!important}
+
+/* Shared hierarchy, reflow and keyboard navigation. */
+.care-page-body, .care-page-body > *, .cm-consult-records, .cm-account-photo-actions,
+.cm19-card-head > *, .cm25-kpi-grid > * { min-inline-size:0; }
+.cm-consult-table-wrap { max-inline-size:100%; overflow-x:auto; }
+.cm-account-photo-actions form { position:relative; }
+.cm-account-photo-actions .cm-account-file.sr-only {
+  position:absolute; inset:0 auto auto 0; inline-size:1px; min-inline-size:0; max-inline-size:1px;
+  block-size:1px; min-block-size:0; padding:0; border:0; clip-path:inset(50%); overflow:hidden;
+}
+.role-experience .stat-date { white-space:normal; overflow-wrap:anywhere; }
+.cm19-card-head { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px; }
+.cm19-card-head .btn { max-width:100%; white-space:normal; }
+main :is(p,li,td) a:not([class]), .cm-room-unassigned a, .cm-consult-records header p a {
+  text-decoration:underline; text-underline-offset:.18em;
+}
+.public-body .r11-public-card ol li > span { background:#173e52; color:white; }
+.role-experience .cm25-page-hero {
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:clamp(18px,2.4vw,32px);
+  border:1px solid var(--line); border-radius:17px; background:linear-gradient(115deg,var(--surface),var(--surface-2));
+}
+.cm25-page-hero > div {min-width:0}
+.cm25-page-hero .v16-head-actions {margin-inline-start:auto}
+.cm25-page-hero .cm25-hero-mark {
+  flex:0 0 auto; width:46px; height:46px; border:1px solid var(--line); display:grid;
+  place-items:center; border-radius:14px; background:var(--accent-soft); color:var(--accent);
+}
+.cm25-page-hero .cm25-hero-mark svg {width:24px; height:24px}
+.role-experience .modules-dialog .cm-menu-conteudo {align-items:start; gap:12px}
+.modules-dialog .cm-modulo-grupo {min-width:0; overflow:hidden; border-radius:12px}
+.modules-dialog .module-grid {display:grid; grid-template-columns:minmax(0,1fr); gap:0; padding:4px 12px}
+.modules-dialog .module-grid a {
+  min-width:0; display:flex; align-items:center; justify-content:space-between; padding:11px 6px;
+  min-height:44px; border:0; border-bottom:1px solid var(--line); border-radius:0; text-decoration:none; line-height:1.35;
+}
+.modules-dialog .module-grid a:last-child {border-bottom:0}
+.modules-dialog .module-grid a:hover {background:var(--accent-soft)}
+.modules-dialog .module-grid a:focus-visible {outline-offset:-3px}
+@media(max-width:760px) {
+  .cm25-page-hero .v16-head-actions {margin-inline-start:0}
+  .cm-consult-table-wrap {overflow:visible}
+  .cm-consult-table-wrap .cm-consult-table,.cm-consult-table tbody {display:block; width:100%; min-width:0}
+  .cm-consult-table thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .cm-consult-table tbody {display:grid; gap:14px}
+  .cm-consult-table tbody tr {
+    display:grid; grid-template-columns:minmax(0,1fr); background:var(--surface);
+    border:1px solid var(--line); border-radius:14px; padding:4px 14px;
+  }
+  .cm-consult-table tbody :is(th,td) {
+    min-width:0; width:auto; padding:10px 0; border:0; border-bottom:1px solid var(--line);
+    white-space:normal; overflow-wrap:anywhere;
+  }
+  .cm-consult-table tbody th {text-align:start}
+  .cm-consult-table tbody td {display:grid; gap:4px; justify-items:start}
+  .cm-consult-table tbody td::before {content:attr(data-label); font-size:.83rem; color:var(--muted); font-weight:650}
+  .cm-consult-table tbody td:last-child {border:0}
+  .cm-consult-patient,.cm-consult-row-actions {min-width:0; max-width:100%; flex-wrap:wrap}
+  .cm-consult-row-actions details[open] > div {position:static; max-width:100%}
+}
+
+/* Internal page titles. Action and status controls retain their own theme. */
+@media screen {
+  .role-experience :is(.cm25-page-hero,.cm25-profile-hero,.cm-page-heading,.cm-section-cover,.cm50-booking-heading,.cm-wait-heading,.cm-consult-heading,.cm-journey-page-heading,.cm-account-page-heading,.r3-reception-head,.cm-page-intro,.cm19-record-head) {
+    --cover-ink: #fbfaff;
+    --cover-support: #e5e0fc;
+    display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap;
+    gap:14px 20px; margin:0; min-width:0;
+    padding:clamp(20px,2.3vw,36px);
+    border:1px solid #494166; border-radius:var(--radius);
+    background:
+      repeating-radial-gradient(ellipse at 100% 170%, transparent 0 26px, #d1bbff19 27px 28px, transparent 29px 42px) right center / 48% 100% no-repeat,
+      var(--clinic-hero);
+    color:var(--cover-ink); box-shadow:0 8px 20px -14px #25204480;
+  }
+  .role-experience :is(.cm25-page-hero,.cm25-profile-hero,.cm-page-heading,.cm-section-cover,.cm50-booking-heading,.cm-wait-heading,.cm-consult-heading,.cm-journey-page-heading,.cm-account-page-heading,.r3-reception-head,.cm-page-intro,.cm19-record-head) h1 {
+    color:var(--cover-ink); margin:.15em 0; font-size:clamp(1.55rem,2.4vw,2.55rem); line-height:1.13; letter-spacing:-.045em;
+  }
+  .role-experience :is(.cm25-page-hero,.cm25-profile-hero,.cm-page-heading,.cm-section-cover,.cm50-booking-heading,.cm-wait-heading,.cm-consult-heading,.cm-journey-page-heading,.cm-account-page-heading,.r3-reception-head,.cm-page-intro,.cm19-record-head) :is(p,.cm25-kicker,.eyebrow,.cm50-overline,.v16-eyebrow,.r3-overline) { color:var(--cover-support); }
+  .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm50-booking-heading,.cm-section-cover) :is(.cm25-hero-mark,.flow-cover-icon) {
+    display:grid; place-items:center; flex:0 0 auto; width:3.1rem; height:3.1rem;
+    border:1px solid #9a8acb; border-radius:14px; background:#ffffff17; color:#eee9ff;
+  }
+  .flow-cover-icon svg,.cm25-hero-mark svg { width:1.55rem; height:1.55rem; }
+  .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm50-booking-heading,.cm-account-page-heading,.r3-reception-head,.cm19-record-head) > :is(.btn,.v16-head-actions,.cm19-head-actions,.cm-page-actions,.cm-requests-hero-actions):last-child { margin-inline-start:auto; }
+  .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm50-booking-heading,.cm-wait-heading,.cm-consult-heading,.cm-journey-page-heading,.cm-account-page-heading,.r3-reception-head,.cm-page-intro,.cm19-record-head) a.btn { background:#f0eaff; color:#2f2154; border:1px solid #c2b5e7; box-shadow:none; }
+  .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm50-booking-heading,.cm-consult-heading,.cm-journey-page-heading,.cm-account-page-heading,.cm19-record-head) a.btn.secondary { background:#302c50; color:#fff; border-color:#9a8ebd; }
+  .care-app .cm-caminho { gap:8px; padding-block:0; margin-bottom:14px; font-size:.78rem; }
+  .role-experience :is(.v16-card,.cm25-panel,.cm-account-card,.cm-room-card,.cm-online-card,.j-card,.cm-confirm-card,.v18-card) { border-radius:16px; box-shadow:var(--shadow); }
+  .role-experience .cm-record-table thead th,.role-experience .v16-table thead th {
+    color:var(--muted); background:var(--surface-2); font-size:.78rem; font-weight:780; border-block:1px solid var(--line);
+  }
+  .role-experience tbody tr:hover > td { background:var(--surface-2); }
+  .role-experience :is(.v16-stat,.cm25-kpi,.care-outcomes article) { border-top:3px solid var(--accent); }
+  .role-experience :is(.v16-stat,.cm25-kpi,.care-outcomes article) strong { font-variant-numeric:tabular-nums; }
+  .care-app .modules-dialog { width:min(760px,calc(100% - 24px)); padding:clamp(16px,2.5vw,30px); border-radius:22px; border:1px solid var(--line); box-shadow:0 30px 90px #090b2266; }
+  .care-app .modules-dialog::backdrop { background:#0b0e21a8; }
+  .care-app .cm-menu-conteudo { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-items:start; }
+  .cm-menu-conteudo .cm-modulo-grupo { margin:0; border-radius:12px; background:var(--surface-2); overflow:hidden; }
+  .cm-menu-conteudo .cm-modulo-grupo summary { display:flex; align-items:center; gap:9px; min-height:45px; color:var(--text); }
+  .cm-menu-conteudo .cm-modulo-grupo summary svg { color:var(--accent); }
+  .cm-menu-conteudo .cm-modulo-grupo summary::after { margin-inline-start:auto; }
+  .cm-menu-conteudo .module-grid { padding:6px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:4px; }
+  .cm-menu-conteudo .module-grid > a { border:0; border-radius:8px; padding:9px 11px; background:var(--surface); }
+  .cm-menu-conteudo .module-grid > a:hover { background:var(--accent-soft); }
+  .cm-menu-conteudo [hidden] { display:none; }
+  @media (max-width:620px) {
+    .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm-section-cover,.cm50-booking-heading,.cm-account-page-heading,.cm19-record-head) { padding:17px; gap:10px; }
+    .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm50-booking-heading) :is(.cm25-hero-mark,.flow-cover-icon) { width:2.3rem; height:2.3rem; }
+    .role-experience :is(.cm25-page-hero,.cm-page-heading,.cm-account-page-heading,.cm19-record-head) > :is(.btn,.v16-head-actions,.cm19-head-actions,.cm-page-actions):last-child { margin-inline-start:0; }
+  }
+}
+
+@media screen {
+  /* Reports use one prominent occupancy figure; the adjacent counts stay comparable. */
+  .v18-report-page { display:grid; gap:18px; min-width:0; }
+  .report-cover .report-occupancy { display:flex; flex-wrap:wrap; align-items:center; gap:13px; margin:0 0 0 auto; }
+  .report-ring { width:4.25rem; height:4.25rem; border-radius:50%; background:conic-gradient(#a7efda var(--ocupacao),#766d98 0); mask:radial-gradient(circle,transparent 53%,black 55%); }
+  .report-occupancy figcaption { display:grid; color:#fff; gap:1px; }
+  .report-occupancy strong { font-size:clamp(1.65rem,2.5vw,2.45rem); color:white; line-height:1.1; }
+  .report-occupancy figcaption span { color:#e8e3fc; font-size:.86rem; }
+  .r5-reports-page .v18-report-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:14px; }
+  .r5-reports-page .v18-report-kpis article { display:grid; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 21px; gap:4px; }
+  .v18-report-kpis small { display:flex; gap:9px; align-items:center; color:var(--text); font-weight:750; }
+  .v18-report-kpis small svg { color:var(--accent); background:var(--accent-soft); border-radius:9px; box-sizing:content-box; padding:7px; }
+  .r5-reports-page .v18-report-kpis article strong { color:var(--text); font-size:2rem; font-variant-numeric:tabular-nums; }
+  .v18-report-kpis article>span,.cm21-report-challenge article>span { color:var(--muted); font-size:.85rem; }
+  .r5-reports-page .report-section-title { font-size:1.25rem; margin:6px 0 -5px; }
+  .r5-reports-page .cm21-report-challenge { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:1px; border:1px solid var(--line); border-radius:15px; overflow:hidden; background:var(--line); }
+  .r5-reports-page .cm21-report-challenge article { display:grid; align-content:start; gap:4px; padding:16px; border:0; border-radius:0; background:var(--surface); }
+  .cm21-report-challenge article strong { color:var(--accent); font-size:1.6rem; font-variant-numeric:tabular-nums; }
+  .v18-specialty-progress,.cm21-channel-strip i { display:block; height:8px; border-radius:8px; background:var(--surface-3); overflow:hidden; }
+  .v18-specialty-progress i,.cm21-channel-strip u { height:100%; display:block; background:var(--accent); border-radius:inherit; }
+  /* Patient history is a list of independently selectable records. */
+  .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) { display:grid; gap:2px; margin-top:10px; }
+  .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) > :is(a,div) {
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    min-height:48px; padding:10px 14px; border:0; border-radius:8px; background:var(--surface-2); color:var(--text); text-decoration:none;
+  }
+  .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) > a:hover { background:var(--accent-soft); }
+  .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) span:has(>strong) { flex:1 1 12rem; min-width:0; display:grid; gap:2px; }
+  .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) small { color:var(--muted); }
+  .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) em { font-size:.76rem; font-style:normal; font-weight:720; border:1px solid var(--line); padding:3px 9px; border-radius:20px; color:var(--text); background:var(--surface); }
+  .cm19-patient-record .cm19-record-appointments time { font-variant-numeric:tabular-nums; font-weight:750; color:var(--accent); }
+  .cm19-patient-record .cm19-record-tabs a[aria-current=location] { color:var(--accent); background:var(--accent-soft); border-color:var(--accent); }
+  .account-cover-actions { display:flex; gap:8px; flex-wrap:wrap; margin-inline-start:auto; }
+  .cm-account-page .account-cover .cm-account-avatar { width:4.4rem; height:4.4rem; border-radius:50%; border:3px solid #d3c6f5; background:#302954; color:white; display:grid; place-items:center; flex:none; overflow:hidden; }
+  .account-cover .cm-account-avatar img { height:100%; width:100%; object-fit:cover; }
+  .account-cover .cm-account-heading { min-width:0; overflow-wrap:anywhere; }
+  .cm-account-page .account-cover .account-cover-actions .btn { background:#302c50; border-color:#a092c3; color:#fff; margin:0; }
+  .role-experience .cm-account-tabs { border-bottom:1px solid var(--line); background:var(--surface); border-radius:12px; padding:5px; gap:5px; }
+  .role-experience .cm-account-tabs a[aria-current],.role-experience .cm-account-tabs a.active { background:var(--accent-soft); color:var(--accent); }
+  @media(max-width:650px) {
+    .report-cover .report-occupancy,.account-cover-actions { margin-inline-start:0; }
+    .cm19-patient-record :is(.cm19-record-appointments,.cm21-patient-request-list) > :is(a,div) { gap:6px 10px; }
+  }
+}
+
+@media screen {
+  :root.callmed-high-contrast .role-experience :is(.cm25-page-hero,.cm25-profile-hero,.cm-page-heading,.cm-section-cover,.cm50-booking-heading,.cm-wait-heading,.cm-consult-heading,.cm-journey-page-heading,.cm-account-page-heading,.r3-reception-head,.cm-page-intro,.cm19-record-head) {
+    --cover-ink:var(--text); --cover-support:var(--text); background:var(--surface); border:2px solid var(--text); color:var(--text); box-shadow:none;
+  }
+  :root.callmed-high-contrast .role-experience :is(.cm25-hero-mark,.flow-cover-icon,.report-occupancy figcaption,.report-occupancy strong,.report-occupancy figcaption span) { color:var(--text); }
+  :root.callmed-high-contrast .role-experience .report-ring { border:1px solid var(--text); }
+}

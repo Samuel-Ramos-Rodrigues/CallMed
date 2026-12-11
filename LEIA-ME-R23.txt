@@ -1,0 +1,3 @@
+CALLMED R23 — Revisão funcional e microfunções
+Base R22. Preserva visual e arquitetura. Comprovante A4 independente da interface, melhorias de consulta, solicitações, datas e atendimento. Revisão das transições de consulta.
+Consulte docs/R23-REVISAO-FUNCIONAL.md e os inventários R23 para escopo, evidências e pendências. Build .NET, banco, integrações e navegação autenticada não foram executados no ambiente de preparação. Não houve recompilação do APK.

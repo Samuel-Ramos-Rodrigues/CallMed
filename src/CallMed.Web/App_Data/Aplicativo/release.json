@@ -1,0 +1,9 @@
+{
+  "versao": "54.1.5",
+  "versionCode": 5415,
+  "androidMinimo": "8.0",
+  "tamanhoBytes": 37089620,
+  "sha256": "6bd49cee81009c0a2fba057396f1727fd52bd7b660856b9a02b6ac436f74ba6a",
+  "reinstalarAteVersionCode": 5000,
+  "sha256Candidato": "28a328d8fb8c03b5f956ead86e08a5e1c4e8ddae9ac2d93a02117c5d8c18c7da"
+}

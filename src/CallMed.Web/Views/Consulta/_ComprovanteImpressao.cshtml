@@ -1,0 +1,34 @@
+@model Consulta
+@{
+    var encerrada = Model.Status is ConsultaStatus.Cancelada or ConsultaStatus.Ausente or ConsultaStatus.Realizada;
+    var presenca = ViewBag.PresencaConfirmada is bool confirmada && confirmada;
+    var estadoReserva = Model.Status == ConsultaStatus.Remarcada ? ConsultaStatus.Confirmada : Model.Status;
+}
+<article class="cm-print-receipt" aria-label="Comprovante da consulta">
+    <header class="cm-print-header">
+        <img src="/images/logo-callmed-horizontal.png" alt="CallMed" width="156" height="49" />
+        <div><strong>COMPROVANTE DE AGENDAMENTO</strong><span>Consulta nº @Model.Id</span></div>
+    </header>
+    <h1>Dados da consulta</h1>
+    <p class="cm-print-intro">Registro do horário e da situação da consulta no CallMed.</p>
+    <dl class="cm-print-data">
+        <div><dt>Paciente</dt><dd>@Model.Paciente?.Nome</dd></div>
+        <div><dt>Profissional</dt><dd>@Model.Medico?.Nome</dd></div>
+        <div><dt>Área de atuação</dt><dd>@Model.Medico?.Especialidade</dd></div>
+        <div><dt>Modalidade</dt><dd>@(ViewBag.Modalidade == "Online" ? "Teleconsulta" : "Presencial")</dd></div>
+        <div><dt>Data</dt><dd>@Model.Data.ToString("dd/MM/yyyy")</dd></div>
+        <div><dt>Horário</dt><dd>@Model.Horario</dd></div>
+        <div><dt>Situação da consulta</dt><dd>@estadoReserva</dd></div>
+        <div><dt>Confirmação de comparecimento</dt><dd>@(encerrada ? "Consulta encerrada" : presenca ? "Registrada" : "Não registrada")</dd></div>
+    </dl>
+    @if (!encerrada)
+    {
+        <section class="cm-print-instructions"><h2>Orientações</h2>
+            @if (ViewBag.Modalidade == "Online")
+            { <p>Acesse a sua consulta pelo CallMed. A sala virtual abre 30 minutos antes do horário. Confira sua câmera, microfone e conexão.</p> }
+            else
+            { <p>Confira a preparação, o check-in e o local de atendimento no CallMed antes da consulta.</p> }
+        </section>
+    }
+    <footer class="cm-print-footer">Documento de agendamento. Não substitui declaração de comparecimento, recibo de pagamento ou documento clínico.</footer>
+</article>

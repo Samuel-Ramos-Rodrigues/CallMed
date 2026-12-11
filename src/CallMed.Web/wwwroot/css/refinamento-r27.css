@@ -1,0 +1,176 @@
+/* CallMed R27 — paleta oliva e sálvia.
+   Camada de identidade visual: preserva os fluxos e os contratos de marcação.
+   A marca gráfica original permanece inalterada. */
+
+:root {
+  color-scheme: light;
+  --bg: #f7f6f0;
+  --surface: #ffffff;
+  --surface-2: #f3f2e9;
+  --surface-3: #e8e8d9;
+  --text: #30372b;
+  --muted: #70786a;
+  --line: #e1e1d5;
+  --primary: #586b3e;
+  --primary-hover: #465631;
+  --accent: #aab98b;
+  --accent-soft: #eef1e5;
+  --focus: #758b54;
+  --success: #3d7754;
+  --warning: #986b2e;
+  --danger: #b24e48;
+  --danger-soft: #f8ece8;
+  --clinic-hero: #35432f;
+  --clinic-side: #263425;
+  --clinic-highlight: #d0d9ac;
+  --clinic-onhero: #f7f7ef;
+  --shadow: 0 1px 3px rgb(43 54 36 / 5%), 0 8px 22px rgb(43 54 36 / 4%);
+  --ui-ring: 0 0 0 3px color-mix(in srgb, var(--focus) 24%, transparent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171d16;
+  --surface: #222a20;
+  --surface-2: #2b3527;
+  --surface-3: #394532;
+  --text: #edf0e6;
+  --muted: #bec5b4;
+  --line: #414b3a;
+  --primary: #b9cb91;
+  --primary-hover: #ccdaab;
+  --accent: #c7d5a4;
+  --accent-soft: #343e2d;
+  --focus: #d0e1a9;
+  --success: #91cfa2;
+  --warning: #e4bd7d;
+  --danger: #f0a19a;
+  --danger-soft: #482a26;
+  --clinic-hero: #33432e;
+  --clinic-side: #202b1e;
+  --clinic-highlight: #d5dfb4;
+  --clinic-onhero: #f7f8ef;
+  --shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+/* O destaque das páginas usa verde oliva; textos claros continuam com contraste. */
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) {
+  background: var(--clinic-hero);
+  color: var(--clinic-onhero);
+  border-inline-start-color: var(--clinic-highlight);
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(h1, h2) {
+  color: var(--clinic-onhero);
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(p, small, .portal-context,
+  .eyebrow, .cm25-kicker, .cm50-overline, .v16-eyebrow, .r3-overline) {
+  color: #e2e8d5;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm-page-heading,
+  .cm-section-cover, .cm50-booking-heading, .r3-reception-head) :is(.btn, .portal-action) {
+  background: #f7f7ef;
+  color: #35432f;
+  border-color: #f7f7ef;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm-page-heading,
+  .cm-section-cover, .cm50-booking-heading, .r3-reception-head) :is(.btn.secondary, .portal-secondary) {
+  background: transparent;
+  color: #f7f7ef;
+  border-color: #b8c3a5;
+}
+
+/* Menu lateral com contraste suave e estado ativo em sálvia. */
+.clinic-premium .care-sidebar {
+  background: var(--clinic-side);
+  color: var(--clinic-onhero);
+  border-right-color: color-mix(in srgb, var(--clinic-highlight) 22%, transparent);
+}
+.clinic-premium .care-sidebar :is(.care-nav-label, .care-nav-group summary) {
+  color: #c0cbb6;
+}
+.clinic-premium :is(.care-main-links, .care-nav-group) > a {
+  color: #e1e8d9;
+}
+.clinic-premium :is(.care-main-links, .care-nav-group) > a > svg {
+  color: #c3d0a5;
+}
+.clinic-premium :is(.care-main-links, .care-nav-group) > a:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 7%);
+}
+.clinic-premium :is(.care-main-links, .care-nav-group) > a[aria-current="page"] {
+  color: #fff;
+  background: color-mix(in srgb, var(--clinic-highlight) 17%, transparent);
+  box-shadow: inset 3px 0 0 var(--clinic-highlight);
+}
+
+/* A marca do tema aparece nos controles sem substituir as cores semânticas dos estados. */
+.role-navigation .role-nav-inner a[aria-current="page"] {
+  color: var(--primary);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+}
+.clinic-premium .header-tools :is(.v18-icon-button, .profile-trigger, .cm-search-shortcut):hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+.role-experience .cm-command-bar .cm-search-shortcut:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.role-experience .cm-command-bar .cm-command-symbol {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  color: var(--primary);
+}
+.role-experience .cm-command-bar .cm-command-utilities .v18-icon-button,
+.role-experience .cm-command-bar .user-avatar {
+  color: var(--primary);
+  outline-color: var(--accent);
+}
+
+/* Indicadores, links e foco acompanham a paleta sem alterar os estados de sistema. */
+.role-experience :is(.v16-stat, .cm25-kpi, .care-outcomes article) {
+  border-top-color: var(--accent);
+}
+.nova-patient .care-next-visit,
+.nova-doctor .cm9-clinical-focus,
+.nova-staff .care-reception-queue .cm9-staff-lane {
+  border-inline-start-color: var(--accent);
+}
+.r25-agenda-all, .r25-agenda-open { color: var(--primary); }
+.care-app :is(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--focus);
+}
+
+/* O tema de alto contraste continua priorizando legibilidade. */
+:root.callmed-high-contrast {
+  --primary: #354d22;
+  --primary-hover: #263a18;
+  --accent: #536d37;
+  --accent-soft: #edf2e6;
+  --focus: #8a3c00;
+  --clinic-hero: #26351f;
+  --clinic-side: #26351f;
+}
+:root.callmed-high-contrast[data-theme="dark"] {
+  --primary: #c6df9a;
+  --primary-hover: #d6e8b4;
+  --accent: #d6e8b4;
+  --accent-soft: #303d27;
+  --focus: #ffcf62;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

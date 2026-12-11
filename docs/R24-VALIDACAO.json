@@ -1,0 +1,19 @@
+{
+  "versao": "R24",
+  "objetivo": "Refinamento visual transversal sem alterar os fluxos funcionais",
+  "validacoes": {
+    "css_parser": {"resultado": "aprovado", "erros": 0},
+    "tabela_consultas_r23_6": {"aprovado": 9, "total": 9},
+    "busca_paciente_r23_5": {"aprovado": 12, "total": 12},
+    "design_system_r24": {"aprovado": 12, "total": 12},
+    "arquitetura": {"problemas": 0},
+    "layout_publico": {"aprovado": 45, "total": 45},
+    "microfuncionalidades": {"aprovado": 60, "total": 60},
+    "contratos_de_fluxo": {"aprovado": 21, "total": 21}
+  },
+  "nao_executado": [
+    "Build ASP.NET Core: SDK .NET 10.0.401 não disponível neste ambiente",
+    "Teste de renderização de ponta a ponta com login e dados reais"
+  ],
+  "observacao": "As validações executadas são estáticas e não substituem homologação funcional autenticada."
+}

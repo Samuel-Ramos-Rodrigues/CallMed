@@ -1,0 +1,24 @@
+{
+  "representative_cases": 60,
+  "passed": 60,
+  "failed": [],
+  "central_unchanged": [
+    "Views/Atendimento/Index.cshtml",
+    "Views/Shared/_CentralLayout.cshtml",
+    "wwwroot/css/central-original.css",
+    "wwwroot/css/central-original-refinamento.css"
+  ],
+  "changed_existing_files": [
+    "src/CallMed.Web/wwwroot/service-worker.js",
+    "src/CallMed.Web/Views/Shared/_Layout.cshtml",
+    "src/CallMed.Web/Views/Shared/_DocumentHead.cshtml",
+    "src/CallMed.Web/Views/FuncionarioPainel/Index.cshtml",
+    "src/CallMed.Web/Views/Home/Index.cshtml",
+    "src/CallMed.Web/Views/MedicoPainel/Index.cshtml"
+  ],
+  "limitations": [
+    "HTML representativo, não páginas Razor renderizadas pelo servidor",
+    "Sem SDK .NET, sem compilação e sem testes autenticados",
+    "Sem deploy ou chamada real"
+  ]
+}

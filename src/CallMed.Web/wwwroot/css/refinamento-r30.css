@@ -1,0 +1,145 @@
+/* CallMed R30 — identidade preta com grafite e acabamento metálico. */
+:root {
+  color-scheme: light;
+  --bg: #f2f3f4;
+  --surface: #ffffff;
+  --surface-2: #f0f1f2;
+  --surface-3: #e3e5e8;
+  --text: #181a1d;
+  --muted: #656b73;
+  --line: #d9dde1;
+  --primary: #17191d;
+  --primary-hover: #30343a;
+  --accent: #747d88;
+  --accent-soft: #e8eaed;
+  --focus: #697582;
+  --success: #23866d;
+  --warning: #a86b20;
+  --danger: #bd4f67;
+  --danger-soft: #fbeaf0;
+  --clinic-hero: #17191d;
+  --clinic-side: #090a0c;
+  --clinic-highlight: #d7dce2;
+  --clinic-onhero: #f6f7f8;
+  --shadow: 0 2px 8px rgb(18 20 24 / 5%), 0 14px 34px rgb(18 20 24 / 7%);
+  --ui-ring: 0 0 0 3px rgb(125 136 149 / 30%);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08090b;
+  --surface: #111317;
+  --surface-2: #191c21;
+  --surface-3: #242930;
+  --text: #f1f3f5;
+  --muted: #a7adb6;
+  --line: #30353d;
+  --primary: #e7eaee;
+  --primary-hover: #ffffff;
+  --accent: #aab2bc;
+  --accent-soft: #262b32;
+  --focus: #c2cad3;
+  --success: #72d6b3;
+  --warning: #f0bd72;
+  --danger: #ff9bb0;
+  --danger-soft: #51283a;
+  --clinic-hero: #111317;
+  --clinic-side: #050607;
+  --clinic-highlight: #e4e8ed;
+  --clinic-onhero: #f8f9fa;
+  --shadow: 0 12px 32px rgb(0 0 0 / 32%), 0 0 24px rgb(180 190 202 / 4%);
+}
+
+/* Cabeçalhos em carvão, com reflexo metálico discreto. */
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgb(220 226 234 / 12%), transparent 35%),
+    linear-gradient(112deg, var(--clinic-side), var(--clinic-hero) 62%, #292e35) !important;
+  color: var(--clinic-onhero);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 12px 30px rgb(0 0 0 / 13%);
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  right: 7%;
+  top: -190px;
+  border: 1px solid rgb(226 232 239 / 22%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgb(220 226 234 / 4%), 0 0 0 52px rgb(220 226 234 / 3%), 0 0 65px rgb(190 200 212 / 10%);
+  pointer-events: none;
+}
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(h1, h2) { color: var(--clinic-onhero); }
+.role-experience :is(.portal-hero, .clinic-hero, .cm25-page-hero, .cm25-profile-hero,
+  .cm-page-heading, .cm-section-cover, .cm50-booking-heading, .cm-wait-heading,
+  .cm-consult-heading, .cm-journey-page-heading, .cm-account-page-heading,
+  .r3-reception-head, .cm-page-intro, .cm19-record-head) :is(p, small, .portal-context, .eyebrow, .cm25-kicker) { color: #c8cdd4; }
+
+/* Navegação preta; seleção e ações usam reflexos prateados, sem roxo. */
+.role-navigation .role-nav-inner a[aria-current="page"],
+.role-experience .cm-command-bar .cm-command-symbol {
+  background: linear-gradient(120deg, #22262c, #454c55);
+  color: #fff;
+  border-color: #8d97a3;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 17%), 0 5px 18px rgb(0 0 0 / 22%);
+}
+.care-app :is(button, .btn, .portal-action).primary,
+.role-experience :is(.btn-primary, .button-primary) {
+  color: #fff;
+  background: linear-gradient(115deg, #17191d, #353b43) !important;
+  border: 1px solid #59616b;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 5px 16px rgb(0 0 0 / 20%);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.care-app :is(button, .btn, .portal-action).primary:hover,
+.role-experience :is(.btn-primary, .button-primary):hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 8px 22px rgb(0 0 0 / 28%), 0 0 18px rgb(190 200 212 / 10%);
+  filter: brightness(1.12);
+}
+.role-experience :is(.v16-stat, .cm25-kpi, .care-outcomes article) {
+  border-top-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.care-app :is(a, button, input, select, textarea):focus-visible { outline-color: var(--focus); box-shadow: var(--ui-ring); }
+
+/* Assinatura gráfica da marca em monocromia para combinar com a nova paleta. */
+.role-experience .portal-hero:not(.patient-hero)::after,
+.identity-body .identity-showcase::after,
+.public-body .r11-public-intro::after,
+.public-body .r11-public-card::after {
+  filter: grayscale(1) brightness(1.35) contrast(.88);
+}
+.nova-patient .patient-hero {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%), 0 16px 34px rgb(0 0 0 / 12%);
+}
+:root[data-theme="dark"] .care-app :is(.card, .panel, .surface, .cm-card, .cm-section-card) {
+  border-color: #2c3138;
+}
+:root[data-theme="dark"] .role-navigation,
+:root[data-theme="dark"] .role-nav-inner { background-color: #08090b; }
+:root.callmed-high-contrast {
+  --primary: #000000; --accent: #454b52; --focus: #111111;
+  --clinic-hero: #000000; --clinic-side: #000000;
+}
+:root.callmed-high-contrast[data-theme="dark"] {
+  --primary: #ffffff; --accent: #e0e4e8; --focus: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-app :is(button, .btn, .portal-action),
+  .role-experience :is(.btn-primary, .button-primary) { transition: none !important; transform: none !important; }
+}

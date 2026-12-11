@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Assinatura visual CallMed</title>
+  <desc id="desc">Símbolo em forma de C com uma cruz médica, uma linha de pulso e traços orgânicos que representam cuidado conectado.</desc>
+  <defs>
+    <linearGradient id="c-band" x1="438" y1="95" x2="706" y2="398" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D5DDBB"/>
+      <stop offset=".48" stop-color="#AAB98B"/>
+      <stop offset="1" stop-color="#586B3E"/>
+    </linearGradient>
+    <linearGradient id="c-light" x1="505" y1="160" x2="710" y2="355" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F6F0" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#C7D3A8" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="44" y1="250" x2="480" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D5DDBB" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#D5DDBB"/>
+      <stop offset="1" stop-color="#F7F6F0"/>
+    </linearGradient>
+    <filter id="soft" x="395" y="42" width="410" height="410" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <!-- Órbita suave que envolve o símbolo sem formar um painel fechado. -->
+  <circle cx="596" cy="238" r="174" stroke="#D8E1C5" stroke-opacity=".34" stroke-width="2"/>
+  <circle cx="596" cy="238" r="210" stroke="#D8E1C5" stroke-opacity=".17" stroke-width="1.5" stroke-dasharray="5 13"/>
+
+  <!-- Ondas orgânicas que ligam a linha de cuidado ao símbolo C. -->
+  <path d="M28 333C143 260 206 285 288 319C356 348 405 348 470 305" stroke="#AAB98B" stroke-opacity=".42" stroke-width="34" stroke-linecap="round"/>
+  <path d="M8 367C124 294 210 312 292 345C363 374 412 366 474 324" stroke="#F7F6F0" stroke-opacity=".24" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Pulso cardíaco, com nós de conexão. -->
+  <path d="M28 238H164L199 238L222 210L246 267L278 151L309 293L338 223L363 238H492" stroke="url(#pulse)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="238" r="8" fill="#D5DDBB"/>
+  <circle cx="363" cy="238" r="8" fill="#F7F6F0"/>
+  <circle cx="492" cy="238" r="8" fill="#AAB98B"/>
+
+  <!-- Sombra difusa discreta sob o emblema. -->
+  <path d="M622 84C531 84 458 157 458 248C458 339 531 412 622 412C674 412 721 388 752 350" stroke="#263425" stroke-opacity=".17" stroke-width="84" stroke-linecap="round" filter="url(#soft)"/>
+
+  <!-- Emblema C, construído em fita contínua. -->
+  <path d="M748 125C715 91 671 72 621 72C522 72 442 152 442 251C442 350 522 430 621 430C672 430 718 409 751 373" stroke="url(#c-band)" stroke-width="62" stroke-linecap="round"/>
+  <path d="M725 150C699 126 664 112 626 112C545 112 479 177 479 257C479 334 542 395 620 395C659 395 694 379 720 353" stroke="url(#c-light)" stroke-opacity=".38" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Cruz médica integrada à abertura do C. -->
+  <rect x="640" y="184" width="122" height="122" rx="29" fill="#F7F6F0" fill-opacity=".94"/>
+  <path d="M701 211V279M667 245H735" stroke="#586B3E" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="701" cy="245" r="70" stroke="#F7F6F0" stroke-opacity=".2" stroke-width="2"/>
+
+  <!-- Folhas discretas: cuidado e crescimento, sem competir com o símbolo. -->
+  <path d="M760 366C799 340 831 341 863 354C847 391 813 412 760 406C754 392 754 379 760 366Z" fill="#AAB98B" fill-opacity=".58"/>
+  <path d="M774 397C805 378 829 365 858 355" stroke="#F7F6F0" stroke-opacity=".68" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="835" cy="113" r="8" fill="#D5DDBB"/>
+  <circle cx="835" cy="113" r="16" stroke="#D5DDBB" stroke-opacity=".35" stroke-width="2"/>
+</svg>

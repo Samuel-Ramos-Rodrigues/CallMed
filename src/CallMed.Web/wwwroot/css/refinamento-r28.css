@@ -1,0 +1,134 @@
+/* CallMed R28 — elementos visuais próprios, discretos e ligados à marca. */
+
+/* Paciente: foto realista já aprovada no acervo do projeto, com camada oliva para manter leitura. */
+.nova-patient .patient-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--clinic-hero) !important;
+  background-image:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--clinic-hero) 98%, transparent) 0%,
+      color-mix(in srgb, var(--clinic-hero) 93%, transparent) 39%,
+      color-mix(in srgb, var(--clinic-hero) 58%, transparent) 64%,
+      color-mix(in srgb, var(--clinic-hero) 12%, transparent) 100%),
+    url('../images/callmed-clinic-patient-hero.webp') !important;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, right 34%;
+  background-size: cover, auto 145%;
+  min-height: 238px;
+}
+.nova-patient .patient-hero > * { position: relative; z-index: 1; }
+
+/* Perfis de equipe: assinatura visual C + cruz + pulso no lado livre do cabeçalho. */
+.role-experience .portal-hero:not(.patient-hero) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.role-experience .portal-hero:not(.patient-hero)::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: min(48%, 520px);
+  background: url('../images/callmed-assinatura.svg') right 48% / auto 142% no-repeat;
+  opacity: .64;
+  pointer-events: none;
+}
+.role-experience .portal-hero:not(.patient-hero) > * {
+  position: relative;
+  z-index: 1;
+}
+.role-experience .portal-hero:not(.patient-hero) .portal-actions {
+  z-index: 2;
+}
+
+/* Acesso: assinatura visual no painel de boas-vindas, sem disputar com o formulário. */
+.identity-body .identity-showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.identity-body .identity-showcase::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -58px;
+  bottom: -82px;
+  width: min(58%, 590px);
+  height: 360px;
+  background: url('../images/callmed-assinatura.svg') right bottom / contain no-repeat;
+  opacity: .28;
+  pointer-events: none;
+}
+.identity-body .identity-showcase > * { position: relative; z-index: 1; }
+
+/* Página pública: a arte integra o hero, sem competir com o texto nem com o cartão de etapas. */
+.public-body .r11-public-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.public-body .r11-public-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(48%, 530px);
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: url('../images/callmed-assinatura.svg') right center / contain no-repeat;
+  opacity: .20;
+  pointer-events: none;
+}
+.public-body .r11-public-card {
+  position: relative;
+  overflow: hidden;
+}
+.public-body .r11-public-card::after {
+  content: "";
+  position: absolute;
+  right: -22px;
+  bottom: -34px;
+  width: 150px;
+  height: 115px;
+  background: url('../images/ilustracao-cuidado-clinico.svg') center / contain no-repeat;
+  opacity: .16;
+  pointer-events: none;
+}
+
+/* Controles de contraste e telas estreitas: a arte é removida antes de disputar espaço com o conteúdo. */
+@media (max-width: 760px) {
+  .nova-patient .patient-hero {
+    background-image:
+      linear-gradient(90deg,
+        color-mix(in srgb, var(--clinic-hero) 97%, transparent) 0%,
+        color-mix(in srgb, var(--clinic-hero) 88%, transparent) 62%,
+        color-mix(in srgb, var(--clinic-hero) 70%, transparent) 100%),
+      url('../images/callmed-clinic-patient-hero.webp') !important;
+    background-position: center, right 34%;
+    background-size: cover, auto 120%;
+  }
+  .role-experience .portal-hero:not(.patient-hero)::after { width: 46%; opacity: .30; background-size: auto 112%; }
+  .public-body .r11-public-intro::after { width: 58%; opacity: .12; background-position: right bottom; }
+  .public-body .r11-public-card::after { width: 110px; height: 84px; opacity: .10; }
+  .identity-body .identity-showcase::after { right: -72px; bottom: -90px; width: 72%; height: 270px; opacity: .16; }
+}
+@media (max-width: 480px) {
+  .nova-patient .patient-hero { background-image: linear-gradient(90deg, var(--clinic-hero) 0%, color-mix(in srgb, var(--clinic-hero) 92%, transparent) 100%) !important; }
+  .role-experience .portal-hero:not(.patient-hero)::after { opacity: .16; width: 40%; }
+  .public-body .r11-public-intro::after { opacity: .08; }
+}
+:root.callmed-high-contrast .role-experience .portal-hero::after,
+:root.callmed-high-contrast .public-body .r11-public-intro::after,
+:root.callmed-high-contrast .public-body .r11-public-card::after,
+:root.callmed-high-contrast .identity-body .identity-showcase::after { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .role-experience .portal-hero::after,
+  .public-body .r11-public-intro::after,
+  .public-body .r11-public-card::after { transition: none !important; }
+}

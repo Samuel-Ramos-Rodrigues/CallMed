@@ -1,0 +1,247 @@
+{
+  "escopo": "HTML estático derivado da view, CSS real, JS real, dados sintéticos, impressão Chromium; não executa Razor/.NET/banco",
+  "total": 60,
+  "passaram": 60,
+  "resultados": [
+    {
+      "teste": "light/320: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "light/320: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "light/320: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "light/320: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "light/320: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "light/390: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "light/390: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "light/390: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "light/390: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "light/390: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "light/768: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "light/768: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "light/768: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "light/768: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "light/768: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "light/1280: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "light/1280: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "light/1280: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "light/1280: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "light/1280: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "light: PDF A4 em uma página",
+      "passou": true
+    },
+    {
+      "teste": "light: PDF sem observação/controles",
+      "passou": true
+    },
+    {
+      "teste": "light/1920: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "light/1920: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "light/1920: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "light/1920: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "light/1920: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "dark/320: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "dark/320: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "dark/320: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "dark/320: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "dark/320: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "dark/390: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "dark/390: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "dark/390: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "dark/390: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "dark/390: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "dark/768: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "dark/768: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "dark/768: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "dark/768: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "dark/768: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "dark/1280: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "dark/1280: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "dark/1280: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "dark/1280: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "dark/1280: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "dark: PDF A4 em uma página",
+      "passou": true
+    },
+    {
+      "teste": "dark: PDF sem observação/controles",
+      "passou": true
+    },
+    {
+      "teste": "dark/1920: comprovante oculto na tela",
+      "passou": true
+    },
+    {
+      "teste": "dark/1920: sem overflow",
+      "passou": true
+    },
+    {
+      "teste": "dark/1920: documento visível",
+      "passou": true
+    },
+    {
+      "teste": "dark/1920: controles ocultos",
+      "passou": true
+    },
+    {
+      "teste": "dark/1920: cor legível",
+      "passou": true
+    },
+    {
+      "teste": "data: 31 de fevereiro não é selecionado",
+      "passou": true
+    },
+    {
+      "teste": "data: dia inicial não reaparece",
+      "passou": true
+    },
+    {
+      "teste": "data: sincronização após escolha",
+      "passou": true
+    },
+    {
+      "teste": "canal web: assunto oculto e desabilitado",
+      "passou": true
+    },
+    {
+      "teste": "email: assunto disponível e destino exibido",
+      "passou": true
+    },
+    {
+      "teste": "WhatsApp: assunto não enviado",
+      "passou": true
+    }
+  ]
+}

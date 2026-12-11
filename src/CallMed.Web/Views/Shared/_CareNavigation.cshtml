@@ -1,0 +1,31 @@
+@using MKSANCrud.Services.Usuarios
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    var a = ViewContext.RouteData.Values["action"]?.ToString();
+    var admin = User.IsInRole("Admin");
+    var equipe = admin || User.IsInRole("Funcionario");
+    var profissional = User.IsProfissionalSaude();
+    var itens = NavegacaoCallMed.Itens(User);
+    var principais = equipe ? (admin ? new[] { "FuncionarioPainel", "Operacao", "Agenda", "Atendimento", "Organizacao" } : new[] { "FuncionarioPainel", "Agenda", "Confirmacoes", "ListaEspera", "RecepcaoPendencias", "Atendimento" }) : profissional ? new[] { "MedicoPainel", "Jornada", "Salas" } : new[] { "Home", "Consulta", "Jornada", "Confirmacoes", "ListaEspera" };
+    string Rotulo(string destino) => destino switch { "Home" => "Meu início", "FuncionarioPainel" => admin ? "Visão geral" : "Hoje", "Operacao" => "Resultados", "Agenda" => "Agenda", "Organizacao" => "Gestão", "Confirmacoes" => "Confirmações", "ListaEspera" => "Fila de espera", "RecepcaoPendencias" => "Chegadas e pendências", "Atendimento" => "Central de atendimento", "MedicoPainel" => "Minha agenda", "Jornada" => profissional ? "Atendimentos" : "Minha jornada", "Salas" => "Salas e teleconsultas", "Consulta" => "Minhas consultas", _ => destino };
+    string Icone(string destino) => destino switch { "Home" or "FuncionarioPainel" => "home", "MedicoPainel" or "Agenda" or "Consulta" or "Jornada" => "calendar", "Confirmacoes" => "bell", "ListaEspera" => "clock", "RecepcaoPendencias" => "clipboard", "Atendimento" => "chat", "Salas" => "video", "Operacao" => "chart", "Organizacao" => "hospital", "Paciente" => "user", "Medico" => "doctor", "HistoricoExames" => "file-medical", "Relatorios" => "chart", "Configuracoes" or "Integracoes" => "settings", _ => "clipboard" };
+    var outros = itens.Where(i => !principais.Contains(i.Controller) || (i.Controller == "Consulta" && i.Action != "Create")).ToList();
+}
+<nav class="care-nav" aria-label="Menu de trabalho">
+    <span class="care-nav-label">@((equipe && !admin) ? "Operação diária" : "Principal")</span>
+    <div class="care-main-links">
+    @foreach (var destino in principais)
+    {
+        var acao = "Index";
+        var ativo = c == destino && (destino != "Consulta" || a != "Create");
+        <a asp-controller="@destino" asp-action="@acao" aria-current="@(ativo ? "page" : null)"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#@(Icone(destino))"></use></svg><span>@Rotulo(destino)</span></a>
+    }
+    </div>
+    @foreach (var grupo in outros.GroupBy(i => i.Grupo).OrderBy(g => NavegacaoCallMed.OrdemGrupo(g.Key)))
+    {
+        var aberto = grupo.Any(i => i.Controller == c && i.Action == a);
+        <details class="care-nav-group" open="@aberto"><summary>@grupo.Key</summary>
+        @foreach(var i in grupo){<a asp-controller="@i.Controller" asp-action="@i.Action" aria-current="@(i.Controller == c && i.Action == a ? "page" : null)"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#@(Icone(i.Controller))"></use></svg><span>@i.Titulo</span></a>}
+        </details>
+    }
+</nav>

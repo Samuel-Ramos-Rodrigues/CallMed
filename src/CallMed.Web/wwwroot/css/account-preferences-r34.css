@@ -1,0 +1,143 @@
+/* R34 — organização das preferências da conta */
+[data-account-page] .cm-account-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+}
+[data-account-page] .cm-account-options > legend {
+    padding: 0 7px;
+    font-weight: 750;
+    color: var(--text);
+}
+[data-account-page] .cm-account-options > p {
+    margin: 0;
+    max-width: 75ch;
+    color: var(--muted);
+    line-height: 1.55;
+}
+[data-account-page] .cm-account-choice-grid,
+[data-account-page] .cm-account-channel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+[data-account-page] .cm-account-check {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    gap: 11px;
+    min-width: 0;
+    margin: 0;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    line-height: 1.4;
+    cursor: pointer;
+}
+[data-account-page] .cm-account-check input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+}
+[data-account-page] .cm-account-check-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+[data-account-page] .cm-account-check-copy strong {
+    color: var(--text);
+    font-size: .92rem;
+}
+[data-account-page] .cm-account-check-copy small {
+    display: block;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+[data-account-page] .cm-account-notifications {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--surface);
+}
+[data-account-page] .cm-account-notifications-heading h3 {
+    margin: 0 0 5px;
+    font-size: 1.05rem;
+}
+[data-account-page] .cm-account-notifications-heading p {
+    margin: 0;
+    max-width: 75ch;
+    color: var(--muted);
+    line-height: 1.55;
+}
+[data-account-page] .cm-account-notice-preference {
+    display: grid;
+    grid-template-columns: minmax(240px, .9fr) minmax(220px, 1.1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+[data-account-page] .cm-account-preferred-field {
+    align-content: start;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface-2);
+}
+[data-account-page] .cm-account-preferred-field small {
+    display: block;
+    color: var(--muted);
+    line-height: 1.5;
+}
+[data-account-page] .cm-account-preferred-field select:disabled {
+    opacity: .58;
+    cursor: not-allowed;
+}
+[data-account-page] .cm-account-phone-note {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    margin: 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.5;
+}
+[data-account-page] .cm-account-phone-note strong {
+    color: var(--text);
+    font-size: .88rem;
+}
+[data-account-page] .cm-account-notice-status {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+}
+[data-account-page] .cm-account-options .cm-account-check:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+@media (max-width: 720px) {
+    [data-account-page] .cm-account-choice-grid,
+    [data-account-page] .cm-account-channel-grid,
+    [data-account-page] .cm-account-notice-preference {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    [data-account-page] .cm-account-options,
+    [data-account-page] .cm-account-notifications {
+        padding: 14px;
+    }
+}

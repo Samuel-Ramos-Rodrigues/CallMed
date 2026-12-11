@@ -1,0 +1,617 @@
+{
+  "views_inventariadas": 117,
+  "views_alteradas": 32,
+  "views": [
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/Account/AccessDenied.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/Account/ForgotPassword.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/Account/Login.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/Account/Logout.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/Account/Register.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/_ViewImports.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Areas/Identity/Pages/_ViewStart.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Acessos/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Agenda/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Aplicativo/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Atendimento/Index.cshtml",
+      "alterado": false,
+      "central_preservada": true
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Atendimento/Nova.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Atendimento/_CanalIcon.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Auditoria/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Avaliacoes/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Checkin/Abrir.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Checkin/Terminal.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Configuracoes/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Confirmacoes/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/Create.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/Details.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/Equipe.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/Remarcar.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/_Form.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Consulta/_ListaEquipe.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Convenios/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidade/Create.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidade/Delete.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidade/Details.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidade/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidade/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidade/_Form.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Disponibilidades/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Especialidade/Create.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Especialidade/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Especialidade/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Especialidade/_Form.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Funcionario/Create.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Funcionario/Delete.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Funcionario/Details.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Funcionario/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Funcionario/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Funcionario/_Form.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/FuncionarioPainel/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/HistoricoExames/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/HistoricoExames/Pendentes.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Home/Error.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Home/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Home/Privacidade.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Home/TermosDeUso.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Integracoes/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Jornada/Acao.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Jornada/Consulta.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Jornada/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Jornada/LinkIndisponivel.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Jornada/Tele.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Jornada/TeleNaoEncontrada.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/ListaEspera/Create.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/ListaEspera/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Medico/Create.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Medico/Delete.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Medico/Details.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Medico/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Medico/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Medico/_Form.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/MedicoAcesso/Gerenciar.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/MedicoPainel/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/MinhaConta/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/MinhaConta/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Operacao/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Organizacao/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/Create.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/Delete.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/Details.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/Edit.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/_Form.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Paciente/_PaginasFicha.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Piloto/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Piloto/Medicao.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Privacidade/Gestao.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Privacidade/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Psicologia/Acervo.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Psicologia/Pep.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/RecepcaoPendencias/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Relatorios/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Salas/Index.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/Components/Confirmacoes/Default.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/Components/MenuConta/Default.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_AceitarEncaixe.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_AssistenteFlutuante.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_AuthLayout.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_CareNavigation.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_CentralLayout.cshtml",
+      "alterado": false,
+      "central_preservada": true
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_DocumentHead.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_FluxoContextual.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_Layout.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_LoginPartial.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_MenuModulos.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_NavegacaoPrincipal.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_NavegacaoTopo.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_OrientacoesConsulta.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_PublicLayout.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_R3FormGuide.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_R5WorkflowNav.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Shared/_ValidationScriptsPartial.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Solicitacoes/Contingencia.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Solicitacoes/Create.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Solicitacoes/Detalhes.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Solicitacoes/Index.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Solicitacoes/Tarefas.cshtml",
+      "alterado": true,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/Solicitacoes/_Card.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/_ViewImports.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    },
+    {
+      "arquivo": "src/CallMed.Web/Views/_ViewStart.cshtml",
+      "alterado": false,
+      "central_preservada": false
+    }
+  ],
+  "css_analisados": [
+    "src/CallMed.Web/wwwroot/css/care-interface.css",
+    "src/CallMed.Web/wwwroot/css/r11-components.css",
+    "src/CallMed.Web/wwwroot/css/teleconsulta.css",
+    "src/CallMed.Web/wwwroot/css/r11-base.css",
+    "src/CallMed.Web/wwwroot/css/r11-workspaces.css"
+  ],
+  "javascript_sintaxe": 30,
+  "central_preservada": [
+    "src/CallMed.Web/Views/Atendimento/Index.cshtml",
+    "src/CallMed.Web/Views/Shared/_CentralLayout.cshtml",
+    "src/CallMed.Web/wwwroot/css/central-original.css",
+    "src/CallMed.Web/wwwroot/css/central-original-refinamento.css"
+  ],
+  "testes_html_representativo": {
+    "perfis": 60,
+    "teleconsulta": 45
+  },
+  "nao_executados": [
+    "build .NET",
+    "build Android",
+    "testes autenticados",
+    "WebRTC real",
+    "entrega SMS/WhatsApp",
+    "integração externa PEP"
+  ]
+}

@@ -1,0 +1,22 @@
+@using MKSANCrud.ViewModels
+@model FichaPaciente
+@{
+    var secao = (string)ViewData["Secao"]!;
+    var (pagina, total, nome) = secao switch {
+        "consultas" => (Model.Consultas.Numero, Model.Consultas.Total, "consultas"),
+        "solicitacoes" => (Model.Solicitacoes.Numero, Model.Solicitacoes.Total, "solicitações"),
+        _ => (Model.Espera.Numero, Model.Espera.Total, "pedidos de espera")
+    };
+    string? Endereco(int numero) => Url.Action("Details", "Paciente", new {
+        id = Model.Paciente.Id, consultas = secao == "consultas" ? numero : Model.Consultas.Numero,
+        solicitacoes = secao == "solicitacoes" ? numero : Model.Solicitacoes.Numero,
+        espera = secao == "espera" ? numero : Model.Espera.Numero
+    }) + "#" + secao;
+}
+@if (total > Paginacao.PorPagina) {
+    <nav class="cm-list-pager" aria-label="Páginas de @nome">
+        <span>@((pagina - 1) * Paginacao.PorPagina + 1)–@(Math.Min(total, pagina * Paginacao.PorPagina)) de @total</span>
+        @if (pagina > 1) { <a class="btn secondary" href="@Endereco(pagina - 1)" rel="prev">Anterior</a> }
+        @if (pagina < Paginacao.Paginas(total)) { <a class="btn secondary" href="@Endereco(pagina + 1)" rel="next">Próxima</a> }
+    </nav>
+}

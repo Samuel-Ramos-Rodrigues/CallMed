@@ -1,0 +1,139 @@
+/* R16 — command dock, shared by the four profiles; Central excluded by _DocumentHead. */
+.cm-command-bar {
+  --dock-border: #b9d5e1;
+  --dock-surface: #eaf4f8;
+  --dock-hover: #d8eff2;
+  --dock-ink: #12364b;
+  --dock-icon: #086c8e;
+  display:flex; align-items:center; gap:12px; max-width:100%; min-width:0;
+}
+:root[data-theme=dark] .cm-command-bar {
+  --dock-border:#335b70; --dock-surface:#102c40; --dock-hover:#1b4656;
+  --dock-ink:#edfaff; --dock-icon:#76e3e1;
+}
+.role-experience .cm-command-bar .cm-search-shortcut {
+  display:flex; align-items:center; gap:10px; min-height:52px; padding:5px 10px 5px 5px;
+  background:linear-gradient(120deg,#0a2949,#075c83); color:#fff; border:1px solid #277c99;
+  border-radius:15px; box-shadow:0 4px 14px #075c8326; text-align:left;
+}
+.cm-command-bar .cm-command-symbol {
+  display:grid; place-items:center; width:38px; height:38px; flex:none;
+  border-radius:10px; color:#a3ffef; background:#ffffff16; border:1px solid #ffffff29;
+}
+.cm-command-symbol svg {width:20px;height:20px}
+.cm-command-bar .cm-command-label {display:grid;gap:1px;line-height:1.22;white-space:nowrap}
+.cm-command-label strong {font-size:.84rem;font-weight:800}
+.cm-command-label small {font-size:.68rem;color:#d3ecf5;font-weight:500}
+.role-experience .cm-command-bar .cm-search-shortcut kbd {
+  margin-left:8px; font-family:inherit; color:#edfaff; font-size:.67rem; padding:4px 6px;
+  border:1px solid #ffffff40; border-bottom-width:2px; border-radius:6px; white-space:nowrap;
+}
+.role-experience .cm-command-bar .cm-search-shortcut:is(:hover,[aria-expanded=true]) {
+  background:linear-gradient(120deg,#0a3959,#08778c);border-color:#39e4d4;
+}
+.cm-command-utilities {
+  display:flex; align-items:center; gap:2px; padding:3px;
+  background:var(--dock-surface);border:1px solid var(--dock-border);border-radius:16px;
+}
+.role-experience .cm-command-bar .cm-command-utilities .v18-icon-button {
+  width:44px; height:44px; min-height:44px; display:grid; place-items:center; padding:0;
+  background:transparent; border:1px solid transparent; color:var(--dock-icon); border-radius:11px;
+  position:relative;
+}
+.cm-command-utilities .v18-icon-button svg {width:21px;height:21px;stroke-width:1.8}
+.role-experience .cm-command-bar .cm-command-utilities .v18-icon-button:is(:hover,[aria-expanded=true]) {
+  background:var(--dock-hover); color:var(--dock-ink); border-color:var(--dock-border);
+}
+.cm-command-type {font-size:1.26rem; font-weight:800; letter-spacing:-.09em;line-height:1}
+.cm-command-type span {font-size:.83em;letter-spacing:-.04em}
+.cm-command-bar .cm-command-moon, :root[data-theme=dark] .cm-command-bar .cm-command-sun {display:none}
+:root[data-theme=dark] .cm-command-bar .cm-command-moon {display:block}
+.cm-command-bar .cm-confirm-badge {position:absolute;top:1px;right:1px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 3px;border-radius:999px;background:#a82240;color:#fff;font-size:10px;line-height:1;border:1px solid #fff}
+.role-experience .cm-command-bar .profile-trigger {
+  min-height:52px; max-width:240px; min-width:0; padding:5px 9px 5px 5px; gap:10px;
+  background:var(--surface); border:1px solid var(--dock-border); border-radius:16px;
+  color:var(--dock-ink); box-shadow:0 3px 10px #0a294910;
+}
+.role-experience .cm-command-bar .profile-trigger:is(:hover,[aria-expanded=true]) {background:var(--dock-surface);border-color:var(--dock-icon)}
+.role-experience .cm-command-bar .user-avatar {
+  width:40px;height:40px; border:2px solid var(--surface);outline:1px solid var(--dock-icon);
+  color:#eafaff;background:linear-gradient(145deg,#0a2949,#087e85);font-size:.86rem;
+}
+.cm-command-bar .profile-copy {gap:2px;font-size:.82rem;min-width:0}
+.cm-command-bar .profile-copy small {color:var(--muted);font-size:.68rem;font-weight:600}
+.cm-command-bar .cm-profile-chevron {color:var(--dock-icon);margin-left:1px}
+.cm-command-bar .profile-trigger[aria-expanded=true] .cm-profile-chevron {transform:rotate(180deg)}
+.role-experience .cm-command-bar .v18-popover {
+  width:min(350px,calc(100vw - 24px)); max-height:min(70dvh,560px); border-radius:18px;
+  border:1px solid var(--dock-border); border-top:3px solid var(--dock-icon);
+  background:var(--surface); color:var(--text); box-shadow:0 18px 45px #061a3440;
+}
+.cm-command-bar .v18-popover :is(a,button):focus-visible {outline-offset:1px}
+.cm-command-bar .v18-popover [aria-pressed=true] {border-color:var(--dock-icon);background:var(--accent-soft)}
+.cm-command-bar .cm91-profile-menu-header {padding:4px 4px 14px}
+.cm-command-bar .cm91-profile-menu form button {color:var(--danger);border-color:var(--danger);background:var(--danger-soft)}
+@media(max-width:1050px) {
+  .role-experience .cm-command-bar {gap:8px}
+  .role-experience .cm-command-bar .cm-search-shortcut kbd {display:none}
+  .cm-command-label small {display:none}
+}
+@media(max-width:760px) {
+  .role-experience .cm-command-bar {flex-wrap:nowrap;gap:6px}
+  .role-experience .cm-command-bar .cm-search-shortcut {min-height:48px;padding:3px;border-radius:13px}
+  .cm-command-bar .cm-command-symbol {display:grid;width:40px;height:40px}
+  .cm-command-bar .cm-command-label {display:none}
+  .cm-command-utilities {padding:1px;gap:0;border-radius:13px}
+  .role-experience .cm-command-bar .profile-trigger {min-width:48px;min-height:48px;padding:3px;justify-content:center;border-radius:14px}
+  .role-experience .cm-command-bar .v18-popover {position:fixed;top:calc(var(--cm-header-height,110px) + 6px);right:12px;max-height:min(60dvh,calc(100dvh - var(--cm-header-height,110px) - 85px))}
+}
+@media(max-width:520px) {
+  .role-experience .app-header-inner:has(.cm-command-bar) {display:grid;grid-template-columns:1fr;gap:8px}
+  .role-experience .app-header-inner:has(.cm-command-bar) .role-brand {justify-self:start}
+  .role-experience .cm-command-bar {width:100%;margin:0;justify-content:space-between;gap:4px}
+  .role-experience .cm-command-bar .cm-search-shortcut {flex:1;min-width:48px;justify-content:center}
+  .cm-command-bar .cm-command-label {display:none}
+}
+@media(min-width:400px) and (max-width:520px) {
+  .cm-command-bar .cm-command-label {display:grid;white-space:normal}
+}
+:root.callmed-high-contrast .cm-command-bar {
+  --dock-border:currentColor;--dock-ink:var(--text);--dock-icon:var(--text);--dock-surface:var(--surface);--dock-hover:var(--surface-3);
+}
+:root.callmed-high-contrast .role-experience .cm-command-bar :is(.cm-search-shortcut,.profile-trigger,.v18-icon-button,.v18-popover),
+:root.callmed-high-contrast .cm-command-bar :is(.cm-command-symbol,.user-avatar) {
+  background:var(--surface);color:var(--text);border-color:currentColor;box-shadow:none;
+}
+:root.callmed-high-contrast .cm-command-bar :is(.cm-command-label small,kbd) {color:var(--text)}
+@media(forced-colors:active) {
+  .cm-command-bar :is(button,kbd,.cm-command-symbol,.cm-command-utilities) {border:1px solid ButtonText;box-shadow:none}
+}
+
+/* The account bar is shared with the mobile shell. Popovers keep the page theme. */
+@media screen {
+  .role-experience .app-header {
+    background: #11152b;
+    border-bottom: 1px solid #35324e;
+    box-shadow: 0 3px 14px #11152b18;
+  }
+  .role-experience .app-header-inner { background:transparent; min-height: 66px; padding-block: 8px; }
+  .role-experience .role-brand .clinic-brand-logo { width: 132px; filter: brightness(0) invert(1); }
+  .app-header .role-identity { border-color: #484a64; gap: 1px; }
+  .app-header .role-identity span { color: #bdc1dc; }
+  .app-header .role-identity strong { color: #fff; }
+  .app-header .cm-command-bar { --dock-border:#44465f; --dock-surface:#20253e; --dock-hover:#34324f; --dock-ink:#fff; --dock-icon:#d7cef9; gap:8px; }
+  .role-experience .cm-command-bar .cm-search-shortcut {
+    background: #252941; color:#f4f1ff; border:1px solid #4c4d67;
+    box-shadow:none; border-radius:10px; min-height:40px; padding:4px 8px; gap:6px;
+  }
+  .cm-command-bar .cm-command-symbol { width:24px; height:24px; background:none; border:0; color:#d8d0ff; }
+  .app-header .cm-command-bar :is(.v18-icon-button,.profile-trigger) { background:#252941; border-color:#47485f; color:#f3f0ff; }
+  .app-header .cm-command-bar .profile-trigger :is(strong,small) { color:#f0efff; }
+  .role-experience .role-navigation { background:#191d35; border-color:#363952; padding-block:4px; }
+  .role-navigation .role-nav-inner a { color:#d7daee; background:none; border:1px solid transparent; border-radius:9px; min-height:38px; }
+  .role-navigation .role-nav-inner a:is(:hover,[aria-current=page]) { background:#373053; border-color:#665785; color:white; box-shadow:inset 0 -2px #b299fa; }
+  .role-navigation .role-nav-inner a svg { color:inherit; }
+  @media (max-width:620px) {
+    .role-experience .app-header-inner { min-height:54px; gap:5px; }
+    .role-experience .role-brand .clinic-brand-logo { width:93px; }
+  }
+}

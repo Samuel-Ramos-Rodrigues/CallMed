@@ -1,0 +1,36 @@
+{
+  "views": 118,
+  "views_modified_or_added_r13": [
+    "Views/Shared/_Layout.cshtml",
+    "Views/Shared/_DocumentHead.cshtml",
+    "Views/Shared/_CareNavigation.cshtml",
+    "Views/Shared/_ClinicBrand.cshtml",
+    "Views/Shared/_PublicLayout.cshtml",
+    "Views/FuncionarioPainel/Index.cshtml",
+    "Views/Home/Index.cshtml",
+    "Views/Home/TermosDeUso.cshtml",
+    "Views/Home/Privacidade.cshtml",
+    "Views/MedicoPainel/Index.cshtml",
+    "Areas/Identity/Pages/Account/Login.cshtml",
+    "Areas/Identity/Pages/Account/Register.cshtml",
+    "Areas/Identity/Pages/Account/AccessDenied.cshtml",
+    "Areas/Identity/Pages/Account/Logout.cshtml",
+    "Areas/Identity/Pages/Account/ForgotPassword.cshtml",
+    "Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml"
+  ],
+  "javascript_syntax_files": 30,
+  "config_files_unchanged": 9,
+  "central_files_unchanged": [
+    "Views/Atendimento/Index.cshtml",
+    "Views/Shared/_CentralLayout.cshtml",
+    "wwwroot/css/central-original.css",
+    "wwwroot/css/central-original-refinamento.css"
+  ],
+  "representative_layout_cases": 60,
+  "representative_tele_cases": 45,
+  "limitations": [
+    "No .NET SDK available: no compile or authenticated browser tests.",
+    "No live video call or Android build.",
+    "Shared CSS and markup changes, not an individual rewrite of every view."
+  ]
+}

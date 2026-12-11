@@ -1,0 +1,451 @@
+/* R23 — microinterações e comprovante independente da interface. */
+.cm-print-receipt{display:none!important}
+@media screen {
+.comprovante-consulta{display:grid;gap:16px;max-width:1120px;margin-inline:auto;min-width:0}
+.consultation-detail-grid-v16{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.comprovante-consulta .detail-info-stack{gap:0}
+.comprovante-consulta .detail-info-stack>div{display:grid;grid-template-columns:minmax(110px,.75fr) minmax(0,1.25fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start;overflow-wrap:anywhere}
+.comprovante-consulta .detail-info-stack>div:last-child{border-bottom:0}
+.comprovante-consulta .detail-info-stack>div>span{color:var(--muted);font-size:.85rem}.comprovante-consulta .detail-info-stack>div>strong{color:var(--text);font-weight:700}
+.comprovante-consulta .cm25-sticky-actions{padding:12px;justify-content:flex-start}
+.cm-consult-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cm-consult-overview>article{display:flex;gap:10px;align-items:center;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}.cm-consult-overview>article>div{display:grid;gap:4px;min-width:0}.cm-consult-overview>article>div>span{color:var(--muted);font-size:.82rem}.cm-consult-overview>article>div>strong{font-size:1.5rem;line-height:1.2}.cm-consult-stat-icon,.clinic-confirmed-icon{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border-radius:10px;width:38px;height:38px;flex:none}.cm-consult-stat-icon svg,.clinic-confirmed-icon svg{width:22px;height:22px}
+.cm-consult-records{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.cm-consult-records>header,.cm-consult-filter-note,.cm-consult-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cm-consult-records>header h2,.cm-consult-records>header p,.cm-consult-filter-note p{margin:0 0 4px}.cm-consult-status-filters{display:flex;gap:6px;flex-wrap:wrap}.cm-consult-status-filters a{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:8px 12px;border-radius:8px;color:var(--text);text-decoration:none}.cm-consult-status-filters a.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}.cm-consult-status-filters b{font-size:.76rem}.cm-consult-filters{display:grid;grid-template-columns:minmax(160px,1.5fr) repeat(3,minmax(120px,1fr)) auto;gap:10px;align-items:end}.cm-consult-filters label{display:grid;gap:5px;min-width:0}.cm-consult-filters label>span{font-size:.8rem;color:var(--muted)}.cm-consult-table-wrap{overflow:auto;max-width:100%}.cm-consult-table{min-width:850px;width:100%;border-collapse:collapse}.cm-consult-table :is(th,td){padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.cm-consult-table td>small,.cm-consult-patient small{display:block;color:var(--muted);margin-top:4px}.cm-consult-patient,.cm-consult-row-actions,.cm-consult-pagination nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cm-consult-patient>div{min-width:0}.cm-consult-extra-actions summary{cursor:pointer;color:var(--accent);font-weight:650;padding:7px}.cm-consult-extra-actions>div{display:grid;gap:6px;padding:6px;border:1px solid var(--line);border-radius:8px}.cm-consult-extra-actions a{padding:6px}.cm-consult-context,.cm-consult-filter-note{color:var(--muted);font-size:.87rem}.cm-consult-origin,.cm-request-consult-status{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-size:.8rem}.cm-consult-past{color:var(--muted)}
+.clinic-booking-confirmed{display:flex;align-items:center;gap:14px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}.clinic-booking-confirmed>div{flex:1 1 220px;min-width:0}.clinic-booking-confirmed h2,.clinic-booking-confirmed p{margin:4px 0}.clinic-form-step{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;flex:none}.clinic-request-quick-actions{display:flex;gap:8px;flex-wrap:wrap}.clinic-audit-panel{overflow-wrap:anywhere}.cm-request-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}.cm-request-steps>li{display:flex;gap:9px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}.cm-request-steps>li>span{color:var(--accent);font-weight:800}.cm-request-steps>li>div{display:grid;gap:3px;min-width:0}.cm-request-steps small{color:var(--muted)}.cm-request-steps>li.active{border-color:var(--accent);background:var(--accent-soft)}
+.atendimento-new-form .email-subject-field[hidden]{display:none!important}.atendimento-new-form #atendimentoDestino{overflow-wrap:anywhere}
+.text-link{display:inline-flex;gap:4px;align-items:center;font-weight:650}.text-link svg{width:14px;height:14px;flex:none}
+@media(max-width:1050px){.cm-consult-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-consult-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.consultation-detail-grid-v16,.cm-request-steps{grid-template-columns:1fr}.cm-consult-records{padding:12px}.cm-consult-filters{grid-template-columns:1fr}.cm-consult-overview>article{padding:10px}.comprovante-consulta .detail-info-stack>div{grid-template-columns:1fr;gap:3px}}
+}
+@page{size:A4;margin:16mm}
+@media print {
+html,body{background:#fff!important;color:#182036!important;height:auto!important;min-height:0!important;overflow:visible!important}
+body :is(.app-header,.app-footer,.guest-header,.public-nav,.public-footer,.callmed-mobile-nav,.cm-caminho,.skip-link,.mksan-floating-actions,#mksan-ai-widget,.care-related,.cm25-sticky-actions,.cm-feedback-dialog,.cm-feedback-banner,dialog,.cm-list-pager){display:none!important}
+body :is(.care-shell,.care-main-column,.app-main,.care-page-body){display:block!important;position:static!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;background:#fff!important;box-shadow:none!important}
+body[data-cm-module="Consulta"][data-cm-action="Details"] .care-page-body>:not(.comprovante-consulta),body[data-cm-module="Consulta"][data-cm-action="Details"] .comprovante-consulta>:not(.cm-print-receipt){display:none!important}
+body[data-cm-module="Consulta"][data-cm-action="Details"] .comprovante-consulta{display:block!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important}
+body[data-cm-module="Consulta"][data-cm-action="Details"] .cm-print-receipt{display:block!important;position:static!important;font:11pt/1.45 Arial,sans-serif;color:#182036!important;background:#fff!important;max-width:178mm;margin:0 auto;padding:0!important}
+.cm-print-receipt *{color:#182036!important;opacity:1!important;text-shadow:none!important;box-shadow:none!important;overflow-wrap:anywhere}
+.cm-print-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;border-bottom:2px solid #283655;break-inside:avoid}.cm-print-header img{width:156px;height:auto;object-fit:contain}.cm-print-header>div{text-align:right;display:grid;gap:4px;font-size:9pt}.cm-print-header>div>span{font-weight:400}
+.cm-print-receipt h1{font-size:22pt!important;line-height:1.2;margin:22px 0 6px!important}.cm-print-intro{margin:0 0 18px!important;font-size:10pt}.cm-print-data{display:grid!important;grid-template-columns:1fr 1fr;gap:0 20px;padding:0;margin:0;border-top:1px solid #a8b0c0}.cm-print-data>div{display:block!important;padding:12px 0;border-bottom:1px solid #a8b0c0;break-inside:avoid;min-width:0}.cm-print-data dt{font-size:9pt;font-weight:400;margin:0 0 4px;color:#465168!important}.cm-print-data dd{font-size:11pt;font-weight:700;margin:0}.cm-print-instructions{margin:20px 0;break-inside:avoid}.cm-print-instructions h2{font-size:13pt!important;margin:0 0 6px!important}.cm-print-instructions p{margin:0}.cm-print-footer{margin-top:24px;padding-top:12px;border-top:1px solid #a8b0c0;font-size:9pt;color:#465168!important;break-inside:avoid}
+}
+@media screen {
+.cm-consult-page{display:grid;gap:16px;min-width:0}.cm-consult-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.cm-consult-heading>div:last-child{display:flex;gap:8px;flex-wrap:wrap}.cm-consult-heading h1,.cm-consult-heading p{margin:4px 0}.cm-consult-heading p{color:var(--muted)}
+}
+
+/* R23.1 — correções de legibilidade e alinhamento em consultas. */
+@media screen {
+  /* O estilo genérico .danger prioriza a cor do texto; em botão vermelho
+     isso deixava o rótulo Cancelar invisível. */
+  .comprovante-consulta .v16-sticky-actions .btn.danger {
+    color: #fff !important;
+    background: #a72440;
+    border-color: #a72440;
+    white-space: nowrap;
+  }
+
+  /* A tabela mantém uma largura útil e rola horizontalmente quando
+     a janela não comporta todas as colunas. */
+  .cm-record-table--consultations {
+    width: 100%;
+    min-width: 1120px;
+    table-layout: auto;
+  }
+  .cm-record-table--consultations :is(th, td) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .cm-record-table--consultations .entity-cell {
+    min-width: 175px;
+  }
+  .cm-record-table--consultations .entity-cell > div {
+    min-width: 0;
+  }
+  .cm-record-table--consultations :is(.date-chip, .time-chip, .status-pill, .soft-pill) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .cm-record-table--consultations .row-actions-cell {
+    min-width: 180px;
+    white-space: normal;
+  }
+  .cm-record-table--consultations .row-actions {
+    align-items: flex-start;
+  }
+  .cm-record-table--consultations .row-action {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  /* O botão flutuante preserva o logotipo no centro em qualquer escala. */
+  .care-app .mksan-ai-fab {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    padding: 0;
+    overflow: visible;
+  }
+  .care-app .mksan-ai-fab .mksan-fab-logo {
+    display: block;
+    width: 32px;
+    height: 32px;
+    max-width: none;
+    margin: 0;
+    object-fit: contain;
+    object-position: center;
+    align-self: center;
+    justify-self: center;
+    pointer-events: none;
+  }
+  .care-app .mksan-ai-fab .mksan-online-dot {
+    right: 3px;
+    bottom: 3px;
+  }
+}
+
+
+/* R23.6 — tabela de consultas sem sobreposição de colunas.
+   No portal do paciente, as colunas cabem na largura disponível.
+   Na visão da equipe, a tabela pode rolar horizontalmente, sem fixar ou cobrir células. */
+@media screen {
+  .consultations-table-scroll {
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: visible;
+    overscroll-behavior: auto;
+  }
+
+  .cm-record-table--consultations {
+    width: 100%;
+    table-layout: fixed;
+    min-width: 1120px;
+  }
+
+  .cm-record-table--consultations :is(th, td) {
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    vertical-align: middle;
+  }
+
+  .cm-record-table--consultations thead th {
+    position: static;
+    z-index: auto;
+  }
+
+  .cm-record-table--consultations .row-actions-heading,
+  .cm-record-table--consultations .row-actions-cell {
+    position: static;
+    inset-inline: auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .cm-record-table--consultations .row-actions-cell {
+    padding: 10px;
+    vertical-align: middle;
+  }
+
+  .cm-record-table--consultations .entity-cell {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .cm-record-table--consultations .entity-cell > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cm-record-table--consultations .row-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cm-record-table--consultations .row-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .patient-context .cm-record-table--patient {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .patient-context .cm-record-table--patient :is(th, td) {
+    padding-inline: 9px;
+  }
+
+  .patient-context .cm-record-table--patient td:nth-child(7) {
+    overflow-wrap: anywhere;
+  }
+
+  .patient-context .cm-record-table--patient td:nth-child(7) .soft-pill {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+
+  .staff-context .cm-record-table--team {
+    min-width: 1300px;
+  }
+}
+
+@media (max-width: 980px) {
+  .consultations-table-scroll { overflow: visible; }
+  .cm-record-table--consultations,
+  .cm-record-table--consultations tbody { display: block; width: 100%; min-width: 0; }
+  .cm-record-table--consultations thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .cm-record-table--consultations tbody { display: grid; gap: 12px; }
+  .cm-record-table--consultations tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    padding: 8px 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+  }
+  .cm-record-table--consultations tbody td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    min-width: 0;
+    width: auto;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    white-space: normal;
+  }
+  .cm-record-table--consultations tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+  .cm-record-table--consultations tbody td:last-child {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .cm-record-table--consultations tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .cm-record-table--consultations tbody td:last-child { grid-column: auto; }
+}
+
+
+/* R23.3 — diferencia a lista da jornada e centraliza a marca no botão flutuante. */
+@media screen {
+  .care-app .mksan-ai-fab {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    line-height: 0;
+  }
+
+  .care-app .mksan-ai-fab .mksan-fab-logo {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    display: block !important;
+    width: 36px !important;
+    height: 36px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    pointer-events: none;
+  }
+
+  .care-app .mksan-ai-fab .mksan-online-dot {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+  }
+}
+
+/* R23.5 — busca rápida de paciente no agendamento da recepção. */
+.cm-patient-picker {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.cm-patient-picker > label {
+  color: var(--text);
+  font-weight: 750;
+}
+.cm-patient-picker > input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline-offset: 3px;
+}
+.cm-patient-picker > input[type="search"]::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.cm-patient-results {
+  display: grid;
+  gap: 4px;
+  max-height: 290px;
+  overflow: auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 16%);
+}
+.cm-patient-results[hidden],
+.cm-patient-picker [hidden] {
+  display: none !important;
+}
+.cm-patient-result {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.cm-patient-result:hover,
+.cm-patient-result:focus-visible {
+  background: var(--surface-2);
+  border-color: var(--line);
+  outline: none;
+}
+.cm-patient-result strong {
+  overflow-wrap: anywhere;
+}
+.cm-patient-result small,
+.cm-patient-search-status,
+.cm-patient-result-message {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.cm-patient-result-message {
+  padding: 12px;
+  line-height: 1.45;
+}
+.cm-patient-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.cm-patient-selected-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.cm-patient-selected-copy strong {
+  overflow-wrap: anywhere;
+}
+.cm-patient-selected-copy span {
+  color: var(--muted);
+  font-size: .84rem;
+}
+.cm-patient-selected .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.cm-patient-search-status {
+  margin: 0;
+  line-height: 1.4;
+}
+@media (max-width: 520px) {
+  .cm-patient-selected {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .cm-patient-selected .btn {
+    width: 100%;
+  }
+}
+
+
+/* R36 — seletor pesquisável de profissional na criação de exceções de agenda. */
+.cm-professional-picker {
+  position: relative;
+  z-index: 2;
+}
+.cm-professional-picker:focus-within {
+  z-index: 30;
+}
+.cm-professional-picker [data-professional-search] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline-offset: 3px;
+}
+.cm-professional-picker [data-professional-search]::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.cm-professional-picker [data-professional-results] {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: min(290px, 45vh);
+  overflow-y: auto;
+}
+.cm-professional-picker-control {
+  position: relative;
+  min-width: 0;
+}
+.cm-professional-picker [data-professional-selected] {
+  min-height: 52px;
+}

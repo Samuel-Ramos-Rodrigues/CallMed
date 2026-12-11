@@ -1,0 +1,30 @@
+@using MKSANCrud.Services.Usuarios
+@foreach (var grupo in NavegacaoCallMed.Itens(User).OrderBy(x => NavegacaoCallMed.OrdemGrupo(x.Grupo)).GroupBy(x => x.Grupo))
+{
+    var iconeGrupo = grupo.Key switch
+    {
+        "Hoje" or "Meu atendimento" => "clipboard-check",
+        "Meu cuidado" => "heart-pulse",
+        "Agenda inteligente" => "calendar",
+        "Documentos" => "file-medical",
+        "Atendimento" => "chat",
+        "Teleconsulta" => "video",
+        "Minha conta" => "user",
+        _ => "settings"
+    };
+    <details class="cm-modulo-grupo" open="@(grupo.Key is "Hoje" or "Meu cuidado" or "Meu atendimento")">
+        <summary><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#@iconeGrupo"></use></svg>@grupo.Key</summary>
+        <nav class="module-grid" aria-label="@grupo.Key">
+            @foreach (var item in grupo)
+            {
+                <a asp-controller="@item.Controller" asp-action="@item.Action" data-menu-search="@grupo.Key @item.Descricao">
+                    <b>@item.Titulo</b><span aria-hidden="true">›</span>
+                </a>
+            }
+        </nav>
+    </details>
+}
+@if (User.IsInRole("Paciente"))
+{
+    <button type="button" class="btn secondary cm-menu-assistant" data-open-callmed-ai>Falar com a assistente</button>
+}

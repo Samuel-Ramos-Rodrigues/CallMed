@@ -1,0 +1,68 @@
+@model Oferta
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Oferta de vaga | CallMed";
+    var expirada = (bool)(ViewBag.Expirada ?? true);
+    var resultado = ViewBag.Resultado as string;
+}
+<section class="cm-offer-public" aria-labelledby="offer-title">
+    <div class="cm-offer-brand"><span class="cm-offer-mark" aria-hidden="true">C+</span><span>CallMed</span></div>
+    <div class="cm-offer-card">
+        <span class="cm-offer-eyebrow">LISTA DE ESPERA</span>
+        <h1 id="offer-title">@(!string.IsNullOrWhiteSpace(resultado) ? "Resposta registrada" : expirada ? "Esta oferta não está mais disponível" : "Uma vaga ficou disponível para você")</h1>
+        @if (!string.IsNullOrWhiteSpace(resultado))
+        {
+            <p class="cm-offer-result" role="status">@resultado</p>
+        }
+        <dl class="cm-offer-details">
+            <div><dt>Data</dt><dd>@Model.Data.ToString("dd/MM/yyyy")</dd></div>
+            <div><dt>Horário</dt><dd>@Model.Horario</dd></div>
+            <div><dt>Profissional</dt><dd>@ViewBag.Profissional</dd></div>
+            <div><dt>Responder até</dt><dd>@ViewBag.Prazo</dd></div>
+        </dl>
+        @if (!expirada)
+        {
+            <p class="cm-offer-help">Escolha como deseja ser atendido e confirme sua decisão. A consulta só será criada depois do aceite.</p>
+            <form method="post" action="/oferta-encaixe/@Model.Id" class="cm-offer-form">
+                @Html.AntiForgeryToken()
+                <label for="modalidade">Modalidade do atendimento</label>
+                <select id="modalidade" name="modalidade" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="Presencial">Presencial, na clínica</option>
+                    <option value="Online">Online, por vídeo</option>
+                </select>
+                <button class="cm-offer-accept" type="submit" name="aceitar" value="true">Aceitar esta vaga</button>
+            </form>
+            <form method="post" action="/oferta-encaixe/@Model.Id" class="cm-offer-decline-form">
+                @Html.AntiForgeryToken()
+                <button class="cm-offer-decline" type="submit" name="aceitar" value="false">Recusar esta vaga</button>
+            </form>
+        }
+        else
+        {
+            <p class="cm-offer-help">Entre na sua conta CallMed para acompanhar seus pedidos da lista de espera.</p>
+            <a class="cm-offer-accept" href="/acesso">Entrar na CallMed</a>
+        }
+    </div>
+    <p class="cm-offer-footnote">CallMed · Cuidado e atendimento mais perto de você.</p>
+</section>
+<style>
+.cm-offer-public{width:min(100% - 2rem,640px);margin:clamp(2rem,7vh,5rem) auto;color:#17212b}
+.cm-offer-brand{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.15rem;color:#126e70;margin:0 0 1rem}
+.cm-offer-mark{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:linear-gradient(145deg,#126e70,#69d0c1);color:white;font-size:1rem}
+.cm-offer-card{padding:clamp(1.25rem,4vw,2.25rem);border:1px solid #dce5e2;border-radius:1.25rem;background:#fff;box-shadow:0 18px 55px #12383f18}
+.cm-offer-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.11em;color:#126e70}
+.cm-offer-card h1{font-size:clamp(1.65rem,5vw,2.25rem);line-height:1.12;margin:.65rem 0 1.4rem;color:#15383d}
+.cm-offer-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.2rem 0}
+.cm-offer-details div{padding:.9rem 1rem;border-radius:.85rem;background:#f2f7f5}
+.cm-offer-details dt{font-size:.78rem;color:#5c706c}.cm-offer-details dd{margin:.2rem 0 0;font-weight:750;color:#203b39}
+.cm-offer-help{color:#53635f;line-height:1.55}
+.cm-offer-form{display:grid;gap:.65rem;margin-top:1.25rem}.cm-offer-form label{font-weight:700}
+.cm-offer-form select{min-height:3rem;padding:.7rem .85rem;border:1px solid #cbd9d5;border-radius:.7rem;background:white;color:#17212b}
+.cm-offer-accept,.cm-offer-decline{display:flex;justify-content:center;align-items:center;min-height:3rem;padding:.75rem 1rem;border-radius:.75rem;font-weight:750;text-decoration:none;cursor:pointer}
+.cm-offer-accept{border:0;background:linear-gradient(110deg,#126e70,#278f88);color:white}
+.cm-offer-decline{width:100%;margin-top:.7rem;border:1px solid #d8e0dd;background:white;color:#52615e}
+.cm-offer-result{padding:.85rem 1rem;border-radius:.7rem;background:#eef6f1;color:#1d6548}
+.cm-offer-footnote{text-align:center;color:#77827f;font-size:.85rem;margin:1rem 0}
+@@media(max-width:420px){.cm-offer-details{grid-template-columns:1fr}.cm-offer-card{border-radius:1rem}}
+</style>

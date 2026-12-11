@@ -1,0 +1,41 @@
+<meta charset="utf-8" />
+<meta name="callmed-ui-version" content="v54.1.20-professional-picker-r36" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="theme-color" content="#10383F" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="CallMed" />
+<link rel="manifest" href="~/manifest.json" />
+<link rel="icon" href="~/icons/icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="~/icons/apple-touch-icon.png" />
+<title>@ViewData["Title"] · CallMed</title>
+<script src="~/js/core/preferences.js" asp-append-version="true"></script>
+<script src="~/js/core/feedback.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/structure.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/clinic-premium.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/role-experience.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/header-command.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/compact-workflows.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/component-quality.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/refinamento-r21.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/refinamento-r23.css" asp-append-version="true" />
+@if (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Atendimento", StringComparison.OrdinalIgnoreCase) && string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Index", StringComparison.OrdinalIgnoreCase))
+{
+    <link rel="stylesheet" href="~/css/central-workspace.css" asp-append-version="true" />
+}
+@if (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Teleconsulta", StringComparison.OrdinalIgnoreCase) || (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Jornada", StringComparison.OrdinalIgnoreCase) && string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Tele", StringComparison.OrdinalIgnoreCase)))
+{
+    <link rel="stylesheet" href="~/css/teleconsulta.css" asp-append-version="true" />
+}
+<link rel="stylesheet" href="~/css/refinamento-r24.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/refinamento-r25.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/refinamento-r26.css" asp-append-version="true" />
+
+<link rel="stylesheet" href="~/css/refinamento-r27.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/refinamento-r28.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/refinamento-r29.css" asp-append-version="true" />
+
+<link rel="stylesheet" href="~/css/refinamento-r30.css" asp-append-version="true" />
+
+<link rel="stylesheet" href="~/css/refinamento-r31.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/account-preferences-r34.css" asp-append-version="true" />

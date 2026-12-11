@@ -1,0 +1,170 @@
+/* R15 — Shared brand palette; role-specific geometry and workflows only. */
+.role-experience.nova-patient{--radius:24px}
+.role-experience.nova-doctor{--radius:12px}
+.role-experience.nova-staff{--radius:15px}
+.role-experience.nova-admin{--radius:10px}
+/* Keep the accessibility settings authoritative over decorative role tokens. */
+:root.callmed-high-contrast .role-experience{--line:currentColor;--muted:var(--text);--shadow:none}
+.role-experience .care-shell{display:block;min-height:100dvh;width:100%}
+.role-experience .care-main-column{min-height:100dvh;width:100%;display:flex;flex-direction:column}
+.role-experience .app-header{position:relative;top:auto;z-index:40;background:var(--surface);color:var(--text)}
+.role-experience .app-header-inner{max-width:1550px;margin:auto;min-height:78px;padding:12px clamp(18px,4vw,54px);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.role-experience .role-brand{display:flex;flex:none;width:auto;padding:0;background:none;box-shadow:none;border:0}
+.role-experience .role-brand .clinic-brand-lockup{display:block;line-height:1}
+.role-experience .role-brand .clinic-brand-logo{width:155px;height:auto;max-width:none;display:block}
+.role-experience .role-brand .clinic-brand-lockup>small{display:none}
+.role-identity{display:grid;gap:3px;border-left:1px solid var(--line);padding-left:18px;min-width:0;flex:1}
+.role-identity span{color:var(--muted);font-size:.75rem}.role-identity strong{font-size:.95rem;color:var(--text)}
+.role-experience .header-tools{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.role-navigation{width:100%;border-top:1px solid var(--line);background:var(--surface);padding:8px clamp(18px,4vw,54px)}
+.role-nav-inner{max-width:1440px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;min-width:0}
+.role-navigation a{display:flex;align-items:center;gap:9px;padding:12px 16px;min-height:46px;color:var(--muted);text-decoration:none;font-weight:750;line-height:1.25;border:1px solid transparent;border-radius:10px;min-width:0}
+.role-navigation a svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none}
+.role-navigation a:hover,.role-navigation a[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
+.role-navigation a[aria-current=page]{border-color:var(--accent)}
+/* Shared landmarks across the four profiles. */
+.role-navigation { padding-block: 5px; }
+.role-navigation .role-nav-inner { gap: 4px; }
+.role-navigation a { position: relative; border: 0; border-radius: 8px; padding: 10px 17px; }
+.role-navigation a[aria-current=page]::after {
+    content: ""; position: absolute; inset: auto 16px -5px; height: 3px;
+    border-radius: 3px 3px 0 0; background: var(--accent);
+}
+.role-experience .app-main{width:100%;max-width:1480px;margin:0 auto;padding:clamp(20px,3vw,42px) clamp(18px,4vw,54px) 52px}
+.nova-patient .app-main{max-width:1260px}.nova-admin .app-main{max-width:1550px}
+.role-experience .care-page-body{gap:22px}
+.role-experience .clinic-hero{min-height:0;padding:25px 30px;border-radius:var(--radius)}
+/* Patient: a linear service journey, not a KPI dashboard. */
+.nova-patient .role-patient-flow{display:block}.nova-patient .care-next-visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px 30px;align-items:center;padding:26px;border:1px solid var(--line);border-radius:24px}.nova-patient .care-visit-heading{grid-column:1/-1}.nova-patient .care-next-visit .care-appointment,.nova-patient .care-next-visit .care-empty{grid-row:2/4}.nova-patient .care-next-visit .btn{justify-self:start}.nova-patient .care-next-visit .care-text-link{grid-column:2}.nova-patient .care-quick{padding:0;border:0;background:transparent;box-shadow:none}.nova-patient .clinic-action-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.nova-patient .clinic-action-grid :is(a,button){min-height:148px;background:var(--surface);border-radius:22px;padding:18px}.nova-patient .care-process{border-radius:24px;padding:24px}.nova-patient .care-process ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Doctor: next consultation briefing, then an uninterrupted agenda. */
+.nova-doctor .role-clinical-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.nova-doctor .cm9-clinical-focus{order:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px;padding:20px;border-left:4px solid var(--accent)}.nova-doctor .cm9-clinical-head{grid-column:1/-1}.nova-doctor .cm9-clinical-person{align-self:center}.nova-doctor .cm9-clinical-focus .cm9-block-btn{max-width:380px}.nova-doctor .cm9-clinical-bottom{grid-column:2;grid-row:auto}.nova-doctor .cm9-doctor-list{order:1;min-width:0}.nova-doctor .cm9-doctor-list :is(li,a){max-width:none}.nova-doctor .cm9-doctor-toolbar{border-radius:8px}
+/* Reception: compact shift totals, then operational queues across the width. */
+.nova-staff .care-reception-outcomes{gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.nova-staff .care-reception-outcomes article{border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px}.nova-staff .care-reception-outcomes article:last-child{border-right:0}.nova-staff .role-reception-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.nova-staff .care-reception-queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.nova-staff .care-reception-queue .cm9-staff-lane{border-left:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px}.nova-staff .cm9-staff-activity{min-width:0}
+/* Admin: report-like summary, analytic panels and restrained geometry. */
+.nova-admin .care-outcomes{gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}.nova-admin .care-outcomes article{border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px}.nova-admin .care-outcomes article:last-child{border-right:0}.nova-admin .r11-admin-desk{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.nova-admin .cm9-admin-filters{border-radius:5px}.nova-admin .cm9-admin-chart,.nova-admin .cm9-admin-priorities{border-radius:10px}
+.role-experience.clinico-foco .app-header,.role-experience.clinico-foco .callmed-mobile-nav{display:none}.role-experience.clinico-foco .app-main{max-width:none;padding:16px}
+/* Navigation is always horizontal; mobile uses its existing bottom bar, never a side rail. */
+@media(max-width:1050px){.role-experience .role-navigation{display:none}.role-experience .app-main{padding-bottom:105px}.role-experience .app-header-inner{gap:12px}.nova-patient .clinic-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nova-staff .care-reception-queue{grid-template-columns:repeat(2,minmax(0,1fr))}.nova-admin .r11-admin-desk{grid-template-columns:1fr}.role-experience .callmed-mobile-nav{background:var(--surface);border-color:var(--line)}.role-experience .callmed-mobile-nav [aria-current=page]{background:var(--accent-soft);color:var(--accent)}}
+@media(max-width:760px){.role-experience .app-header-inner{padding:10px 12px;gap:8px;min-height:64px}.role-experience .role-brand .clinic-brand-logo{width:105px}.role-identity{display:none}.role-experience .header-tools{gap:4px}.role-experience .app-main{padding:18px 12px 105px}.role-experience .clinic-hero{padding:18px}.role-experience:is(.nova-doctor,.nova-staff,.nova-admin) .clinic-hero{padding:0 0 16px}.nova-patient .care-next-visit{grid-template-columns:1fr;padding:18px;gap:12px}.nova-patient .care-next-visit .care-appointment,.nova-patient .care-next-visit .care-empty,.nova-patient .care-next-visit .care-text-link{grid-row:auto;grid-column:auto}.nova-patient .care-process ol,.nova-patient .clinic-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nova-doctor .cm9-clinical-focus,.nova-staff .care-reception-queue{grid-template-columns:1fr}.nova-doctor .cm9-clinical-bottom{grid-column:auto}.nova-admin .care-outcomes article,.nova-staff .care-reception-outcomes article{border-bottom:1px solid var(--line);padding:14px}.role-experience.clinico-foco .app-main{padding:10px}}
+@media(max-width:380px){.nova-patient .care-process ol,.nova-patient .clinic-action-grid{grid-template-columns:1fr}.role-experience .role-brand .clinic-brand-logo{width:88px}}
+@media print{.role-experience .app-header,.role-experience .callmed-mobile-nav{display:none!important}.role-experience .app-main{padding:0;max-width:none}.role-experience .care-shell{display:block}}
+
+/* Shared booking controls: separate labels and steps visually in every profile. */
+.cm50-booking .cm-modalidade-opcao{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);cursor:pointer}
+.cm50-booking .cm-modalidade-opcao>input{flex:0 0 auto;margin:0}
+.cm50-booking .cm-modalidade-opcao>span{display:grid;gap:3px;min-width:0}
+.cm50-booking .cm-modalidade-opcao:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.cm50-booking .cm19-booking-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.cm50-booking .cm19-booking-steps>li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:64px;padding:8px 5px;font-size:.78rem;line-height:1.3}
+.cm50-booking .cm19-booking-steps>li>b{display:grid;place-items:center;border-radius:50%;width:23px;height:23px;background:var(--surface-3);font-size:.8rem}
+.cm50-booking .cm19-booking-steps>li[data-state=current]>b{background:var(--primary);color:white}
+.cm50-booking .cm50-booking-form{display:grid;gap:12px}
+@media(max-width:620px){.cm50-booking .cm19-booking-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.cm50-booking .cm19-booking-steps>li{min-height:58px}}
+
+@media screen {
+  .role-experience .portal-hero {
+    --hero-start:#112640; --hero-end:#1b5364; --hero-detail:#a5e6ee;
+    position:relative; isolation:isolate; overflow:hidden;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 32px;
+    padding:clamp(24px,2.8vw,42px); min-height:174px; border-radius:22px;
+    background:linear-gradient(108deg,var(--hero-start) 10%,var(--hero-end));
+    color:white; border:1px solid #ffffff24; box-shadow:0 8px 24px #13263d12;
+  }
+  .nova-admin .portal-hero { --hero-start:#1c2346; --hero-end:#414574; --hero-detail:#d4d5ff; }
+  .nova-doctor .portal-hero { --hero-start:#10333d; --hero-end:#205a60; --hero-detail:#acecdc; }
+  .role-experience .portal-hero::after {
+    content:""; display:block; position:absolute; pointer-events:none; z-index:-1;
+    inset:0 0 0 auto; width:53%; height:auto; border:0; border-radius:0; box-shadow:none;
+    background:repeating-radial-gradient(ellipse at 85% 220%,transparent 0 20px,#ffffff15 21px 22px,transparent 23px 34px);
+    mask-image:linear-gradient(90deg,transparent,black 45%);
+  }
+  .portal-hero .portal-heading {min-width:0; flex:1 1 320px}
+  .role-experience .portal-hero .portal-context {
+    display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:0 0 .58rem;
+    color:var(--hero-detail); font-size:.85rem; font-weight:760; letter-spacing:.025em;
+  }
+  .portal-context svg,.portal-action svg {width:1.12rem; height:1.12rem; flex:none}
+  .portal-date {border-inline-start:1px solid #ffffff64; padding-inline-start:.7rem; margin-inline-start:.15rem}
+  .role-experience .portal-hero h1 {
+    margin:0; color:white; line-height:1.08; letter-spacing:-.045em;
+    font-size:clamp(2.05rem,3.3vw,3.35rem); font-weight:800; overflow-wrap:anywhere;
+  }
+  .role-experience .portal-hero .portal-heading > h1 + p {margin:.65rem 0 0; color:#e5edf5; max-width:55ch; font-size:1rem; line-height:1.55}
+  .portal-actions {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .portal-hero a.portal-action,.portal-hero a.portal-secondary {
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:44px;
+    max-width:100%; padding:.7rem 1.05rem; border-radius:11px; color:#12364a;
+    background:#f1ffff; border:1px solid #f1ffff; text-decoration:none; font-size:.91rem; font-weight:800; line-height:1.35;
+  }
+  .portal-hero a.portal-secondary {background:#132e40; color:#fff; border-color:#8eacbb}
+  .portal-hero a:is(.portal-action,.portal-secondary):hover {background:#d5f3ff; color:#102f47}
+  .portal-hero a:focus-visible {outline:3px solid white; outline-offset:4px}
+  .role-experience .patient-hero {
+    grid-column:1 / -1; width:100%; min-height:220px; background-color:#153747;
+    background-image:linear-gradient(90deg,#102a42 10%,#173c4e 51%,#173c4ee8 55%,#173c4e05 81%),url("../images/callmed-clinic-patient-hero.webp");
+    background-position:center,right 30%; background-size:cover,max(51%,370px) auto; background-repeat:no-repeat;
+  }
+  .role-experience .patient-hero::after {display:none}
+  .patient-hero .portal-heading {flex:0 1 55%}
+  .patient-hero .portal-action {margin-top:1.05rem}
+  .role-experience .care-outcomes {border-radius:16px; background:var(--surface)}
+  .care-outcomes .metric-label {display:flex; align-items:center; gap:.5rem; color:var(--muted); font-size:.88rem; font-weight:700}
+  .care-outcomes .metric-label svg {width:1.1rem; height:1.1rem; color:var(--accent); flex:none}
+  .role-experience .care-outcomes article > strong {font-size:clamp(1.65rem,2.5vw,2.5rem); letter-spacing:-.045em; font-variant-numeric:tabular-nums}
+  .role-experience .cm9-activity-grid time {font-variant-numeric:tabular-nums; white-space:normal}
+  .role-experience .cm9-staff-lane nav a:hover {background:var(--accent-soft)}
+  .nova-patient .clinic-action-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+  .nova-patient .clinic-action-grid :is(a,button) {border-radius:15px; align-content:start; text-align:start}
+  .nova-patient .clinic-action-grid :is(a,button):hover {border-color:var(--accent); background:var(--accent-soft)}
+  .nova-patient .care-next-visit {border-inline-start:4px solid var(--accent)}
+  @media(min-width:1051px) {
+    .nova-doctor .role-clinical-workspace {grid-template-columns:minmax(270px,.8fr) minmax(0,1.35fr); align-items:start}
+    .nova-doctor .cm9-clinical-focus {grid-template-columns:minmax(0,1fr); gap:16px; padding:25px; border-radius:16px}
+    .nova-doctor .cm9-clinical-bottom {grid-column:1}
+    .nova-doctor .cm9-clinical-focus .cm9-block-btn {max-width:none}
+  }
+  @media(max-width:760px) {
+    .role-experience .portal-hero {padding:22px 18px; min-height:0; gap:17px; border-radius:17px}
+    .portal-hero .portal-heading {flex-basis:100%}
+    .role-experience .patient-hero {
+      background-image:linear-gradient(90deg,#102a42 5%,#153747f2 55%,#153747bd),url("../images/callmed-clinic-patient-hero.webp");
+      background-size:cover,auto 130%; background-position:center,right 33%;
+    }
+    .portal-hero .portal-actions {gap:8px}
+    .role-experience .care-outcomes article {min-width:0}
+  }
+  :root.callmed-high-contrast .role-experience .portal-hero {background:var(--surface); color:var(--text); border:2px solid currentColor; box-shadow:none}
+  :root.callmed-high-contrast .role-experience .portal-hero :is(h1,.portal-heading > p) {color:var(--text)}
+  :root.callmed-high-contrast .portal-hero::after {display:none}
+}
+
+@media screen {
+  .role-experience .portal-hero {
+    --hero-start:#181933; --hero-end:#443166; --hero-detail:#e5d7ff;
+    border:1px solid #514666;
+  }
+  .nova-doctor .portal-hero { --hero-start:#17263b; --hero-end:#26445c; --hero-detail:#b3f2e7; }
+  .nova-admin .portal-hero { --hero-start:#181b38; --hero-end:#3e3178; --hero-detail:#dcd0ff; }
+  .role-experience .portal-hero:not(.patient-hero)::after {
+    background:url('../images/logo-callmed-mark.png') 77% 48% / auto 160% no-repeat;
+    opacity:.09; filter:brightness(0) invert(1); mask-image:none;
+  }
+  .role-experience .portal-hero .portal-context { font-weight:680; }
+  .role-experience .portal-hero h1 { font-size:clamp(1.8rem,3.4vw,3.15rem); }
+  .role-experience .portal-hero a.portal-action { background:#f1ecff; color:#302147; border-color:#f1ecff; }
+  .role-experience .portal-hero a.portal-secondary { background:#252b44; color:#f7f5ff; border-color:#9e9cb6; }
+  .role-experience .portal-hero a:is(.portal-action,.portal-secondary):hover { background:#fff; color:#31214d; }
+  .role-experience .patient-hero { background-image:linear-gradient(90deg,#191830 5%,#292542 45%,#302a4bd9 57%,#29264708 82%),url('../images/callmed-clinic-patient-hero.webp'); }
+  .role-experience .care-outcomes { background:none; border:0; display:grid; gap:12px; }
+  .role-experience .care-outcomes article { border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:16px; }
+  .role-experience .care-outcomes article .metric-label svg { box-sizing:content-box; width:1rem; height:1rem; padding:7px; border-radius:8px; color:var(--accent); background:var(--accent-soft); }
+  .role-experience .cm9-clinical-focus { background:var(--surface); border-color:var(--line); border-top:4px solid var(--accent); }
+  .role-experience .cm9-clinical-facts { border-radius:11px; background:var(--surface-2); }
+  .nova-patient .care-next-visit { border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:17px; }
+  .role-experience .cm9-staff-lane { border-radius:16px; overflow:hidden; border:1px solid var(--line); }
+  @media(max-width:760px) {
+    .role-experience .patient-hero { background-image:linear-gradient(90deg,#1a1930 4%,#25223eeb 55%,#25223ebf),url('../images/callmed-clinic-patient-hero.webp'); }
+  }
+  :root.callmed-high-contrast .role-experience .portal-hero,
+  :root.callmed-high-contrast .role-experience .patient-hero { background:var(--surface); }
+}

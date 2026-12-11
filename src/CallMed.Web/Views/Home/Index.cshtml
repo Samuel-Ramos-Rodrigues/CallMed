@@ -1,0 +1,70 @@
+@model MKSANCrud.ViewModels.HomeViewModel
+@{
+    Layout = Model.Autenticado ? "_Layout" : "_PublicLayout";
+    ViewData["Title"] = Model.Autenticado ? "Meu início" : "Sua saúde, mais perto";
+    var proxima = Model.ProximasConsultas.FirstOrDefault();
+    var emHorario = proxima is not null && MKSANCrud.Services.Clinica.AgendaDoPainel.Inicio(proxima) <= ClinicaClock.Agora;
+    var culturaPt = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+    string StatusPedido(MKSANCrud.Models.StatusSolicitacaoAtendimento status) => status switch
+    {
+        MKSANCrud.Models.StatusSolicitacaoAtendimento.Nova => "Aguardando agendamento",
+        MKSANCrud.Models.StatusSolicitacaoAtendimento.EmTriagem => "Solicitação recebida",
+        MKSANCrud.Models.StatusSolicitacaoAtendimento.BuscandoHorario => "Buscando horário",
+        MKSANCrud.Models.StatusSolicitacaoAtendimento.AguardandoPaciente => "Aguardando sua resposta",
+        MKSANCrud.Models.StatusSolicitacaoAtendimento.Confirmada => "Consulta marcada",
+        MKSANCrud.Models.StatusSolicitacaoAtendimento.Cancelada => "Cancelada",
+        _ => "Encerrada"
+    };
+}
+@if (Model.Autenticado)
+{
+<section class="r11-patient" aria-labelledby="patient-title">
+  <section class="cm21-simple-home" aria-label="Modo simplificado">
+    <h1>Olá, @Model.NomePaciente!</h1><div class="cm21-simple-actions"><a asp-controller="Consulta" asp-action="Create">Marcar consulta</a><a asp-controller="Jornada" asp-action="Index">Minha jornada</a><a asp-controller="ListaEspera" asp-action="Index">Lista de espera</a><button type="button" data-open-callmed-ai>Falar com atendimento</button></div><button class="btn secondary" type="button" data-a11y-toggle="simple">Sair do modo fácil</button>
+  </section>
+  <div class="patient-standard r11-dashboard">
+    <header class="clinic-hero portal-hero patient-hero">
+      <div class="portal-heading">
+        <p class="portal-context"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#heart-pulse"></use></svg>Meu cuidado</p>
+        <h1 id="patient-title">Olá, @Model.NomePaciente</h1>
+        <p>Confira seu próximo horário e prepare-se para o atendimento.</p><a class="portal-action" asp-controller="Jornada" asp-action="Index" asp-route-modo="online" asp-fragment="j-consultas"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#video"></use></svg>Minhas teleconsultas</a>
+      </div>
+    </header>
+    <div class="role-patient-flow patient-home-compact">
+      <section class="care-next-visit" aria-labelledby="care-visit-title">
+        <div class="care-visit-heading"><span class="care-eyebrow">Seu atendimento</span><h2 id="care-visit-title">@(emHorario ? "Consulta deste horário" : "Próxima consulta")</h2></div>
+        @if (proxima is not null)
+        {
+          <div class="care-appointment"><div class="care-calendar-tile"><strong>@proxima.Data.ToString("dd")</strong><span>@proxima.Data.ToString("MMM", culturaPt)</span></div><div><h3>@(proxima.Medico?.Especialidade ?? "Consulta")</h3><p>@(proxima.Medico?.Nome ?? "Profissional de saúde") · @proxima.Horario</p><span class="care-status">@proxima.Status</span></div></div>
+          <a class="btn" asp-controller="Jornada" asp-action="Consulta" asp-route-id="@proxima.Id">@(emHorario ? "Abrir meu atendimento" : "Acompanhar e preparar consulta")</a>
+          <p class="care-hint">Veja confirmação, orientações, check-in e acesso à sala quando estiver disponível.</p>
+        }
+        else
+        {
+          <div class="care-empty"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#calendar"></use></svg><h3>Nenhuma consulta marcada</h3><p>Escolha um horário ou receba uma oferta quando surgir uma vaga.</p></div>
+          <a class="btn" asp-controller="Consulta" asp-action="Create">Agendar consulta</a>
+        }
+        <a class="care-text-link" asp-controller="Jornada" asp-action="Index">Ver todos os atendimentos</a>
+      </section>
+    </div>
+
+      <section class="care-quick" aria-labelledby="care-action-title"><header class="clinic-section-head"><div><p class="care-eyebrow">ACESSO RÁPIDO</p><h2 id="care-action-title">O que você precisa fazer hoje?</h2></div></header><div class="clinic-action-grid">
+        @if(proxima is not null){<a asp-controller="Consulta" asp-action="Create"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#calendar"></use></svg><span><strong>Marcar outra consulta</strong><small>Escolher profissional e horário</small></span><b aria-hidden="true">›</b></a>}
+        <a asp-controller="Confirmacoes" asp-action="Index"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#bell"></use></svg><span><strong>Confirmações e ofertas</strong><small>Responder a lembretes e vagas</small></span><b aria-hidden="true">›</b></a>
+        <a asp-controller="ListaEspera" asp-action="Index"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clock"></use></svg><span><strong>Fila de espera</strong><small>Encontrar um horário mais cedo</small></span><b aria-hidden="true">›</b></a>
+        <a asp-controller="HistoricoExames" asp-action="Index"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#file-medical"></use></svg><span><strong>Exames e documentos</strong><small>Consultar meus registros disponíveis</small></span><b aria-hidden="true">›</b></a>
+        <button type="button" data-open-callmed-ai><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#chat"></use></svg><span><strong>Preciso de ajuda</strong><small>Assistente virtual</small></span><b aria-hidden="true">›</b></button>
+      </div></section>
+    <details class="care-process patient-home-details"><summary>Como funciona seu atendimento</summary><section class="patient-process-content" aria-label="Etapas do atendimento"><p class="care-eyebrow">JORNADA DO PACIENTE</p><h2>Seu atendimento em quatro etapas</h2><ol><li><span>1</span><div><strong>Agendar</strong><small>Escolha data e modalidade.</small></div></li><li><span>2</span><div><strong>Confirmar</strong><small>Responda ao lembrete.</small></div></li><li><span>3</span><div><strong>Preparar</strong><small>Envie dados e faça check-in.</small></div></li><li><span>4</span><div><strong>Ser atendido</strong><small>Na clínica ou por vídeo.</small></div></li></ol></section></details>
+    @if (Model.SolicitacoesRecentes.Any()) {
+    <details class="care-history patient-home-details"><summary>Solicitações recentes <span>(@Model.SolicitacoesRecentes.Count())</span></summary><header><a asp-controller="Solicitacoes" asp-action="Index">Ver todas</a></header><div class="r11-records">@foreach (var pedido in Model.SolicitacoesRecentes.Take(3)) { <div><strong>@(pedido.Especialidade?.Nome ?? "Solicitação")</strong><small>@ClinicaClock.ConverterUtc(pedido.CriadoEm).ToString("dd/MM · HH:mm")</small><span class="care-status">@StatusPedido(pedido.Status)</span></div> }</div></details>
+    }
+  </div>
+</section>
+}
+
+else
+{
+    <section class="r11-public-intro"><div><p class="r11-kicker">Atendimento médico conectado</p><h1>Cuide da sua saúde, sem complicação.</h1><p>Agende consultas, confirme sua presença e acompanhe seus atendimentos em um só lugar.</p><div class="r11-actions"><a class="btn" href="/acesso?returnUrl=%2FConsulta%2FCreate">Agendar consulta</a><a class="btn secondary" href="/acesso">Já tenho conta</a></div></div><aside class="r11-public-card"><h2>Seu atendimento, passo a passo</h2><ol><li><span>01</span>Escolha o profissional e o horário</li><li><span>02</span>Confirme e prepare sua consulta</li><li><span>03</span>Compareça ou entre na sala virtual</li></ol></aside></section>
+    <section class="r11-public-services" id="como-funciona"><header><h2>O que você pode fazer no CallMed</h2></header><div class="r11-task-grid"><a class="r11-task" href="/acesso?returnUrl=%2FConsulta%2FCreate"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#calendar"></use></svg><strong>Agendamento</strong><span>Encontre um horário disponível.</span></a><a class="r11-task" href="/acesso?returnUrl=%2FListaEspera"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clock"></use></svg><strong>Fila de espera</strong><span>Receba ofertas de horários vagos.</span></a><a class="r11-task" href="/acesso?returnUrl=%2FJornada"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#video"></use></svg><strong>Teleconsulta</strong><span>Acompanhe o atendimento online.</span></a><a class="r11-task" asp-controller="Aplicativo" asp-action="Index"><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#download"></use></svg><strong>Aplicativo Android</strong><span>Leve o CallMed com você.</span></a></div><div class="r11-actions"><a class="btn" asp-area="Identity" asp-page="/Account/Register">Criar conta de paciente</a><button type="button" class="btn secondary" data-pwa-install>Adicionar à tela inicial</button></div></section>
+}

@@ -1,0 +1,24 @@
+@model Consulta
+@{ ViewData["Title"] = "Marcar consulta"; }
+<section class="r5-booking-page cm25-screen cm19-booking-page cm50-booking" data-cm25-view="Consulta/Create.cshtml">
+    <header class="cm50-booking-heading"><div class="flow-cover-icon" aria-hidden="true"><svg><use href="/icons/callmed-ui.svg#calendar-check"></use></svg></div><div><span class="cm50-overline">Agendamento</span><h1>Marcar uma consulta</h1><p>Escolha a modalidade, o profissional e um horário disponível.</p></div></header>
+    <div class="cm50-booking-layout r11-booking-desk">
+        <form asp-action="Create" method="post" class="cm19-booking-card cm19-card cm50-booking-form" id="cm19BookingForm">
+            @if (ViewBag.SolicitacaoId is int solicitacaoId) { <input type="hidden" name="solicitacaoId" value="@solicitacaoId" /><div class="cm21-linked-request">Agendamento vinculado à solicitação <strong>#@solicitacaoId</strong>.</div> }
+            <partial name="_Form" model="Model" />
+            <div class="cm19-booking-actions">@if (User.IsInRole("Paciente")) { <a class="btn secondary" asp-controller="Jornada" asp-action="Index">Voltar às minhas consultas</a> } else { <a class="btn secondary" asp-controller="Agenda" asp-action="Index">Voltar à agenda</a> }<button class="btn" type="submit">Confirmar agendamento ↗</button></div>
+        </form>
+        <aside class="cm50-booking-guide" aria-label="Resumo do agendamento">
+            <div class="booking-ticket" id="booking-ticket" hidden>
+                <header><svg aria-hidden="true"><use href="/icons/callmed-ui.svg#clipboard-check"></use></svg><h2>Sua consulta</h2></header>
+                <dl>
+                    <div><dt>Modalidade</dt><dd data-booking-value="mode">A escolher</dd></div>
+                    <div><dt>Área de atuação</dt><dd data-booking-value="area">A escolher</dd></div>
+                    <div><dt>Profissional</dt><dd data-booking-value="doctor">A escolher</dd></div>
+                    <div><dt>Data e horário</dt><dd data-booking-value="slot">A escolher</dd></div>
+                </dl>
+            </div>
+            <a class="cm-booking-waitlist-link" asp-controller="ListaEspera" asp-action="Index">Quer uma vaga mais cedo? <strong>Ver lista de espera →</strong></a>
+        </aside>
+    </div>
+</section>

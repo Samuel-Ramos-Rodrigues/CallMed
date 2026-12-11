@@ -1,0 +1,184 @@
+{
+  "scenes": [
+    {
+      "key": "patient",
+      "role": "patient",
+      "title": "Portal do paciente",
+      "active": "Meu início",
+      "source": "Home/Index",
+      "description": "Próxima consulta e serviços.",
+      "tele": false
+    },
+    {
+      "key": "doctor",
+      "role": "doctor",
+      "title": "Estação clínica",
+      "active": "Minha agenda",
+      "source": "MedicoPainel/Index",
+      "description": "Próximo atendimento e agenda.",
+      "tele": false
+    },
+    {
+      "key": "staff",
+      "role": "staff",
+      "title": "Recepção de hoje",
+      "active": "Hoje",
+      "source": "FuncionarioPainel/Index",
+      "description": "Indicadores e filas de tarefas.",
+      "tele": false
+    },
+    {
+      "key": "admin",
+      "role": "admin",
+      "title": "Gestão da clínica",
+      "active": "Visão geral",
+      "source": "FuncionarioPainel/Index",
+      "description": "Indicadores e prioridades.",
+      "tele": false
+    },
+    {
+      "key": "agendamento",
+      "role": "patient",
+      "title": "Agendamento",
+      "active": "Agendar consulta",
+      "source": "Consulta/Create",
+      "description": "Modalidade, especialidade, profissional, data e horário.",
+      "tele": false
+    },
+    {
+      "key": "confirmacoes",
+      "role": "patient",
+      "title": "Confirmações e reagendamento",
+      "active": "Confirmações",
+      "source": "Confirmacoes/Index",
+      "description": "Confirmar, remarcar ou cancelar uma consulta.",
+      "tele": false
+    },
+    {
+      "key": "fila",
+      "role": "patient",
+      "title": "Fila de espera e encaixe",
+      "active": "Fila de espera",
+      "source": "ListaEspera/Index",
+      "description": "Oferta de uma vaga, aceite, recusa ou saída da lista.",
+      "tele": false
+    },
+    {
+      "key": "checkin",
+      "role": "patient",
+      "title": "Pré-cadastro, check-in e preparação",
+      "active": "Minhas consultas",
+      "source": "Jornada/Consulta",
+      "description": "Conferência de dados e formulário de preparação.",
+      "tele": false
+    },
+    {
+      "key": "agenda",
+      "role": "staff",
+      "title": "Agenda multiprofissional",
+      "active": "Agenda",
+      "source": "Agenda/Index",
+      "description": "Consultas, vagas, bloqueios e filtros.",
+      "tele": false
+    },
+    {
+      "key": "pendencias",
+      "role": "staff",
+      "title": "Chegadas e pendências",
+      "active": "Chegadas e pendências",
+      "source": "RecepcaoPendencias/Index",
+      "description": "Recepção focada em exceções e check-in.",
+      "tele": false
+    },
+    {
+      "key": "relatorios",
+      "role": "admin",
+      "title": "Relatórios e indicadores",
+      "active": "Resultados",
+      "source": "Relatorios/Index",
+      "description": "Ocupação, faltas, confirmações e vagas recuperadas.",
+      "tele": false
+    },
+    {
+      "key": "profissionais",
+      "role": "admin",
+      "title": "Gestão de profissionais",
+      "active": "Gestão",
+      "source": "Medico/Index",
+      "description": "Cadastro, situação, acesso, agenda e edição.",
+      "tele": false
+    },
+    {
+      "key": "video-espera",
+      "role": "patient",
+      "title": "Sala de vídeo — preparação",
+      "active": "Minhas consultas",
+      "source": "Jornada/Tele",
+      "description": "Preparação e teste dos dispositivos.",
+      "tele": true
+    },
+    {
+      "key": "video-ativo",
+      "role": "patient",
+      "title": "Sala de vídeo — chamada",
+      "active": "Minhas consultas",
+      "source": "Jornada/Tele",
+      "description": "Estado ilustrativo; sem chamada real.",
+      "tele": true
+    }
+  ],
+  "visual_checks": 84,
+  "no_horizontal_overflow": 84,
+  "overflow_cases": [],
+  "palette_equal_across_roles": true,
+  "colors_by_theme": {
+    "light": {
+      "--bg": "#edf4f8",
+      "--surface": "#fff",
+      "--text": "#10263c",
+      "--muted": "#4d6479",
+      "--primary": "#075c83",
+      "--accent": "#086c8e",
+      "--line": "#d4e2ec",
+      "--success": "#116c50",
+      "--warning": "#925107",
+      "--danger": "#b02a42"
+    },
+    "dark": {
+      "--bg": "#071522",
+      "--surface": "#102438",
+      "--text": "#f0f8ff",
+      "--muted": "#b2c9d9",
+      "--primary": "#086b80",
+      "--accent": "#76e3e1",
+      "--line": "#29475d",
+      "--success": "#81e5b9",
+      "--warning": "#ffd28b",
+      "--danger": "#ffacbb"
+    },
+    "contrast": {
+      "--bg": "#000",
+      "--surface": "#000",
+      "--text": "#fff",
+      "--muted": "#fff",
+      "--primary": "#173d72",
+      "--accent": "#c1f6ff",
+      "--line": "currentColor",
+      "--success": "#81e5b9",
+      "--warning": "#ffd28b",
+      "--danger": "#ffacbb"
+    }
+  },
+  "changed_existing_files": [
+    "src/CallMed.Web/wwwroot/service-worker.js",
+    "src/CallMed.Web/Views/Shared/_Layout.cshtml",
+    "src/CallMed.Web/Views/Shared/_DocumentHead.cshtml",
+    "src/CallMed.Web/wwwroot/css/role-experience.css",
+    "src/CallMed.Web/wwwroot/css/clinic-premium.css"
+  ],
+  "limitations": [
+    "HTML representativo das views e CSS reais; dados fictícios, sem Razor",
+    "Sem compilação, autenticação, execução de regras de negócio ou chamada real",
+    "Central preservada, não incluída nas capturas da nova paleta"
+  ]
+}

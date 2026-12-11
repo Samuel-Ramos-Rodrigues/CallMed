@@ -1,0 +1,40 @@
+{
+  "css_syntax": "pass",
+  "representative_header_layout_cases": 112,
+  "representative_shell_interaction_checks": 76,
+  "roles": [
+    "patient",
+    "doctor",
+    "staff",
+    "admin"
+  ],
+  "widths": [
+    280,
+    320,
+    390,
+    520,
+    760,
+    1024,
+    1440
+  ],
+  "modes": [
+    [
+      "light",
+      ""
+    ],
+    [
+      "dark",
+      ""
+    ],
+    [
+      "dark",
+      "callmed-high-contrast"
+    ],
+    [
+      "light",
+      "callmed-large-text"
+    ]
+  ],
+  "dotnet_build": "not run; SDK unavailable",
+  "authenticated_integration": "not run"
+}
