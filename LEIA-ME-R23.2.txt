@@ -1,0 +1,22 @@
+CALLMED — REVISAO R23.2
+
+CORRECAO DA TABELA MINHAS CONSULTAS
+
+1. A coluna Acoes permanece fixa no lado direito da tabela durante a rolagem horizontal.
+2. Os links Acompanhar consulta, Detalhes e comprovante e Remarcar ficam inteiros e organizados verticalmente.
+3. O cabecalho da coluna agora informa Acoes.
+4. O texto de validacao do convenio pode quebrar linha e nao fica encoberto pela coluna fixa.
+5. A orientacao de rolagem informa que os botoes permanecem visiveis.
+6. O identificador do cache do PWA foi atualizado para v54.1.12 / R23.2.
+
+VALIDACOES EXECUTADAS
+- scripts/check-css.py: aprovado.
+- scripts/teste-layout-publico-r22.py: 45/45 casos aprovados.
+- scripts/teste-microfuncoes-r23.py: 60/60 casos aprovados.
+- scripts/auditoria-r23.py: sem erros de sintaxe JavaScript reportados.
+- Teste visual isolado da tabela em Chromium: coluna de acoes fixa e acessivel durante a rolagem horizontal.
+
+OBSERVACAO
+O build completo ASP.NET Core nao foi executado neste ambiente porque o SDK do .NET nao esta instalado.
+
+Depois de publicar a nova versao, atualize a pagina com Ctrl+F5. O novo identificador do service worker permite substituir o cache anterior.

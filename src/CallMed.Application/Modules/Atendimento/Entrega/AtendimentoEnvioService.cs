@@ -177,12 +177,59 @@ public sealed class AtendimentoEnvioService(
                         ? gmailMailbox.Address
                         : null)
                     : null;
+                var destinatario = conversa.IdentificadorExterno;
+                string? telefonePacienteNormalizado = null;
+                if (conversa.Canal == CanalAtendimento.WhatsApp && conversa.PacienteId is int pacienteId)
+                {
+                    telefonePacienteNormalizado = AtendimentoIdentidadeService.NormalizarTelefone(
+                        await context.Pacientes.AsNoTracking()
+                            .Where(p => p.Id == pacienteId && p.Ativo)
+                            .Select(p => p.Telefone)
+                            .FirstOrDefaultAsync(ct));
+
+                    var numeroDaConversa = AtendimentoIdentidadeService.NormalizarTelefone(
+                        conversa.IdentificadorExterno);
+
+                    // Conversas recebidas como LID não possuem um número de telefone
+                    // utilizável no IdentificadorExterno. Quando a equipe já vinculou
+                    // a conversa ao paciente, usamos o telefone real do cadastro.
+                    if (!EhTelefoneWhatsApp(numeroDaConversa) &&
+                        EhTelefoneWhatsApp(telefonePacienteNormalizado))
+                        destinatario = telefonePacienteNormalizado!;
+                }
+
                 resultado = await sender.EnviarAsync(
-                    conversa.IdentificadorExterno,
+                    destinatario,
                     mensagem.Texto,
                     assunto ?? conversa.Assunto,
                     ct,
                     replyTo);
+
+                // Alguns eventos antigos da Evolution persistem um telefone que já
+                // não está registrado no WhatsApp. Só quando o provedor confirma
+                // explicitamente "exists=false" tentamos, uma única vez, o telefone
+                // principal do paciente vinculado. Nunca fazemos fallback em timeout,
+                // 429 ou HTTP 400 genérico, para evitar mensagens duplicadas.
+                if (!resultado.Sucesso && resultado.DestinatarioNaoEncontrado &&
+                    conversa.Canal == CanalAtendimento.WhatsApp &&
+                    EhTelefoneWhatsApp(telefonePacienteNormalizado) &&
+                    !string.Equals(
+                        AtendimentoIdentidadeService.NormalizarTelefone(destinatario),
+                        telefonePacienteNormalizado,
+                        StringComparison.Ordinal))
+                {
+                    logger.LogWarning(
+                        "Evolution não reconheceu o destinatário original da conversa {ConversaId}; tentando uma vez o telefone do paciente vinculado {PacienteId}.",
+                        conversa.Id,
+                        conversa.PacienteId);
+
+                    resultado = await sender.EnviarAsync(
+                        telefonePacienteNormalizado!,
+                        mensagem.Texto,
+                        assunto ?? conversa.Assunto,
+                        ct,
+                        replyTo);
+                }
             }
         }
         catch (Exception ex)
@@ -210,6 +257,11 @@ public sealed class AtendimentoEnvioService(
         await context.SaveChangesAsync(gravacao.Token);
         return mensagem;
     }
+
+    private static bool EhTelefoneWhatsApp(string? telefoneNormalizado) =>
+        !string.IsNullOrWhiteSpace(telefoneNormalizado) &&
+        telefoneNormalizado.Length is >= 12 and <= 15 &&
+        telefoneNormalizado.All(char.IsDigit);
 
     private MensagemAtendimento NovaMensagem(ConversaAtendimento conversa, string texto,
         AutorMensagemAtendimento autor, string? usuarioId) => new()

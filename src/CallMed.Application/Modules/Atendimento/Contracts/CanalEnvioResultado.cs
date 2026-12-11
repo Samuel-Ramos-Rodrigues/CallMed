@@ -7,6 +7,8 @@ public sealed class CanalEnvioResultado
     public string? Erro { get; init; }
     public DateTime? ProximaTentativaEm { get; init; }
     public bool ReenvioBloqueado { get; init; }
+    /// <summary>True only when the provider explicitly confirms that this WhatsApp recipient does not exist.</summary>
+    public bool DestinatarioNaoEncontrado { get; init; }
     public MKSANCrud.Models.Atendimento.StatusMensagemAtendimento? StatusConfirmado { get; init; }
 
     public static CanalEnvioResultado Ok(string? id = null) =>

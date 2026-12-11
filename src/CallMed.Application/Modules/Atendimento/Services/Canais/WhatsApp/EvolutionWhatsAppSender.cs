@@ -141,9 +141,14 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
                             Erro = $"Envio parcial: {partesEnviadas} parte(s) confirmada(s), seguido de HTTP {(int)tentativa.StatusCode}. Confira o WhatsApp antes de enviar o trecho restante.",
                             ReenvioBloqueado = true
                         };
-                    return tentativa.ProximaTentativaEm is DateTime quando
-                        ? LimiteDeEnvio(quando)
-                        : CanalEnvioResultado.Falha(diagnosticoFalha);
+                    if (tentativa.ProximaTentativaEm is DateTime quando)
+                        return LimiteDeEnvio(quando);
+
+                    return new CanalEnvioResultado
+                    {
+                        Erro = diagnosticoFalha,
+                        DestinatarioNaoEncontrado = EhFalhaDeDestinatarioInexistente(tentativa.Corpo)
+                    };
                 }
                 _controle.RegistrarSucesso();
                 partesEnviadas++;
@@ -261,6 +266,15 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
             return $"Evolution rejeitou a instância ou os dados associados a ela (HTTP {(int)status}). Confira o nome exato da instância e o estado da conexão.";
 
         return $"Evolution rejeitou os dados do envio (HTTP {(int)status}) e não retornou um motivo reconhecido. O CallMed fez apenas uma tentativa, sem reenviar com payload alternativo. Verifique o número, a instância e a resposta detalhada nos logs da Evolution.";
+    }
+
+    private static bool EhFalhaDeDestinatarioInexistente(string corpo)
+    {
+        var resposta = string.Join(" | ", ExtrairMensagensDeErro(corpo));
+        return resposta.Contains("exists=false", StringComparison.OrdinalIgnoreCase) ||
+               resposta.Contains("not-acceptable", StringComparison.OrdinalIgnoreCase) ||
+               resposta.Contains("not acceptable", StringComparison.OrdinalIgnoreCase) ||
+               resposta.Contains("@lid", StringComparison.OrdinalIgnoreCase);
     }
 
     private static List<string> ExtrairMensagensDeErro(string corpo)

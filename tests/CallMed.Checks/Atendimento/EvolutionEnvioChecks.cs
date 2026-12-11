@@ -96,12 +96,72 @@ internal static class EvolutionEnvioChecks
         await Task.WhenAll(paced.EnviarAsync("5579999990000", "A"), paced.EnviarAsync("5579999990001", "B"));
         check(sw.ElapsedMilliseconds >= 90 && pacingHttp.Calls == 2, "Envios concorrentes respeitam intervalo mínimo");
 
+        var notFoundHandler = new Handler();
+        notFoundHandler.Responses.Enqueue(() => new HttpResponseMessage(HttpStatusCode.BadRequest)
+        {
+            Content = new StringContent("{\"response\":{\"message\":\"exists=false\"}}")
+        });
+        var notFoundSender = new EvolutionWhatsAppSender(
+            new HttpClient(notFoundHandler), options, NullLogger<EvolutionWhatsAppSender>.Instance,
+            new EvolutionEnvioControle(clock, options));
+        var notFound = await notFoundSender.EnviarAsync("5579999990000", "Teste destinatário inexistente");
+        check(!notFound.Sucesso && notFound.DestinatarioNaoEncontrado,
+            "Evolution marca destinatário inexistente como uma falha específica, distinta de HTTP 400 genérico");
+
         var dbOptions = new DbContextOptionsBuilder<MKSANContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
         await using var db = new MKSANContext(dbOptions);
         var conversation = new ConversaAtendimento { Canal = CanalAtendimento.WhatsApp, IdentificadorExterno = "5579999990000", SessionId = "teste", Ativa = true };
         db.ConversasAtendimento.Add(conversation); await db.SaveChangesAsync();
         var channel = new Channel();
         var service = Service(db, clock, channel);
+
+        var linkedPatient = new Paciente
+        {
+            Id = 77, Nome = "Paciente vinculado", Cpf = "52998224725",
+            Telefone = "5579999990001", Ativo = true
+        };
+        var linkedConversation = new ConversaAtendimento
+        {
+            Canal = CanalAtendimento.WhatsApp,
+            IdentificadorExterno = "5579999990000", // telefone antigo/sem WhatsApp
+            PacienteId = linkedPatient.Id,
+            SessionId = "teste-vinculado", Ativa = true
+        };
+        db.Pacientes.Add(linkedPatient);
+        db.ConversasAtendimento.Add(linkedConversation);
+        await db.SaveChangesAsync();
+        channel.Results.Enqueue(new CanalEnvioResultado
+        {
+            Erro = "Evolution não encontrou destinatário",
+            DestinatarioNaoEncontrado = true
+        });
+        channel.Results.Enqueue(CanalEnvioResultado.Ok("fallback-provider-id"));
+        var fallbackMessage = await service.EnviarAsync(
+            linkedConversation, "Mensagem de teste", AutorMensagemAtendimento.Funcionario);
+        check(fallbackMessage.Status == StatusMensagemAtendimento.Enviada &&
+              channel.Destinatarios.Count >= 2 &&
+              channel.Destinatarios[^2] == "5579999990000" &&
+              channel.Destinatarios[^1] == "5579999990001" &&
+              linkedConversation.IdentificadorExterno == "5579999990000",
+            "Quando a Evolution confirma que o número da conversa não existe, tenta uma única vez o telefone do paciente sem alterar o identificador/histórico da conversa");
+
+        var lidConversation = new ConversaAtendimento
+        {
+            Canal = CanalAtendimento.WhatsApp,
+            IdentificadorExterno = "123456789@lid",
+            PacienteId = linkedPatient.Id,
+            SessionId = "teste-lid", Ativa = true
+        };
+        db.ConversasAtendimento.Add(lidConversation);
+        await db.SaveChangesAsync();
+        var chamadasAntesLid = channel.Calls;
+        var lidMessage = await service.EnviarAsync(
+            lidConversation, "Mensagem de teste LID", AutorMensagemAtendimento.Funcionario);
+        check(lidMessage.Status == StatusMensagemAtendimento.Enviada &&
+              channel.Calls == chamadasAntesLid + 1 &&
+              channel.Destinatarios[^1] == "5579999990001" &&
+              lidConversation.IdentificadorExterno == "123456789@lid",
+            "Conversa LID vinculada usa o telefone do cadastro sem enviar o identificador LID à Evolution");
         channel.Next = new CanalEnvioResultado { Erro = "HTTP 429", ProximaTentativaEm = clock.Now.AddMinutes(2).UtcDateTime };
         var message = await service.EnviarAvisoAsync(conversation, "Aviso", "teste:1");
         await service.EnviarAvisoAsync(conversation, "Aviso", "teste:1");
@@ -226,10 +286,12 @@ internal static class EvolutionEnvioChecks
         public CanalAtendimento Canal => CanalAtendimento.WhatsApp;
         public bool Configurado => true;
         public int Calls { get; private set; }
+        public List<string> Destinatarios { get; } = new();
+        public Queue<CanalEnvioResultado> Results { get; } = new();
         public CanalEnvioResultado Next { get; set; } = CanalEnvioResultado.Ok();
         public TaskCompletionSource? Hold { get; set; }
         public TaskCompletionSource? Started { get; set; }
         public async Task<CanalEnvioResultado> EnviarAsync(string destinatario, string texto, string? assunto = null, CancellationToken ct = default, string? replyTo = null)
-        { Calls++; Started?.TrySetResult(); if (Hold is not null) await Hold.Task; return Next; }
+        { Calls++; Destinatarios.Add(destinatario); Started?.TrySetResult(); if (Hold is not null) await Hold.Task; return Results.Count > 0 ? Results.Dequeue() : Next; }
     }
 }

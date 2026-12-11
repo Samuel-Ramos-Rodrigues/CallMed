@@ -1,9 +1,0 @@
-CALLMED R22 — correção do layout público e de autenticação
-Base: R21, com suas correções funcionais preservadas.
-- Cabeçalho público: display flex, navegação alinhada, espaçamento, adaptação a telas pequenas.
-- Rodapés público e de autenticação: alinhamento, espaçamento, quebra de linha e contraste.
-- Layout de autenticação: colunas responsivas e estados de acesso negado/saída.
-- Links públicos da jornada: largura limitada e espaçamento dos formulários.
-- Cache PWA atualizado; folhas existentes mantidas, sem duplicar arquivos CSS.
-Validação: 45/45 verificações de geometria no Chromium (home, saída, acesso negado; 5 larguras x 3 configurações visuais). HTML extraído das views reais, com substituição estática dos tag helpers; não representa execução ASP.NET nem navegação autenticada. Ícones externos não são validados nesse teste estático. Não foi executado o backend por ausência do SDK .NET.
-Veja docs/R22-VALIDACAO-LAYOUT.json e scripts/teste-layout-publico-r22.py.
