@@ -243,10 +243,9 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
             resposta.Contains("not acceptable", StringComparison.OrdinalIgnoreCase))
             return $"Evolution não aceitou o destinatário (HTTP {(int)status}). Confira se o número está ativo no WhatsApp e se foi normalizado com DDI + DDD + número; identificadores @lid não substituem um telefone.";
 
-        if ((resposta.Contains("exists", StringComparison.OrdinalIgnoreCase) &&
-             (resposta.Contains("false", StringComparison.OrdinalIgnoreCase) || resposta.Contains("jid", StringComparison.OrdinalIgnoreCase))) ||
+        if (resposta.Contains("exists=false", StringComparison.OrdinalIgnoreCase) ||
             resposta.Contains("@lid", StringComparison.OrdinalIgnoreCase))
-            return $"Evolution não confirmou um destinatário WhatsApp enviável (HTTP {(int)status}). Verifique se a conversa possui telefone real associado, e não somente um identificador LID.";
+            return $"Evolution não encontrou um destinatário WhatsApp enviável (HTTP {(int)status}). Confira o telefone cadastrado do paciente e confirme se a conversa possui um número real associado, não somente um identificador LID.";
 
         if (resposta.Contains("number", StringComparison.OrdinalIgnoreCase) ||
             resposta.Contains("phone", StringComparison.OrdinalIgnoreCase) ||
@@ -267,10 +266,16 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
     private static List<string> ExtrairMensagensDeErro(string corpo)
     {
         var resultados = new List<string>();
-
-        void Adicionar(JsonElement elemento, int profundidade = 0)
+        var chavesDeErro = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            if (profundidade > 6)
+            "message", "error", "response", "details", "errors", "issues",
+            "reason", "code", "description", "property", "constraint",
+            "constraints", "validation", "jid", "exists"
+        };
+
+        void Adicionar(JsonElement elemento, string? nome = null, int profundidade = 0)
+        {
+            if (profundidade > 8)
                 return;
 
             if (elemento.ValueKind == JsonValueKind.String)
@@ -281,10 +286,17 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
                 return;
             }
 
+            if (elemento.ValueKind is JsonValueKind.True or JsonValueKind.False)
+            {
+                if (string.Equals(nome, "exists", StringComparison.OrdinalIgnoreCase))
+                    resultados.Add("exists=" + elemento.ToString().ToLowerInvariant());
+                return;
+            }
+
             if (elemento.ValueKind == JsonValueKind.Array)
             {
                 foreach (var item in elemento.EnumerateArray())
-                    Adicionar(item, profundidade + 1);
+                    Adicionar(item, nome, profundidade + 1);
                 return;
             }
 
@@ -293,12 +305,8 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
 
             foreach (var propriedade in elemento.EnumerateObject())
             {
-                if (propriedade.Name.Equals("message", StringComparison.OrdinalIgnoreCase) ||
-                    propriedade.Name.Equals("error", StringComparison.OrdinalIgnoreCase) ||
-                    propriedade.Name.Equals("response", StringComparison.OrdinalIgnoreCase) ||
-                    propriedade.Name.Equals("details", StringComparison.OrdinalIgnoreCase) ||
-                    propriedade.Name.Equals("errors", StringComparison.OrdinalIgnoreCase))
-                    Adicionar(propriedade.Value, profundidade + 1);
+                if (chavesDeErro.Contains(propriedade.Name))
+                    Adicionar(propriedade.Value, propriedade.Name, profundidade + 1);
             }
         }
 
@@ -309,7 +317,8 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
         }
         catch (JsonException)
         {
-            // A resposta pode ser texto simples ou HTML; o diagnóstico usa mensagem genérica.
+            // Resposta em texto simples/HTML: não exibimos o corpo bruto, pois
+            // ele pode conter telefone, link de consulta ou dados privados.
         }
 
         return resultados;
@@ -330,10 +339,14 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
         using var request = new HttpRequestMessage(HttpMethod.Post, endpoint);
         request.Headers.TryAddWithoutValidation("apikey", _options.ApiKey);
 
+        // Lembretes podem conter links de confirmação com tokens protegidos.
+        // Desativamos a prévia para que a Evolution envie o texto sem tentar
+        // buscar/metadados do link durante a composição da mensagem.
         request.Content = JsonContent.Create(new
         {
             number = numero,
-            text = texto
+            text = texto,
+            linkPreview = false
         });
 
         await _controle.AguardarIntervaloAsync(ct);

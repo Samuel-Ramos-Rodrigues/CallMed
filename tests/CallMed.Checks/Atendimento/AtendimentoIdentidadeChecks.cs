@@ -14,6 +14,18 @@ internal static class AtendimentoIdentidadeChecks
             AtendimentoIdentidadeService.NormalizarTelefone("5511999999999:12@s.whatsapp.net") == "5511999999999",
             "JID WhatsApp remove o sufixo de dispositivo antes de normalizar o telefone");
         check(
+            AtendimentoIdentidadeService.NormalizarTelefone("+557999937768") == "5579999937768",
+            "Celular legado do DDD 79 recebe o nono dígito obrigatório antes do envio");
+        check(
+            AtendimentoIdentidadeService.NormalizarTelefone("7999937768") == "5579999937768",
+            "Celular legado sem DDI é convertido para o E.164 brasileiro com nono dígito");
+        check(
+            AtendimentoIdentidadeService.NormalizarTelefone("+557932223344") == "557932223344",
+            "Telefone fixo brasileiro não recebe o nono dígito de celular");
+        check(
+            AtendimentoIdentidadeService.NormalizarTelefone("+5579999937768") == "5579999937768",
+            "Celular brasileiro que já possui nove dígitos permanece inalterado");
+        check(
             AtendimentoIdentidadeService.NormalizarIdentificador(CanalAtendimento.WhatsApp, "5511999999999:12@s.whatsapp.net") == "5511999999999",
             "Identificador WhatsApp com sufixo de dispositivo usa o telefone canônico");
         check(

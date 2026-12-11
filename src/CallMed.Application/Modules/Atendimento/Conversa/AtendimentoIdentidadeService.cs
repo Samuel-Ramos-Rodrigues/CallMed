@@ -93,6 +93,20 @@ public sealed class AtendimentoIdentidadeService
             local = local[..separadorDispositivo];
 
         var digitos = new string(local.Where(char.IsDigit).ToArray());
+
+        // Alguns cadastros antigos ainda guardam o celular brasileiro com 8
+        // dígitos locais. Para os prefixos móveis antigos 7, 8 e 9, a Anatel
+        // determinou a inclusão do nono dígito 9 antes do número antigo.
+        // Isso é especialmente importante no DDD 79: +55 79 9993-7768 deve
+        // ser enviado como +55 79 9 9993-7768. Linhas fixas (prefixos 2 a 5)
+        // e números que já possuem 9 dígitos não são alterados.
+        if (digitos.StartsWith("55", StringComparison.Ordinal) && digitos.Length == 12 &&
+            (digitos[4] is '7' or '8' or '9'))
+            return digitos.Insert(4, "9");
+
+        if (digitos.Length == 10 && (digitos[2] is '7' or '8' or '9'))
+            return "55" + digitos[..2] + "9" + digitos[2..];
+
         if (digitos.StartsWith("55", StringComparison.Ordinal) && digitos.Length >= 12)
             return digitos;
 

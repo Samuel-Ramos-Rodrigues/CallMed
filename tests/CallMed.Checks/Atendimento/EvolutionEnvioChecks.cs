@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
+using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -25,6 +26,22 @@ internal static class EvolutionEnvioChecks
             IntervaloMinimoEnvioMs = 100, EsperaApos429Segundos = 5
         });
         var control = new EvolutionEnvioControle(clock, options);
+
+        // O telefone mostrado na captura (+55 79 9993-7768) é um cadastro
+        // móvel antigo sem o nono dígito obrigatório. Valida o payload final,
+        // não apenas a função de normalização isoladamente.
+        var legacyPhoneHttp = new Handler();
+        var legacyPhoneSender = new EvolutionWhatsAppSender(
+            new HttpClient(legacyPhoneHttp), options, NullLogger<EvolutionWhatsAppSender>.Instance,
+            new EvolutionEnvioControle(clock, options));
+        var legacyPhoneResult = await legacyPhoneSender.EnviarAsync("+557999937768", "Lembrete de teste");
+        using (var payload = JsonDocument.Parse(legacyPhoneHttp.LastBody!))
+        {
+            check(legacyPhoneResult.Sucesso &&
+                  payload.RootElement.GetProperty("number").GetString() == "5579999937768",
+                "Evolution recebe o celular legado do DDD 79 já convertido para 13 dígitos");
+        }
+
         var http = new Handler();
         http.Responses.Enqueue(() => Limited(new RetryConditionHeaderValue(TimeSpan.FromSeconds(120))));
         var sender = new EvolutionWhatsAppSender(new HttpClient(http), options, NullLogger<EvolutionWhatsAppSender>.Instance, control);
@@ -57,7 +74,8 @@ internal static class EvolutionEnvioChecks
         http.Responses.Enqueue(() => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent("payload") });
         var calls = http.Calls;
         result = await sender.EnviarAsync("5579999990000", "Compatibilidade");
-        check(result.Sucesso && http.Calls == calls + 2, "Fallback legado continua disponível para rejeição de payload");
+        check(!result.Sucesso && http.Calls == calls + 1 && result.Erro is not null,
+            "HTTP 400 é devolvido sem repetir o envio com payload legado");
         clock.Advance(1);
         http.Responses.Enqueue(Ok);
         http.Responses.Enqueue(() => Limited(null));
@@ -195,8 +213,13 @@ internal static class EvolutionEnvioChecks
     {
         public Queue<Func<HttpResponseMessage>> Responses { get; } = new();
         public int Calls { get; private set; }
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
-        { Calls++; return Task.FromResult(Responses.Count > 0 ? Responses.Dequeue()() : Ok()); }
+        public string? LastBody { get; private set; }
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            Calls++;
+            LastBody = request.Content is null ? null : await request.Content.ReadAsStringAsync(ct);
+            return Responses.Count > 0 ? Responses.Dequeue()() : Ok();
+        }
     }
     private sealed class Channel : ICanalAtendimentoSender
     {

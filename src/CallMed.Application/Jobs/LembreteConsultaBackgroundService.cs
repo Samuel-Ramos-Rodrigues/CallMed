@@ -34,6 +34,7 @@ public sealed class LembreteConsultaBackgroundService : BackgroundService
                 .Where(c => c.Data.Date >= agora.Date && c.Data.Date <= limite && c.Status != ConsultaStatus.Cancelada && c.Status != ConsultaStatus.Realizada && c.Status != ConsultaStatus.Ausente)
                 .ToListAsync(ct);
 
+            var houveFalhaDeEnvio = false;
             foreach (var c in consultas)
             {
                 if (c.Paciente is null || !c.Paciente.Ativo || !TimeSpan.TryParse(c.Horario, System.Globalization.CultureInfo.InvariantCulture, out var hora) || hora < TimeSpan.Zero || hora >= TimeSpan.FromDays(1)) continue;
@@ -116,8 +117,18 @@ public sealed class LembreteConsultaBackgroundService : BackgroundService
                     if (tipo24) c.Lembrete24hEnviadoEm = DateTime.UtcNow; else c.Lembrete2hEnviadoEm = DateTime.UtcNow;
                     await db.SaveChangesAsync(ct);
                 }
+                else
+                {
+                    houveFalhaDeEnvio = true;
+                    _logger.LogWarning(
+                        "Falha ao enviar lembrete de consulta. ConsultaId={ConsultaId}; Canal={Canal}; Status={Status}; Erro={Erro}",
+                        c.Id,
+                        destino.Value.Canal,
+                        msg.Status,
+                        msg.Erro ?? "O provedor não informou o motivo.");
+                }
             }
-            await OperacaoService.RegistrarAsync(scope.ServiceProvider,"lembretes",true,ct);
+            await OperacaoService.RegistrarAsync(scope.ServiceProvider,"lembretes",!houveFalhaDeEnvio,ct);
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
         catch (Exception ex) { _logger.LogError(ex, "Falha no serviço de lembretes de consulta.");using var scope=_scopeFactory.CreateScope();await OperacaoService.RegistrarAsync(scope.ServiceProvider,"lembretes",false,ct); }
