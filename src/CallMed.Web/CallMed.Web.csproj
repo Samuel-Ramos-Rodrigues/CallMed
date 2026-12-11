@@ -13,6 +13,3 @@
     <Content Update="App_Data/Aplicativo/release.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
-
-
-

@@ -1,4 +1,0 @@
-CallMed R9.3.21
-Extraia este pacote na pasta da solução que contém CallMed.sln. As alterações de interface são cumulativas desde a base completa R9.3.17 e também podem ser aplicadas à R9.3.20. Revise alterações locais antes de substituir arquivos.
-A atualização afeta o projeto web, as consultas de listagem e os testes. Use o processo habitual de compilação e publicação do site. Esta revisão não exige novas variáveis do Render ou migração de banco.
-O relatório CallMed-verificacao-por-perfil.html abre no navegador. Para repetir a matriz a partir da pasta da solução, compile em Release, instale as dependências declaradas em tests/browser e use CALLMED_CHECKS_CONFIGURATION=Release ao executar node tests/browser/check-navigation-profiles.cjs. Os exemplos são carregados apenas no banco em memória do teste.

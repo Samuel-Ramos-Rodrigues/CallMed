@@ -1,5 +1,0 @@
-CALLMED R21 — REFINAMENTO DO R20
-Preserva o frontend Razor atual, backend, banco e aplicativo.
-O reagendamento não exige aprovação da recepção. Presença é confirmada separadamente.
-Leia docs/R21-AUDITORIA-E-DEMANDA.md e docs/R21-INVENTARIO-TELAS.csv.
-Build .NET/Android e testes de integração reais ainda precisam ser executados antes de publicar.

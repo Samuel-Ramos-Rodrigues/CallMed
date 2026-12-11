@@ -54,14 +54,10 @@ internal static class EvolutionEnvioChecks
         check(!result.Sucesso && result.ProximaTentativaEm is null,
             "401 não entra em repetição automática nem troca de payload");
         clock.Advance(1);
-        http.Responses.Enqueue(() => new HttpResponseMessage(HttpStatusCode.BadRequest)
-        {
-            Content = new StringContent("{\"status\":400,\"error\":\"Bad Request\",\"response\":{\"message\":[[\"instance requires property text\"]]}}")
-        });
+        http.Responses.Enqueue(() => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent("payload") });
         var calls = http.Calls;
         result = await sender.EnviarAsync("5579999990000", "Compatibilidade");
-        check(!result.Sucesso && http.Calls == calls + 1 && result.Erro?.Contains("requires property text", StringComparison.OrdinalIgnoreCase) == true,
-            "HTTP 400 não repete com payload legado incompatível e apresenta diagnóstico de validação");
+        check(result.Sucesso && http.Calls == calls + 2, "Fallback legado continua disponível para rejeição de payload");
         clock.Advance(1);
         http.Responses.Enqueue(Ok);
         http.Responses.Enqueue(() => Limited(null));

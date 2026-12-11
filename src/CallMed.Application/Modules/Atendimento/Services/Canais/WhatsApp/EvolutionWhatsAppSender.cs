@@ -113,9 +113,9 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
                 TentativaEnvio tentativa;
                 try
                 {
-                    // Evolution API 2.3.7 exige `text` no nível superior. O formato
-                    // legado `textMessage.text` é rejeitado pelo schema atual (HTTP 400)
-                    // e repetir a mesma mensagem com outro payload apenas mascara a causa.
+                    // Evolution API 2.x (incluindo 2.3.7) valida `text` no nível raiz.
+                    // Não repetir automaticamente com o formato legado `textMessage`:
+                    // além de incompatível com a validação atual, isso mascara o HTTP 400 original.
                     tentativa = await EnviarParteAsync(endpoint, numero, parte, ct);
                 }
                 catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
@@ -130,7 +130,11 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
 
                 if (!tentativa.Sucesso)
                 {
-                    _logger.LogWarning("Evolution API retornou HTTP {Status} no envio.", (int)tentativa.StatusCode);
+                    var diagnosticoFalha = DescreverFalha(tentativa.StatusCode, tentativa.Corpo);
+                    _logger.LogWarning(
+                        "Evolution API retornou HTTP {Status} no envio. Diagnóstico: {Diagnostico}",
+                        (int)tentativa.StatusCode,
+                        diagnosticoFalha);
                     if (partesEnviadas > 0)
                         return new CanalEnvioResultado
                         {
@@ -139,7 +143,7 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
                         };
                     return tentativa.ProximaTentativaEm is DateTime quando
                         ? LimiteDeEnvio(quando)
-                        : CanalEnvioResultado.Falha(DescreverFalha(tentativa.StatusCode, tentativa.Corpo));
+                        : CanalEnvioResultado.Falha(diagnosticoFalha);
                 }
                 _controle.RegistrarSucesso();
                 partesEnviadas++;
@@ -194,71 +198,121 @@ public sealed class EvolutionWhatsAppSender : ICanalAtendimentoSender
     {
         if (status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             return $"Evolution recusou a autenticação ou o acesso (HTTP {(int)status}). Confira a chave e a permissão para a instância.";
+
         if (status is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity)
-        {
-            // Nome distinto do array usado no tratamento de HTTP 404 abaixo.
-            var mensagensValidacao = ExtrairMensagensDeErro(corpo);
-            var detalhe = mensagensValidacao.FirstOrDefault(m =>
-                m.Contains("requires property", StringComparison.OrdinalIgnoreCase) ||
-                m.Contains("must be", StringComparison.OrdinalIgnoreCase) ||
-                m.Contains("invalid", StringComparison.OrdinalIgnoreCase) ||
-                m.Contains("not acceptable", StringComparison.OrdinalIgnoreCase) ||
-                m.Contains("não", StringComparison.OrdinalIgnoreCase));
-            if (!string.IsNullOrWhiteSpace(detalhe))
-            {
-                // Não expor números, chaves ou conteúdo da mensagem devolvidos pelo provedor.
-                detalhe = System.Text.RegularExpressions.Regex.Replace(detalhe, @"\b\d{7,}\b", "[dado oculto]");
-                if (detalhe.Length > 180) detalhe = detalhe[..180] + "…";
-                return $"Evolution rejeitou os dados do envio (HTTP {(int)status}): {detalhe}. Confira o número e o formato exigido pela instância.";
-            }
-            return $"Evolution rejeitou os dados do envio (HTTP {(int)status}). Confira o número no formato DDI+DDD+número, a instância e o payload exigido pela versão instalada.";
-        }
+            return DescreverFalhaDeValidacao(status, corpo);
+
         if (status != HttpStatusCode.NotFound)
             return $"Evolution retornou HTTP {(int)status}. Consulte Integrações → Verificar conexão com a Evolution.";
 
-        // Identifica mensagens conhecidas e páginas HTML. Nunca repassa o corpo do provedor,
-        // que pode conter telefone, texto enviado, chave ou outros dados privados.
-        var mensagens = ExtrairMensagensDeErro(corpo);
-        if (mensagens.Any(m =>
+        // Identifica mensagens conhecidas e páginas HTML. Não repassa o corpo bruto do provedor,
+        // que pode conter telefone, conteúdo enviado, chave ou outros dados privados.
+        var mensagensRota = ExtrairMensagensDeErro(corpo);
+        if (mensagensRota.Any(m =>
             (m.Contains("instance", StringComparison.OrdinalIgnoreCase) || m.Contains("instância", StringComparison.OrdinalIgnoreCase)) &&
             (m.Contains("does not exist", StringComparison.OrdinalIgnoreCase) ||
              m.Contains("not found", StringComparison.OrdinalIgnoreCase) ||
              m.Contains("não existe", StringComparison.OrdinalIgnoreCase) ||
              m.Contains("não encontrada", StringComparison.OrdinalIgnoreCase))))
             return "Evolution informou que a instância não existe ou não foi encontrada nesta API (HTTP 404). Compare o InstanceName exato e o servidor em Integrações.";
-        if (mensagens.Any(m => m.StartsWith("Cannot POST ", StringComparison.OrdinalIgnoreCase) ||
-                              m.StartsWith("Cannot GET ", StringComparison.OrdinalIgnoreCase)) ||
+
+        if (mensagensRota.Any(m => m.StartsWith("Cannot POST ", StringComparison.OrdinalIgnoreCase) ||
+                                   m.StartsWith("Cannot GET ", StringComparison.OrdinalIgnoreCase)) ||
             corpo.TrimStart().StartsWith("Cannot POST ", StringComparison.OrdinalIgnoreCase) ||
             corpo.TrimStart().StartsWith("Cannot GET ", StringComparison.OrdinalIgnoreCase) ||
             corpo.Contains("<pre>Cannot POST ", StringComparison.OrdinalIgnoreCase) ||
             corpo.Contains("<pre>Cannot GET ", StringComparison.OrdinalIgnoreCase))
             return "O servidor não reconheceu a rota solicitada (HTTP 404). Confira a raiz da API, o prefixo do proxy e as rotas da versão instalada em Integrações.";
+
         if (corpo.TrimStart().StartsWith('<'))
             return "O endereço retornou uma página HTML com HTTP 404. Confira se BaseUrl aponta para a API e se o proxy publica a rota solicitada.";
+
         return "Evolution retornou HTTP 404 sem identificar se a falha é na rota ou na instância. Consulte o diagnóstico em Integrações.";
+    }
+
+    private static string DescreverFalhaDeValidacao(HttpStatusCode status, string corpo)
+    {
+        var mensagensValidacao = ExtrairMensagensDeErro(corpo);
+        var resposta = string.Join(" | ", mensagensValidacao);
+
+        if (resposta.Contains("requires property", StringComparison.OrdinalIgnoreCase) &&
+            resposta.Contains("text", StringComparison.OrdinalIgnoreCase))
+            return $"Evolution rejeitou o payload (HTTP {(int)status}): a API exige o campo 'text' no nível principal do JSON. Confirme que a versão publicada envia 'number' e 'text' como propriedades irmãs.";
+
+        if (resposta.Contains("not-acceptable", StringComparison.OrdinalIgnoreCase) ||
+            resposta.Contains("not acceptable", StringComparison.OrdinalIgnoreCase))
+            return $"Evolution não aceitou o destinatário (HTTP {(int)status}). Confira se o número está ativo no WhatsApp e se foi normalizado com DDI + DDD + número; identificadores @lid não substituem um telefone.";
+
+        if ((resposta.Contains("exists", StringComparison.OrdinalIgnoreCase) &&
+             (resposta.Contains("false", StringComparison.OrdinalIgnoreCase) || resposta.Contains("jid", StringComparison.OrdinalIgnoreCase))) ||
+            resposta.Contains("@lid", StringComparison.OrdinalIgnoreCase))
+            return $"Evolution não confirmou um destinatário WhatsApp enviável (HTTP {(int)status}). Verifique se a conversa possui telefone real associado, e não somente um identificador LID.";
+
+        if (resposta.Contains("number", StringComparison.OrdinalIgnoreCase) ||
+            resposta.Contains("phone", StringComparison.OrdinalIgnoreCase) ||
+            resposta.Contains("jid", StringComparison.OrdinalIgnoreCase))
+            return $"Evolution rejeitou o número ou identificador do destinatário (HTTP {(int)status}). Use somente dígitos com DDI + DDD + número e confirme que o telefone existe no WhatsApp.";
+
+        if (resposta.Contains("text", StringComparison.OrdinalIgnoreCase) &&
+            (resposta.Contains("required", StringComparison.OrdinalIgnoreCase) ||
+             resposta.Contains("empty", StringComparison.OrdinalIgnoreCase)))
+            return $"Evolution rejeitou o texto da mensagem (HTTP {(int)status}). Confira se o conteúdo não está vazio e se o payload contém 'text' no nível principal.";
+
+        if (resposta.Contains("instance", StringComparison.OrdinalIgnoreCase))
+            return $"Evolution rejeitou a instância ou os dados associados a ela (HTTP {(int)status}). Confira o nome exato da instância e o estado da conexão.";
+
+        return $"Evolution rejeitou os dados do envio (HTTP {(int)status}) e não retornou um motivo reconhecido. O CallMed fez apenas uma tentativa, sem reenviar com payload alternativo. Verifique o número, a instância e a resposta detalhada nos logs da Evolution.";
     }
 
     private static List<string> ExtrairMensagensDeErro(string corpo)
     {
-        var mensagens = new List<string>();
-        void Adicionar(JsonElement item)
+        var resultados = new List<string>();
+
+        void Adicionar(JsonElement elemento, int profundidade = 0)
         {
-            if (item.ValueKind == JsonValueKind.String) mensagens.Add(item.GetString()!);
-            else if (item.ValueKind == JsonValueKind.Array)
-                foreach (var valor in item.EnumerateArray()) Adicionar(valor);
+            if (profundidade > 6)
+                return;
+
+            if (elemento.ValueKind == JsonValueKind.String)
+            {
+                var valor = elemento.GetString();
+                if (!string.IsNullOrWhiteSpace(valor))
+                    resultados.Add(valor);
+                return;
+            }
+
+            if (elemento.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in elemento.EnumerateArray())
+                    Adicionar(item, profundidade + 1);
+                return;
+            }
+
+            if (elemento.ValueKind != JsonValueKind.Object)
+                return;
+
+            foreach (var propriedade in elemento.EnumerateObject())
+            {
+                if (propriedade.Name.Equals("message", StringComparison.OrdinalIgnoreCase) ||
+                    propriedade.Name.Equals("error", StringComparison.OrdinalIgnoreCase) ||
+                    propriedade.Name.Equals("response", StringComparison.OrdinalIgnoreCase) ||
+                    propriedade.Name.Equals("details", StringComparison.OrdinalIgnoreCase) ||
+                    propriedade.Name.Equals("errors", StringComparison.OrdinalIgnoreCase))
+                    Adicionar(propriedade.Value, profundidade + 1);
+            }
         }
+
         try
         {
-            using var doc = JsonDocument.Parse(corpo);
-            var root = doc.RootElement;
-            if (root.ValueKind != JsonValueKind.Object) return mensagens;
-            if (root.TryGetProperty("message", out var message)) Adicionar(message);
-            foreach (var campo in new[] { "response", "error" })
-                if (root.TryGetProperty(campo, out var envelope) && envelope.ValueKind == JsonValueKind.Object &&
-                    envelope.TryGetProperty("message", out var detalhe)) Adicionar(detalhe);
+            using var documento = JsonDocument.Parse(corpo);
+            Adicionar(documento.RootElement);
         }
-        catch (JsonException) { }
-        return mensagens;
+        catch (JsonException)
+        {
+            // A resposta pode ser texto simples ou HTML; o diagnóstico usa mensagem genérica.
+        }
+
+        return resultados;
     }
 
     private static CanalEnvioResultado LimiteDeEnvio(DateTime ate) => new()
